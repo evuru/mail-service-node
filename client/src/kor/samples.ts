@@ -3,7 +3,8 @@ import type { CodeSample } from './ui/CodeBlock';
 // Code samples shared by the landing page and the docs.
 // v1 samples run against the live API today; v2 samples show the planned API.
 
-export const BASE_URL = 'https://mail.kornekt.com';
+// API host. The marketing site and dashboard may live elsewhere (mail.kornekt.com is pending).
+export const BASE_URL = 'https://send.kornekt.com';
 
 export const v1SendSamples: CodeSample[] = [
   {

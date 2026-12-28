@@ -134,7 +134,7 @@ function Components() {
       <H2 lead="Built with Tailwind on the tokens below. Shapes follow coss ui so its Base UI components can replace these later without restyling.">
         Components
       </H2>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <Card>
           <CardHeader><CardTitle>Buttons</CardTitle><CardDescription>Primary is the neutral foreground; brand uses the theme colour.</CardDescription></CardHeader>
           <CardContent className="flex flex-wrap gap-2">
@@ -185,7 +185,7 @@ function Components() {
         </Card>
       </div>
       <div className="mt-4">
-        <CodeBlock samples={[{ label: 'JSON', code: '{\n  "template_slug": "welcome-email",\n  "recipient": "ada@example.com",\n  "version": 3\n}' }, { label: 'Shell', code: '# Commit a version\ncurl -X POST https://mail.kornekt.com/v1/templates/welcome-email/versions' }]} />
+        <CodeBlock samples={[{ label: 'JSON', code: '{\n  "template_slug": "welcome-email",\n  "recipient": "ada@example.com",\n  "version": 3\n}' }, { label: 'Shell', code: '# Commit a version\ncurl -X POST https://send.kornekt.com/v1/templates/welcome-email/versions' }]} />
       </div>
     </>
   );

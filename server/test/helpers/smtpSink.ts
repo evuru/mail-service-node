@@ -16,6 +16,7 @@ export async function startSmtpSink() {
     allowInsecureAuth: true,
     disabledCommands: ['STARTTLS'],
     logger: false,
+    closeTimeout: 200, // pooled Nodemailer connections stay open; don't wait 30 s for them on close
     onAuth(_auth, _session, cb) { cb(null, { user: 'test' }); },
     onData(stream, session, cb) {
       const chunks: Buffer[] = [];
@@ -36,4 +37,10 @@ export async function startSmtpSink() {
     clear: () => { messages.length = 0; },
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
+}
+
+/** The raw value of a header line, unparsed (mailparser turns some headers into objects). */
+export function rawHeader(mail: ParsedMail, name: string): string | undefined {
+  const line = mail.headerLines.find((h) => h.key === name.toLowerCase());
+  return line?.line.slice(line.line.indexOf(':') + 1).replace(/\r?\n\s+/g, ' ').trim();
 }

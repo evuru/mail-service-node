@@ -51,11 +51,12 @@ describe('v1 public routes', () => {
     expect(res.body).toHaveProperty('timestamp');
   });
 
-  it('GET /v1/openapi.json → OpenAPI document listing the send routes', async () => {
+  it('GET /v1/openapi.json → OpenAPI document, server URL ends in /v1, send routes listed', async () => {
     const res = await request(h.app).get('/v1/openapi.json');
     expect(res.status).toBe(200);
     expect(res.body.openapi).toMatch(/^3\./);
-    expect(Object.keys(res.body.paths)).toEqual(expect.arrayContaining(['/v1/send', '/v1/send/raw']));
+    expect(res.body.servers[0].url).toMatch(/\/v1$/);
+    expect(Object.keys(res.body.paths)).toEqual(expect.arrayContaining(['/send', '/send/raw', '/templates', '/logs']));
   });
 
   it('GET /api-docs → HTML page', async () => {

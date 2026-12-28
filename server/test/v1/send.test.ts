@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import request from 'supertest';
 import { startHarness, Harness, keysOf } from '../helpers/harness';
+import { rawHeader } from '../helpers/smtpSink';
 import { EmailLog } from '../../src/models/EmailLog';
 import { Unsubscribe } from '../../src/models/Unsubscribe';
 
@@ -35,8 +36,8 @@ describe('POST /v1/send', () => {
     // Deliverability headers
     expect(mail.headers.get('x-mailer')).toBe('Mail Service');
     expect(mail.headers.get('precedence')).toBe('bulk');
-    expect(String(mail.headers.get('list-unsubscribe'))).toContain('http://korsend.test/v1/unsubscribe?token=');
-    expect(mail.headers.get('list-unsubscribe-post')).toBe('List-Unsubscribe=One-Click');
+    expect(rawHeader(mail, 'list-unsubscribe')).toMatch(/^<http:\/\/korsend\.test\/v1\/unsubscribe\?token=[0-9a-f]{64}&email=ada%40example\.com&app=[0-9a-f-]{36}>$/);
+    expect(rawHeader(mail, 'list-unsubscribe-post')).toBe('List-Unsubscribe=One-Click');
   });
 
   it('writes a success log row with template slug and version', async () => {

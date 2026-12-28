@@ -155,3 +155,4 @@ app.md
 # Claude Code local settings (may contain API keys)
 .claude/settings.local.json
 testpayload.md
+client/dist-preview/

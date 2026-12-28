@@ -399,6 +399,12 @@ export function DocsPage() {
               today. Delivery and read receipts arrive as <code>message.*</code> webhook events.
             </p>
             <CodeBlock samples={v2MessageSample} />
+            <h3>SMS from your own phones</h3>
+            <p>
+              Instead of an SMS provider, an app can send SMS from phones it registers, such as your own phone or your customers&rsquo; phones.
+              Each phone gets a device token, sends a heartbeat, claims queued messages and reports <code>sent</code>, <code>delivered</code> or
+              <code>failed</code> for each. Messages go to the online phone used longest ago, or to the one you name with <code>device_id</code>.
+            </p>
           </Doc>
 
           <Doc id="webhooks" title="Webhooks" status="v2">

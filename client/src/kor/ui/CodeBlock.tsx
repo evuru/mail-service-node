@@ -10,7 +10,7 @@ const KEYWORDS = /\b(import|from|const|let|await|async|new|return|export|functio
 /** A tiny, dependency-free highlighter: strings, comments, keywords, numbers, JSON keys. */
 export function highlight(code: string): string {
   const out: string[] = [];
-  const re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\/\/[^\n]*|#(?!!)[^\n]*)|(\b\d+(?:\.\d+)?\b)/g;
+  const re = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|((?<![:\w\/])\/\/[^\n]*|(?<![\w&])#(?![!{])[^\n]*)|(\b\d+(?:\.\d+)?\b)/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(code))) {

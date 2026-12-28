@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './preview/**/*.{html,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
@@ -52,6 +52,7 @@ export default {
       },
       backgroundImage: {
         'kor-gradient': 'var(--kor-gradient)',
+        'kor-gradient-text': 'var(--kor-gradient-text)',
         'kor-glow': 'var(--kor-glow)',
       },
       borderRadius: {

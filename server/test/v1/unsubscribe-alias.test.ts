@@ -4,6 +4,7 @@ import { startHarness, Harness } from '../helpers/harness';
 import { generateUnsubscribeToken } from '../../src/services/emailService';
 import { Unsubscribe } from '../../src/models/Unsubscribe';
 import { EmailApp } from '../../src/models/EmailApp';
+import { rawHeader } from '../helpers/smtpSink';
 
 // Contract: links that live inside emails already sent. These URLs must keep working forever.
 let h: Harness;
@@ -53,7 +54,7 @@ describe('GET/POST /v1/unsubscribe', () => {
   it('the link in a sent email matches this route', async () => {
     h.smtp.clear();
     await request(h.app).post('/v1/send/raw').set('X-API-KEY', h.key).send({ subject: 's', html: '<p>h</p>', recipient: 'link@example.com' });
-    const header = String(h.smtp.messages[0].parsed.headers.get('list-unsubscribe'));
+    const header = rawHeader(h.smtp.messages[0].parsed, 'list-unsubscribe')!;
     const link = header.replace(/^<|>$/g, '').replace('http://korsend.test', '');
     const res = await request(h.app).post(link);
     expect(res.status).toBe(200);

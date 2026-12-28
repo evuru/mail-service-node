@@ -63,16 +63,16 @@ function Hero() {
           backgroundSize: '44px 44px',
         }}
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
-        <div>
-          <a href="#roadmap" className="inline-flex items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
+        <div className="min-w-0">
+          <a href="#roadmap" className="inline-flex max-w-full items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
             <span className="rounded-full bg-kor-gradient px-2 py-0.5 text-[11px] font-semibold text-kor-primary-fg">New</span>
-            Kor Send v2 is on the way: webhooks, domains and messages
+            <span className="truncate">Kor Send v2 is on the way: webhooks, domains and messages</span>
             <ArrowRight className="size-3" />
           </a>
           <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             Email and messages,{' '}
-            <span className="bg-kor-gradient bg-clip-text text-transparent">one API.</span>
+            <span className="bg-kor-gradient-text bg-clip-text text-transparent">one API.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-kor-muted-fg">
             Kor Send is the Kornekt sending platform for developers. Send transactional email today with versioned templates,
@@ -88,7 +88,7 @@ function Hero() {
             ))}
           </ul>
         </div>
-        <div className="relative">
+        <div className="relative min-w-0">
           <div className="absolute -inset-4 -z-10 rounded-3xl bg-kor-gradient opacity-20 blur-2xl" />
           <CodeBlock samples={v1SendSamples} />
           <div className="mt-3 flex items-center gap-3 rounded-xl border border-kor-border bg-kor-card px-4 py-3 shadow-kor-xs">
@@ -218,7 +218,7 @@ function Edge() {
       lead="Most sending APIs give you one sender, one provider and templates without history. Kor Send was built around the parts teams fight with every day."
       className="bg-kor-subtle"
     >
-      <Card className="overflow-hidden">
+      <Card className="overflow-x-auto">
         <table className="w-full text-left text-[14px]">
           <thead className="border-b border-kor-border bg-kor-subtle text-[13px] text-kor-muted-fg">
             <tr>
@@ -261,8 +261,8 @@ function Roadmap() {
       title="v2 adds the rest, and v1 keeps working"
       lead="v2 lives beside v1 at /v2. Every v1 route stays as it is, covered by a compatibility test suite, and v1 keys work on v2."
     >
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-        <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2">
           {ROADMAP.map(({ icon: Icon, title, body }) => (
             <div key={title} className="rounded-xl border border-dashed border-kor-border p-5">
               <div className="flex items-center gap-2">
@@ -273,7 +273,7 @@ function Roadmap() {
             </div>
           ))}
         </div>
-        <div>
+        <div className="min-w-0">
           <CodeBlock samples={v2MessageSample} />
           <p className="mt-3 text-[12.5px] text-kor-muted-fg">Preview of the planned v2 messages API. Not live yet.</p>
         </div>

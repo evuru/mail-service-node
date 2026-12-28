@@ -12,7 +12,7 @@ const BASE = process.env.KORSEND_BASE_URL?.replace(/\/$/, '');
 const KEY = process.env.KORSEND_API_KEY;
 const TO = process.env.KORSEND_TEST_RECIPIENT;
 
-const call = (path: string, init: RequestInit = {}, key: string | undefined = KEY) =>
+const call = (path: string, init: RequestInit = {}, key: string | null = KEY ?? null) =>
   fetch(`${BASE}${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(key ? { 'X-API-KEY': key } : {}), ...(init.headers ?? {}) },
@@ -20,13 +20,13 @@ const call = (path: string, init: RequestInit = {}, key: string | undefined = KE
 
 describe.skipIf(!BASE)('live v1 contract', () => {
   it('GET /health → status ok', async () => {
-    const res = await call('/health', {}, undefined);
+    const res = await call('/health', {}, null);
     expect(res.status).toBe(200);
     expect((await res.json()).status).toBe('ok');
   });
 
   it('POST /v1/send without key → 401 Missing X-API-KEY header', async () => {
-    const res = await call('/v1/send', { method: 'POST', body: '{}' }, undefined);
+    const res = await call('/v1/send', { method: 'POST', body: '{}' }, null);
     expect(res.status).toBe(401);
     expect(await res.json()).toEqual({ error: 'Missing X-API-KEY header' });
   });

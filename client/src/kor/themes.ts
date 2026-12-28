@@ -73,7 +73,12 @@ export function themeVars(theme: KorTheme, mode: 'light' | 'dark'): Record<strin
   const stops = hexes.length === 1 ? [c1, mix(c1, mode === 'light' ? '#ffffff' : '#000000', 0.35)] : hexes;
   const gradient = `linear-gradient(135deg, ${stops.map((h, i) => `${h} ${Math.round((i / (stops.length - 1)) * 100)}%`).join(', ')})`;
 
+  // Gradient for text: each stop darkened (light mode) or lightened (dark mode) to stay readable.
+  const textStops = stops.map((h) => (mode === 'light' ? readableOn(h, n.bg, 3) : readableOn(h, n.bg, 3, '#ffffff')));
+  const gradientText = `linear-gradient(135deg, ${textStops.map((h, i) => `${h} ${Math.round((i / (textStops.length - 1)) * 100)}%`).join(', ')})`;
+
   return {
+    '--kor-gradient-text': gradientText,
     '--kor-bg': channels(n.bg),
     '--kor-fg': channels(n.fg),
     '--kor-card': channels(n.card),
