@@ -5,6 +5,7 @@ export * from './CodeBlock';
 export * from './Input';
 export * from './Kbd';
 export * from './Logo';
+export * from './KornektMorph';
 export * from './Separator';
 export * from './Tabs';
 export * from './ThemePicker';

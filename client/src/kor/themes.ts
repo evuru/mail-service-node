@@ -97,7 +97,17 @@ export function themeVars(theme: KorTheme, mode: 'light' | 'dark'): Record<strin
     '--kor-brand-2': channels(c2),
     '--kor-brand-3': channels(c3),
     '--kor-brand-4': channels(c4),
+    // Mark (logo dots): the Kornekt theme keeps the K's own placement so the morph lands
+    // each colour where its pill was; other themes use the theme colours in order.
+    ...markVars(theme, [c1, c2, c3, c4]),
     '--kor-gradient': gradient,
     '--kor-glow': `radial-gradient(60% 60% at 50% 0%, ${c1}${mode === 'light' ? '26' : '33'} 0%, transparent 70%)`,
   };
+}
+
+function markVars(theme: KorTheme, slots: string[]): Record<string, string> {
+  const hexes = theme.id === 'kornekt'
+    ? [KORNEKT.lime.hex, KORNEKT.teal.hex, KORNEKT.pink.hex, KORNEKT.blue.hex]
+    : slots;
+  return Object.fromEntries(hexes.map((h, i) => [`--kor-mark-${i + 1}`, channels(h)]));
 }

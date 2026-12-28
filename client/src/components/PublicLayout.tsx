@@ -37,7 +37,7 @@ export function PublicNavbar() {
     >
       <nav className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-5">
         <Link to="/" aria-label="Kor Send home" className="shrink-0">
-          <Logo withByline />
+          <Logo withByline animated />
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">

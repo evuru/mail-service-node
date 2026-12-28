@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { ArrowRight, Check, Mail } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, Check, Mail, RotateCcw } from 'lucide-react';
 import { PublicPage } from '../components/PublicLayout';
 import { KorRoot, useDarkClass } from '../kor/KorRoot';
 import { KORNEKT, BRAND_KEYS, THEMES, ThemeFamily, getTheme } from '../kor/themes';
 import { contrast, textOn } from '../kor/color';
 import { useKorTheme } from '../kor/useKorTheme';
 import {
-  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, LogoMark, Separator, Tabs, cn,
+  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, KornektMorph, LogoMark, MorphHandle, Separator, Tabs, cn,
 } from '../kor/ui';
 
 const FAMILY_TITLE: Record<ThemeFamily, string> = {
@@ -27,6 +27,7 @@ export function DesignPage() {
           <code className="mx-1 rounded bg-kor-muted px-1 font-mono text-[13px]">client/src/kor</code>and every component reads them, so all 15 themes work in light and dark.
         </p>
 
+        <LogoSection />
         <BrandColours />
         <Themes />
         <Components />
@@ -42,6 +43,31 @@ function H2({ children, lead }: { children: React.ReactNode; lead?: string }) {
       <h2 className="text-2xl font-semibold tracking-tight">{children}</h2>
       {lead && <p className="mt-2 max-w-2xl text-[14.5px] text-kor-muted-fg">{lead}</p>}
     </div>
+  );
+}
+
+function LogoSection() {
+  const ref = useRef<MorphHandle>(null);
+  return (
+    <>
+      <H2 lead="The Kor Send mark starts as the Kornekt K. Each of its four pills turns into one dot: lime top left, teal top right, pink bottom left, blue bottom right. It plays once per visit in the header and again on hover, and stays still for people who ask for reduced motion.">
+        Logo
+      </H2>
+      <div className="grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
+        <Card className="flex flex-col items-center justify-center gap-6 p-10">
+          <KornektMorph ref={ref} autoplay className="size-40" title="Kornekt K becoming the Kor Send mark" />
+          <Button variant="outline" size="sm" onClick={() => ref.current?.play()}><RotateCcw /> Play again</Button>
+        </Card>
+        <Card className="flex flex-col items-center justify-center gap-3 p-8">
+          <KornektMorph state="k" className="size-24" title="Kornekt K" />
+          <p className="text-[13px] text-kor-muted-fg">Kornekt</p>
+        </Card>
+        <Card className="flex flex-col items-center justify-center gap-3 p-8">
+          <LogoMark className="size-24" />
+          <p className="text-[13px] text-kor-muted-fg">Kor Send</p>
+        </Card>
+      </div>
+    </>
   );
 }
 
