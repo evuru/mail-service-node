@@ -6,7 +6,7 @@ import { KORNEKT, BRAND_KEYS, THEMES, ThemeFamily, getTheme } from '../kor/theme
 import { contrast, textOn } from '../kor/color';
 import { useKorTheme } from '../kor/useKorTheme';
 import {
-  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, KornektMorph, LogoMark, MorphHandle, Separator, Tabs, cn,
+  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, KornektMorph, LOGO_LOOP_MS, LogoMark, MorphHandle, Separator, Tabs, cn,
 } from '../kor/ui';
 
 const FAMILY_TITLE: Record<ThemeFamily, string> = {
@@ -50,12 +50,12 @@ function LogoSection() {
   const ref = useRef<MorphHandle>(null);
   return (
     <>
-      <H2 lead="The Kor Send mark starts as the Kornekt K. Each of its four pills turns into one dot: lime top left, teal top right, pink bottom left, blue bottom right. It plays once per visit in the header and again on hover, and stays still for people who ask for reduced motion.">
+      <H2 lead="The Kor Send mark starts as the Kornekt K. Each of its four pills turns into one dot: lime becomes the top-left square, teal the top-right circle, pink the bottom-left circle and blue the bottom-right square. It plays on load, every 10 seconds and on hover, and stays still for people who ask for reduced motion.">
         Logo
       </H2>
       <div className="grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
         <Card className="flex flex-col items-center justify-center gap-6 p-10">
-          <KornektMorph ref={ref} autoplay className="size-40" title="Kornekt K becoming the Kor Send mark" />
+          <KornektMorph ref={ref} autoplay loop={LOGO_LOOP_MS} className="size-40" title="Kornekt K becoming the Kor Send mark" />
           <Button variant="outline" size="sm" onClick={() => ref.current?.play()}><RotateCcw /> Play again</Button>
         </Card>
         <Card className="flex flex-col items-center justify-center gap-3 p-8">

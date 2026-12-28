@@ -11,26 +11,38 @@ import { cn } from './cn';
  */
 
 type Pt = [number, number];
-interface Shape { a: Pt; b: Pt; w: number }
+/** A rounded rectangle along a centre line: covers pills (rx = w/2), dots and squares. */
+interface Shape { c: Pt; len: number; w: number; angle: number; rx: number }
 
 const VIEWBOX = '300 300 910 910';
-const DOT_W = 341; // 9 of 24 units
+const U = 910 / 24;           // one unit of the 24-unit mark grid
+const DOT_W = 9 * U;          // dots are 9 units wide
+const SQUARE_RX = 2.5 * U;    // the two square dots keep rx 2.5 of 24, like the original mark
+
+/** A pill from cap centre a to cap centre b, width w. */
+function pill(a: Pt, b: Pt, w: number): Shape {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  return { c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], len: Math.hypot(dx, dy) + w, w, angle: (Math.atan2(dy, dx) * 180) / Math.PI, rx: w / 2 };
+}
 
 // K, traced from the 1512 px Kornekt logo
-export const K_SHAPES: Record<'lime' | 'teal' | 'pink' | 'blue', Shape> = {
-  lime: { a: [525, 500], b: [525, 1010], w: 350 },
-  pink: { a: [525, 500], b: [525, 1010], w: 350 }, // same column, clipped below the "/" arm
-  blue: { a: [760, 760], b: [990, 1010], w: 350 },
-  teal: { a: [990, 500], b: [760, 760], w: 350 },
+export const K_SHAPES = {
+  lime: pill([525, 500], [525, 1010], 350),
+  pink: pill([525, 500], [525, 1010], 350), // same column, clipped below the "/" arm
+  blue: pill([760, 760], [990, 1010], 350),
+  teal: pill([760, 760], [990, 500], 350),
 };
 
-// Four dots of the Kor Send mark (24-unit grid: centres at 6.5 and 17.5)
-const u = (v: number) => 300 + (v * 910) / 24;
+// Mark: squares top left and bottom right, circles top right and bottom left
+const at = (v: number) => 300 + v * U;
+const dot = (x: number, y: number, square: boolean, angle: number): Shape =>
+  ({ c: [at(x), at(y)], len: DOT_W, w: DOT_W, angle, rx: square ? SQUARE_RX : DOT_W / 2 });
 export const DOT_SHAPES: Record<keyof typeof K_SHAPES, Shape> = {
-  lime: { a: [u(6.5), u(6.5)], b: [u(6.5), u(6.5)], w: DOT_W },
-  teal: { a: [u(17.5), u(6.5)], b: [u(17.5), u(6.5)], w: DOT_W },
-  pink: { a: [u(6.5), u(17.5)], b: [u(6.5), u(17.5)], w: DOT_W },
-  blue: { a: [u(17.5), u(17.5)], b: [u(17.5), u(17.5)], w: DOT_W },
+  lime: dot(6.5, 6.5, true, 90),
+  teal: dot(17.5, 6.5, false, 0),
+  pink: dot(6.5, 17.5, false, 90),
+  blue: dot(17.5, 17.5, true, 0),
 };
 
 // Drawing order and the mark colour slot each pill becomes
@@ -46,18 +58,16 @@ const PINK_CLIP = '1258,-39 -90,1439 -90,1600 1600,1600 1600,-39';
 
 const lerp = (x: number, y: number, t: number) => x + (y - x) * t;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-// A zero-length round-capped line draws as a dot; keep a hair of length for every renderer.
-const nudge = (s: Shape): Shape => (s.a[0] === s.b[0] && s.a[1] === s.b[1] ? { ...s, b: [s.b[0] + 0.01, s.b[1]] } : s);
 
-function apply(el: SVGLineElement, s: Shape, rgb: [number, number, number], opacity: number) {
-  const n = nudge(s);
-  el.setAttribute('x1', String(n.a[0]));
-  el.setAttribute('y1', String(n.a[1]));
-  el.setAttribute('x2', String(n.b[0]));
-  el.setAttribute('y2', String(n.b[1]));
-  el.setAttribute('stroke-width', String(n.w));
-  el.setAttribute('stroke', `rgb(${rgb.map(Math.round).join(' ')})`);
-  el.setAttribute('stroke-opacity', String(opacity));
+function apply(el: SVGRectElement, s: Shape, rgb: [number, number, number], opacity: number) {
+  el.setAttribute('x', (s.c[0] - s.len / 2).toFixed(2));
+  el.setAttribute('y', (s.c[1] - s.w / 2).toFixed(2));
+  el.setAttribute('width', s.len.toFixed(2));
+  el.setAttribute('height', s.w.toFixed(2));
+  el.setAttribute('rx', s.rx.toFixed(2));
+  el.setAttribute('transform', `rotate(${s.angle.toFixed(2)} ${s.c[0].toFixed(2)} ${s.c[1].toFixed(2)})`);
+  el.setAttribute('fill', `rgb(${rgb.map(Math.round).join(' ')})`);
+  el.setAttribute('fill-opacity', String(opacity));
 }
 
 function cssChannels(el: Element, name: string, fallback: string): [number, number, number] {
@@ -73,17 +83,19 @@ export interface MorphHandle { play: () => void }
 
 /**
  * Animated Kor Send mark. With `autoplay` it starts as the Kornekt K and morphs into
- * the four dots; `play()` (or hovering the parent and calling it) runs it again.
- * Under prefers-reduced-motion it always shows the dots.
+ * the four dots; with `loop` (ms) it goes back to the K and morphs again on that interval,
+ * skipping hidden tabs. `play()` runs it on demand, for example on hover.
+ * Under prefers-reduced-motion it shows the dots and never moves.
  */
 export const KornektMorph = forwardRef<MorphHandle, {
-  className?: string; autoplay?: boolean; state?: 'k' | 'dots'; duration?: number; delay?: number; title?: string;
-}>(({ className, autoplay = false, state = 'dots', duration = 1100, delay = 350, title }, ref) => {
+  className?: string; autoplay?: boolean; loop?: number; state?: 'k' | 'dots'; duration?: number; delay?: number; title?: string;
+}>(({ className, autoplay = false, loop, state = 'dots', duration = 1100, delay = 350, title }, ref) => {
   const svgRef = useRef<SVGSVGElement>(null);
-  const lines = useRef<Array<SVGLineElement | null>>([]);
+  const lines = useRef<Array<SVGRectElement | null>>([]);
   const clip = useRef<SVGPolygonElement>(null);
   const raf = useRef<number>();
   const rest = useRef(state === 'k' ? 0 : 1);
+  const runToken = useRef(0);
   const clipId = `kor-pink-clip-${useId().replace(/:/g, '')}`;
 
   const colours = useCallback(() => {
@@ -104,9 +116,11 @@ export const KornektMorph = forwardRef<MorphHandle, {
       const k = K_SHAPES[key];
       const d = DOT_SHAPES[key];
       const s: Shape = {
-        a: [lerp(k.a[0], d.a[0], local), lerp(k.a[1], d.a[1], local)],
-        b: [lerp(k.b[0], d.b[0], local), lerp(k.b[1], d.b[1], local)],
+        c: [lerp(k.c[0], d.c[0], local), lerp(k.c[1], d.c[1], local)],
+        len: lerp(k.len, d.len, local),
         w: lerp(k.w, d.w, local),
+        angle: lerp(k.angle, d.angle, local),
+        rx: lerp(k.rx, d.rx, local),
       };
       const c = cs[i];
       const rgb: [number, number, number] = [0, 1, 2].map((j) => lerp(c.from[j], c.to[j], local)) as [number, number, number];
@@ -119,28 +133,51 @@ export const KornektMorph = forwardRef<MorphHandle, {
     });
   }, [colours]);
 
-  const play = useCallback(() => {
+  // Runs t from `from` to `to`; resolves when done or when a newer run starts.
+  const run = useCallback((from: number, to: number, ms: number, wait = 0) => new Promise<void>((resolve) => {
     if (raf.current) cancelAnimationFrame(raf.current);
-    rest.current = 1;
-    if (prefersReducedMotion()) { draw(1); return; }
-    draw(0);
-    const start = performance.now() + delay;
+    const token = ++runToken.current;
+    const start = performance.now() + wait;
     const step = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / duration));
-      draw(t);
-      raf.current = t < 1 ? requestAnimationFrame(step) : undefined;
+      if (token !== runToken.current) { resolve(); return; }
+      const p = Math.min(1, Math.max(0, (now - start) / ms));
+      rest.current = lerp(from, to, p);
+      draw(rest.current);
+      if (p < 1) raf.current = requestAnimationFrame(step);
+      else { raf.current = undefined; resolve(); }
     };
     raf.current = requestAnimationFrame(step);
-  }, [draw, duration, delay]);
+  }), [draw]);
+
+  /** Morph to the dots; from the dots it goes back to the K first, then forward again. */
+  const play = useCallback(async () => {
+    if (prefersReducedMotion()) { rest.current = 1; draw(1); return; }
+    const token = runToken.current + 1;
+    if (rest.current > 0.5) {
+      await run(rest.current, 0, duration * 0.8);
+      if (runToken.current !== token) return;
+      await run(0, 1, duration, delay + 250);
+    } else {
+      await run(rest.current, 1, duration, delay);
+    }
+  }, [draw, run, duration, delay]);
 
   useImperativeHandle(ref, () => ({ play }), [play]);
 
   useEffect(() => {
     rest.current = state === 'k' && !prefersReducedMotion() ? 0 : 1;
-    if (autoplay) play();
-    else draw(rest.current);
-    return () => { if (raf.current) cancelAnimationFrame(raf.current); };
-  }, [autoplay, state, play, draw]);
+    draw(rest.current);
+    if (autoplay) { rest.current = 0; draw(0); play(); }
+    let timer: number | undefined;
+    if (loop && !prefersReducedMotion()) {
+      timer = window.setInterval(() => { if (!document.hidden) play(); }, loop);
+    }
+    return () => {
+      runToken.current++;
+      if (raf.current) cancelAnimationFrame(raf.current);
+      if (timer) window.clearInterval(timer);
+    };
+  }, [autoplay, loop, state, play, draw]);
 
   // Theme changes move the dot colours: redraw the resting state.
   useEffect(() => {
@@ -157,11 +194,11 @@ export const KornektMorph = forwardRef<MorphHandle, {
       <defs>
         <clipPath id={clipId}><polygon ref={clip} points={PINK_CLIP} /></clipPath>
       </defs>
-      <g fill="none" strokeLinecap="round">
-        {ORDER.map(({ key }, i) => (
-          <line key={key} ref={(el) => { lines.current[i] = el; }} clipPath={key === 'pink' ? `url(#${clipId})` : undefined} />
-        ))}
-      </g>
+      {ORDER.map(({ key }, i) => (
+        <g key={key} clipPath={key === 'pink' ? `url(#${clipId})` : undefined}>
+          <rect ref={(el) => { lines.current[i] = el; }} />
+        </g>
+      ))}
     </svg>
   );
 });
