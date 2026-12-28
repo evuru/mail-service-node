@@ -20,7 +20,7 @@ jobs:
           cache: npm
           cache-dependency-path: server/package-lock.json
       - name: Install server packages
-        run: npm install
+        run: npm ci
         working-directory: server
       - name: Type-check server
         run: npx tsc --noEmit
