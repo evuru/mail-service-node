@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -161,3 +161,21 @@ body {
 .monaco-editor-overflowguard { overflow: visible !important; }
 .monaco-editor .overflowingContentWidgets { z-index: 99999 !important; }
 .monaco-editor .monaco-scrollable-element { overflow: clip !important; }
+
+/* ── Kor Send public site (design system in src/kor) ───────── */
+.kor ::selection { background: rgb(var(--kor-primary) / 0.3); }
+.kor-code .tok-k { color: rgb(var(--kor-accent-text)); }
+.kor-code .tok-s { color: rgb(var(--kor-primary-text)); }
+.kor-code .tok-p { color: rgb(var(--kor-fg)); font-weight: 500; }
+.kor-code .tok-c { color: rgb(var(--kor-muted-fg)); font-style: italic; }
+.kor-code .tok-n { color: rgb(var(--kor-accent-text)); }
+.kor-prose h2 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; margin: 2.5rem 0 0.75rem; scroll-margin-top: 5rem; }
+.kor-prose h3 { font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 0.5rem; scroll-margin-top: 5rem; }
+.kor-prose p { color: rgb(var(--kor-muted-fg)); line-height: 1.75; margin: 0.75rem 0; font-size: 0.9375rem; }
+.kor-prose p strong, .kor-prose li strong { color: rgb(var(--kor-fg)); font-weight: 600; }
+.kor-prose ul { margin: 0.75rem 0; padding-left: 1.1rem; list-style: disc; color: rgb(var(--kor-muted-fg)); font-size: 0.9375rem; line-height: 1.75; }
+.kor-prose a { color: rgb(var(--kor-primary-text)); text-decoration: underline; text-underline-offset: 3px; }
+.kor-prose code:not(pre code) { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; background: rgb(var(--kor-muted)); border: 1px solid rgb(var(--kor-border)); border-radius: 0.3rem; padding: 0.05rem 0.3rem; color: rgb(var(--kor-fg)); }
+.kor-prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0; }
+.kor-prose th { text-align: left; font-weight: 500; color: rgb(var(--kor-fg)); border-bottom: 1px solid rgb(var(--kor-border)); padding: 0.5rem 0.75rem 0.5rem 0; }
+.kor-prose td { color: rgb(var(--kor-muted-fg)); border-bottom: 1px solid rgb(var(--kor-border)); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }

@@ -1,12 +1,13 @@
-import { Link, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
-import { useAuthStore } from '../store/authStore';
+import { useNavigate } from 'react-router-dom';
 import {
-  Zap, Shield, LayoutTemplate, Code2, ChevronRight,
-  CheckCircle, Mail, Globe, Users, ArrowRight, Layers,
-  Lock, RefreshCw, Activity,
+  ArrowRight, AtSign, BadgeCheck, BookOpen, Bot, Boxes, Braces, Check, FileCode2, GitBranch,
+  History, KeyRound, Layers, LineChart, Mail, MailX, MessageCircle, MessageSquare, Send, Server, Smartphone, Users, Webhook,
 } from 'lucide-react';
-import { PublicNavbar, PublicFooter } from '../components/PublicLayout';
+import { useAuthStore } from '../store/authStore';
+import { PublicPage } from '../components/PublicLayout';
+import { Badge, ButtonLink, Card, CodeBlock, cn } from '../kor/ui';
+import { v1Response, v1SendSamples, v2MessageSample } from '../kor/samples';
 
 export function LandingPage() {
   const { token } = useAuthStore();
@@ -17,183 +18,114 @@ export function LandingPage() {
   }, [token, navigate]);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 antialiased">
-      <PublicNavbar />
+    <PublicPage>
       <Hero />
-      <StatsStrip />
+      <Channels />
       <Features />
-      <HowItWorks />
-      <DeveloperSection />
+      <Steps />
+      <Edge />
+      <Roadmap />
       <CallToAction />
-      <PublicFooter />
-    </div>
+    </PublicPage>
   );
 }
 
-// ─── Hero ─────────────────────────────────────────────────────────────────────
+// ─── Section shell ───────────────────────────────────────────────────────────
+
+function Section({ id, eyebrow, title, lead, children, className }: {
+  id?: string; eyebrow: string; title: string; lead?: string; children: React.ReactNode; className?: string;
+}) {
+  return (
+    <section id={id} className={cn('border-b border-kor-border', className)}>
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
+        <div className="max-w-2xl">
+          <p className="text-[13px] font-medium text-kor-primary-text">{eyebrow}</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+          {lead && <p className="mt-4 text-[16px] leading-relaxed text-kor-muted-fg">{lead}</p>}
+        </div>
+        <div className="mt-12">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Hero ────────────────────────────────────────────────────────────────────
 
 function Hero() {
   return (
-    <section className="relative min-h-screen bg-slate-950 overflow-hidden flex items-center">
-      {/* Background grid */}
-      <div className="absolute inset-0"
+    <section className="relative overflow-hidden border-b border-kor-border">
+      <div className="pointer-events-none absolute inset-0 bg-kor-glow" />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
         style={{
-          backgroundImage: `linear-gradient(rgba(99,102,241,0.06) 1px, transparent 1px),
-                            linear-gradient(90deg, rgba(99,102,241,0.06) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }} />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-violet-600/15 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-6 pt-24 pb-16 grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left */}
-        <div className="space-y-8">
-          <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full px-4 py-1.5 text-xs font-semibold text-indigo-400 uppercase tracking-widest">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-            Self-hosted · Multi-tenant · API-first
-          </div>
-
-          <h1 className="text-5xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight text-white">
-            Email that{' '}
-            <span className="relative inline-block">
-              <span className="relative z-10 bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-                actually lands
-              </span>
-              <span className="absolute -bottom-1 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500/60 to-violet-500/60 rounded-full blur-sm" />
-            </span>
-            {' '}in the inbox.
+          backgroundImage:
+            'linear-gradient(rgb(var(--kor-border)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--kor-border)) 1px, transparent 1px)',
+          backgroundSize: '44px 44px',
+        }}
+      />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
+        <div>
+          <a href="#roadmap" className="inline-flex items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
+            <span className="rounded-full bg-kor-gradient px-2 py-0.5 text-[11px] font-semibold text-kor-primary-fg">New</span>
+            Kor Send v2 is on the way: webhooks, domains and messages
+            <ArrowRight className="size-3" />
+          </a>
+          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+            Email and messages,{' '}
+            <span className="bg-kor-gradient bg-clip-text text-transparent">one API.</span>
           </h1>
-
-          <p className="text-lg text-slate-400 leading-relaxed max-w-lg">
-            A self-hosted email template microservice for developers. Connect any SMTP provider,
-            build with Handlebars, send via REST API — with deliverability built in from day one.
+          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-kor-muted-fg">
+            Kor Send is the Kornekt sending platform for developers. Send transactional email today with versioned templates,
+            verified sender aliases and your own SMTP. SMS, WhatsApp, Telegram and Kornekt messages join the same API in v2.
           </p>
-
-          <div className="flex flex-wrap gap-4">
-            <Link to="/register"
-              className="group inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-xl shadow-indigo-600/30 hover:shadow-indigo-500/40 hover:-translate-y-0.5">
-              Start for free
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link to="/how-it-works"
-              className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
-              See how it works
-            </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink to="/register" size="lg">Get an API key <ArrowRight /></ButtonLink>
+            <ButtonLink to="/docs" size="lg" variant="outline"><BookOpen /> Read the docs</ButtonLink>
           </div>
-
-          <div className="flex items-center gap-6 pt-2">
-            {['No credit card required', 'Self-hosted', 'Open source'].map((t) => (
-              <div key={t} className="flex items-center gap-1.5 text-xs text-slate-500">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-500" />
-                {t}
-              </div>
+          <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-2 text-[13.5px] text-kor-muted-fg">
+            {['Template versions and pinning', 'Verified sender aliases', 'Any SMTP provider', 'Typed payload schemas'].map((t) => (
+              <li key={t} className="flex items-center gap-2"><Check className="size-4 text-kor-primary-text" />{t}</li>
             ))}
-          </div>
+          </ul>
         </div>
-
-        {/* Right — mock UI */}
-        <div className="relative hidden lg:block">
-          <DashboardMock />
+        <div className="relative">
+          <div className="absolute -inset-4 -z-10 rounded-3xl bg-kor-gradient opacity-20 blur-2xl" />
+          <CodeBlock samples={v1SendSamples} />
+          <div className="mt-3 flex items-center gap-3 rounded-xl border border-kor-border bg-kor-card px-4 py-3 shadow-kor-xs">
+            <span className="inline-flex size-7 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <Check className="size-4" />
+            </span>
+            <pre className="flex-1 overflow-x-auto font-mono text-[12px] leading-5 text-kor-muted-fg">{v1Response.replace(/\n\s*/g, ' ')}</pre>
+            <Badge variant="success">200 OK</Badge>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function DashboardMock() {
-  const templates = [
-    { name: 'welcome-email', tag: 'Transactional', color: 'bg-indigo-500' },
-    { name: 'password-reset', tag: 'Security', color: 'bg-violet-500' },
-    { name: 'order-confirmed', tag: 'Transactional', color: 'bg-emerald-500' },
-    { name: 'newsletter', tag: 'Marketing', color: 'bg-amber-500' },
-  ];
+// ─── Channels ────────────────────────────────────────────────────────────────
 
-  const logs = [
-    { email: 'alex@acme.com', template: 'welcome-email' },
-    { email: 'sam@startup.io', template: 'order-confirmed' },
-    { email: 'riley@corp.com', template: 'password-reset' },
-  ];
+const CHANNELS = [
+  { icon: Mail, name: 'Email', status: 'Live', note: 'Templates, layouts, aliases, any SMTP' },
+  { icon: Smartphone, name: 'SMS', status: 'v2', note: 'Twilio, Termii, Africa\u2019s Talking' },
+  { icon: MessageCircle, name: 'WhatsApp', status: 'v2', note: 'Cloud API with your own number' },
+  { icon: Send, name: 'Telegram', status: 'v2', note: 'Your bot, your chats' },
+  { icon: MessageSquare, name: 'Kornekt', status: 'v2', note: 'Reach people inside Kornekt' },
+];
 
+function Channels() {
   return (
-    <div className="relative w-full max-w-md ml-auto">
-      {/* Floating stat — top left */}
-      <div className="absolute -top-8 -left-8 z-20 bg-emerald-500 text-white rounded-2xl px-5 py-3.5 shadow-2xl shadow-emerald-500/30">
-        <div className="text-2xl font-black">99.8%</div>
-        <div className="text-xs font-medium opacity-80 mt-0.5">Delivery rate</div>
-      </div>
-
-      {/* Floating stat — bottom right */}
-      <div className="absolute -bottom-6 -right-4 z-20 bg-slate-800 border border-slate-700 text-white rounded-2xl px-5 py-3.5 shadow-2xl">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs text-slate-400 font-medium">Live sends</span>
-        </div>
-        <div className="text-2xl font-black">2,847</div>
-      </div>
-
-      {/* Main card */}
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
-        <div className="flex items-center gap-1.5 px-4 py-3 bg-slate-800/60 border-b border-slate-700/60">
-          <span className="w-3 h-3 rounded-full bg-red-500/70" />
-          <span className="w-3 h-3 rounded-full bg-amber-500/70" />
-          <span className="w-3 h-3 rounded-full bg-emerald-500/70" />
-          <span className="ml-4 text-xs text-slate-500 font-mono">mail-service / templates</span>
-        </div>
-
-        <div className="p-4 space-y-2 border-b border-slate-700/60">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Templates</div>
-          {templates.map((t) => (
-            <div key={t.name} className="flex items-center gap-3 bg-slate-800/50 hover:bg-slate-800 rounded-lg px-3 py-2.5 transition-colors cursor-default group">
-              <div className={`w-2 h-2 rounded-full ${t.color} flex-shrink-0`} />
-              <span className="text-sm font-medium text-slate-200 font-mono flex-1">{t.name}</span>
-              <span className="text-[10px] font-semibold text-slate-500 bg-slate-700 rounded px-1.5 py-0.5">{t.tag}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-slate-400 transition-colors" />
+    <section className="border-b border-kor-border bg-kor-subtle">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-0 sm:grid-cols-3 lg:grid-cols-5">
+        {CHANNELS.map(({ icon: Icon, name, status, note }) => (
+          <div key={name} className="flex flex-col gap-2 px-2 py-7 sm:px-4">
+            <div className="flex items-center gap-2">
+              <Icon className="size-4 text-kor-fg" />
+              <span className="text-[14px] font-medium">{name}</span>
+              <Badge variant={status === 'Live' ? 'success' : 'muted'}>{status}</Badge>
             </div>
-          ))}
-        </div>
-
-        <div className="p-4 space-y-2">
-          <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Recent Sends</div>
-          {logs.map((log, i) => (
-            <div key={i} className="flex items-center gap-3 px-1">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0">
-                {log.email[0].toUpperCase()}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs font-medium text-slate-300 truncate">{log.email}</div>
-                <div className="text-[10px] text-slate-600 font-mono">{log.template}</div>
-              </div>
-              <div className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
-                <CheckCircle className="w-2.5 h-2.5" />
-                sent
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Stats Strip ──────────────────────────────────────────────────────────────
-
-function StatsStrip() {
-  const stats = [
-    { value: '< 200ms', label: 'Avg. send latency' },
-    { value: '3×', label: 'Automatic retry on failure' },
-    { value: 'HMAC', label: 'Signed unsubscribe tokens' },
-    { value: 'SPF · DKIM · DMARC', label: 'Deliverability built in' },
-  ];
-
-  return (
-    <section className="bg-slate-900 border-y border-slate-800">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8">
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <div className="text-2xl font-black mb-1 bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
-              {s.value}
-            </div>
-            <div className="text-xs text-slate-500 font-medium">{s.label}</div>
+            <p className="text-[12.5px] leading-snug text-kor-muted-fg">{note}</p>
           </div>
         ))}
       </div>
@@ -201,324 +133,171 @@ function StatsStrip() {
   );
 }
 
-// ─── Features teaser ─────────────────────────────────────────────────────────
+// ─── Features (all built and running in v1) ─────────────────────────────────
 
-const features = [
-  {
-    icon: Layers,
-    color: 'from-indigo-500 to-violet-600',
-    glow: 'shadow-indigo-500/20',
-    title: 'Multi-tenant apps',
-    description: 'One service, unlimited clients. Each app gets its own SMTP config, API key, templates, and send logs — fully isolated.',
-    bullets: ['Per-app SMTP transporter cache', 'API key scoped to each app', 'Role-based team members'],
-  },
-  {
-    icon: LayoutTemplate,
-    color: 'from-violet-500 to-purple-600',
-    glow: 'shadow-violet-500/20',
-    title: 'Handlebars templates',
-    description: 'Build reusable layouts and templates with Handlebars. Inject any JSON payload. CSS inlined automatically via Juice.',
-    bullets: ['Layouts with {{body}} slots', 'Payload schema validation', 'Live preview before sending'],
-  },
-  {
-    icon: Shield,
-    color: 'from-emerald-500 to-teal-600',
-    glow: 'shadow-emerald-500/20',
-    title: 'Deliverability first',
-    description: 'SPF, DKIM, DMARC guidance built in. Automatic List-Unsubscribe headers, plain-text alt, and a full unsubscribe system.',
-    bullets: ['One-click unsubscribe (RFC 8058)', 'Auto plain-text generation', 'DNS setup guide in the UI'],
-  },
-  {
-    icon: Zap,
-    color: 'from-amber-500 to-orange-500',
-    glow: 'shadow-amber-500/20',
-    title: 'REST API with retries',
-    description: 'Send emails from any backend with a single POST request. Automatic 3× retry with exponential backoff on failure.',
-    bullets: ['POST /v1/send with X-API-KEY', 'Full send log per app', 'Unsubscribe check before send'],
-  },
-  {
-    icon: Code2,
-    color: 'from-sky-500 to-cyan-600',
-    glow: 'shadow-sky-500/20',
-    title: 'Developer experience',
-    description: 'TypeScript throughout, Monaco editor in the UI, JSON payload schemas, and a full API you can integrate in minutes.',
-    bullets: ['Monaco code editor in browser', 'Payload schema editor', 'JWT + API key auth'],
-  },
-  {
-    icon: Users,
-    color: 'from-pink-500 to-rose-600',
-    glow: 'shadow-pink-500/20',
-    title: 'Team collaboration',
-    description: 'Invite team members to each app with owner, editor, or viewer roles. Superadmin panel for platform management.',
-    bullets: ['Owner / editor / viewer roles', 'Superadmin user management', 'Per-app member list'],
-  },
+const FEATURES = [
+  { icon: History, title: 'Template versions', body: 'Commit, activate and restore versions. Pin a version per send with "version", or roll back in one call.' },
+  { icon: AtSign, title: 'Sender aliases', body: 'Add billing@, support@ or hello@ as aliases, verify each address by email, then pick one per send.' },
+  { icon: Braces, title: 'Payload schemas', body: 'Describe the data each template expects, with types, examples and versions your team can share.' },
+  { icon: Layers, title: 'Layouts', body: 'Wrap templates in a shared header and footer. CSS is inlined automatically for every mail client.' },
+  { icon: Server, title: 'Bring your own SMTP', body: 'Each app connects its own provider: SES, Zoho, Hostinger, Google Workspace or your own server.' },
+  { icon: Users, title: 'Teams and permissions', body: 'Organisations, members and per-app read, write, delete and manage rights.' },
+  { icon: Bot, title: 'AI template help', body: 'Generate and improve templates and schemas with the language model your organisation picks.' },
+  { icon: FileCode2, title: 'SDK export', body: 'Download a typed client for your apps and templates in more than 20 languages.' },
+  { icon: MailX, title: 'Unsubscribe built in', body: 'Signed unsubscribe links and one-click List-Unsubscribe headers on every email.' },
+  { icon: LineChart, title: 'Logs and stats', body: 'Every send is logged with template, version, alias and status, plus a 30-day chart per app.' },
+  { icon: KeyRound, title: 'Keys per app', body: 'Each app has its own API key and SMTP settings, so products never share credentials.' },
+  { icon: Boxes, title: 'Self-hostable', body: 'Node.js and MongoDB. Run it on Kornekt or deploy your own copy with Nixpacks or Docker.' },
 ];
 
 function Features() {
   return (
-    <section className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1.5 text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-6">
-            Features
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-black tracking-tight text-slate-900 mb-5">
-            Everything you need to{' '}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              send at scale
+    <Section
+      eyebrow="Built today"
+      title="Everything a product team needs to send email"
+      lead="These features run in production on v1. v2 keeps all of them and adds the rest of a modern sending platform."
+    >
+      <div className="grid gap-px overflow-hidden rounded-xl border border-kor-border bg-kor-border sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map(({ icon: Icon, title, body }) => (
+          <div key={title} className="bg-kor-card p-6">
+            <span className="inline-flex size-9 items-center justify-center rounded-lg border border-kor-border bg-kor-subtle">
+              <Icon className="size-4 text-kor-primary-text" />
             </span>
-          </h2>
-          <p className="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            Built for developers who need a reliable, self-hosted email layer — not another SaaS subscription.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.title}
-                className="group bg-white border border-slate-200 hover:border-indigo-200 rounded-2xl p-6 transition-all hover:shadow-xl hover:shadow-slate-200/80 hover:-translate-y-1">
-                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${f.color} flex items-center justify-center shadow-lg ${f.glow} mb-5`}>
-                  <Icon className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900 mb-2">{f.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed mb-5">{f.description}</p>
-                <ul className="space-y-2">
-                  {f.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-xs text-slate-600">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="text-center mt-12">
-          <Link to="/features"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition-colors">
-            Explore all features in detail
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
+            <h3 className="mt-4 text-[15px] font-semibold">{title}</h3>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-kor-muted-fg">{body}</p>
+          </div>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }
 
-// ─── How it works ─────────────────────────────────────────────────────────────
+// ─── Steps ───────────────────────────────────────────────────────────────────
 
-const steps = [
-  {
-    step: '01',
-    icon: Globe,
-    title: 'Create an app & connect SMTP',
-    description: 'Register, create an Email App, and plug in your SMTP credentials — Hostinger, SendGrid, Gmail, or any provider. Each app gets a unique API key.',
-  },
-  {
-    step: '02',
-    icon: LayoutTemplate,
-    title: 'Build templates with Handlebars',
-    description: 'Use the Monaco editor in the browser to craft HTML email templates. Use layouts, inject dynamic data via {{variable}}, and preview instantly.',
-  },
-  {
-    step: '03',
-    icon: Zap,
-    title: 'Send via REST API',
-    description: 'POST to /v1/send with your API key and a JSON payload. We render the template, inline the CSS, check unsubscribes, and deliver — with retries.',
-  },
+function Steps() {
+  const steps = [
+    { n: '1', title: 'Create an app', body: 'Connect your SMTP provider and copy the app\u2019s API key.' },
+    { n: '2', title: 'Add a template', body: 'Write HTML with {{variables}}, preview it live, and commit a version.' },
+    { n: '3', title: 'Send', body: 'POST to /v1/send with the template slug, the recipient and the data.' },
+  ];
+  return (
+    <Section eyebrow="Quickstart" title="From sign-up to first email in three steps">
+      <div className="grid gap-4 md:grid-cols-3">
+        {steps.map((s) => (
+          <Card key={s.n} className="p-6">
+            <span className="inline-flex size-8 items-center justify-center rounded-full bg-kor-primary text-[13px] font-semibold text-kor-primary-fg">{s.n}</span>
+            <h3 className="mt-4 text-[15px] font-semibold">{s.title}</h3>
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-kor-muted-fg">{s.body}</p>
+          </Card>
+        ))}
+      </div>
+      <div className="mt-6">
+        <ButtonLink to="/docs#quickstart" variant="outline">Follow the quickstart <ArrowRight /></ButtonLink>
+      </div>
+    </Section>
+  );
+}
+
+// ─── What sets Kor Send apart ────────────────────────────────────────────────
+
+const ROWS: Array<[string, boolean, boolean]> = [
+  ['Template versions with pinning and restore', true, false],
+  ['Verified sender aliases chosen per send', true, false],
+  ['Typed payload schemas per template', true, false],
+  ['Your own SMTP provider per app', true, false],
+  ['Teams with per-app permissions', true, true],
+  ['Email, SMS, WhatsApp, Telegram in one API (v2)', true, false],
+  ['Self-hostable', true, false],
 ];
 
-function HowItWorks() {
+function Edge() {
   return (
-    <section className="py-28 bg-slate-950 relative overflow-hidden">
-      <div className="absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(circle at 30% 50%, rgba(99,102,241,0.08) 0%, transparent 60%),
-                            radial-gradient(circle at 70% 50%, rgba(139,92,246,0.06) 0%, transparent 60%)`,
-        }} />
-
-      <div className="relative max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs font-semibold text-slate-400 uppercase tracking-widest mb-6">
-            How it works
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-black tracking-tight text-white mb-5">
-            Up and running{' '}
-            <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
-              in minutes
-            </span>
-          </h2>
-          <p className="text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Three steps from zero to sending production emails.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-8 relative">
-          <div className="hidden lg:block absolute top-12 left-1/3 right-1/3 h-px bg-gradient-to-r from-transparent via-indigo-500/30 to-transparent" />
-
-          {steps.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <div key={s.step} className="relative">
-                <div className="bg-slate-900 border border-slate-700/80 hover:border-indigo-500/40 rounded-2xl p-8 transition-all hover:shadow-2xl hover:shadow-indigo-500/5 h-full">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-indigo-400" />
-                    </div>
-                    <span className="text-4xl font-black text-slate-800 select-none">{s.step}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-white mb-3">{s.title}</h3>
-                  <p className="text-sm text-slate-400 leading-relaxed">{s.description}</p>
-                </div>
-                {i < steps.length - 1 && (
-                  <div className="hidden lg:flex absolute -right-4 top-12 z-10 w-8 h-8 bg-slate-900 border border-slate-700 rounded-full items-center justify-center">
-                    <ChevronRight className="w-4 h-4 text-indigo-400" />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="text-center mt-12">
-          <Link to="/how-it-works"
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
-            See the detailed walkthrough
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── Developer Section ────────────────────────────────────────────────────────
-
-function DeveloperSection() {
-  const snippet = `curl -X POST https://your-server.com/v1/send \\
-  -H "X-API-KEY: your-api-key" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "template_slug": "welcome-email",
-    "recipient": "user@example.com",
-    "data": {
-      "name": "Alex",
-      "company": "Acme Corp"
-    }
-  }'`;
-
-  return (
-    <section className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 rounded-full px-4 py-1.5 text-xs font-semibold text-indigo-600 uppercase tracking-widest">
-            API-first
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-            One request.{' '}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              Email delivered.
-            </span>
-          </h2>
-          <p className="text-lg text-slate-500 leading-relaxed">
-            Integrate in minutes from any language. Pass your template slug, recipient, and a JSON data object — we handle the rest.
-          </p>
-
-          <ul className="space-y-4">
-            {[
-              { icon: Lock, text: 'Per-app API keys — no shared secrets' },
-              { icon: RefreshCw, text: 'Automatic retry with exponential backoff' },
-              { icon: Activity, text: 'Full send log per app for debugging' },
-            ].map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Icon className="w-4 h-4 text-indigo-600" />
-                </div>
-                <span className="text-sm text-slate-700 font-medium leading-relaxed pt-1.5">{text}</span>
-              </li>
+    <Section
+      eyebrow="Why Kor Send"
+      title="More control than a typical email API"
+      lead="Most sending APIs give you one sender, one provider and templates without history. Kor Send was built around the parts teams fight with every day."
+      className="bg-kor-subtle"
+    >
+      <Card className="overflow-hidden">
+        <table className="w-full text-left text-[14px]">
+          <thead className="border-b border-kor-border bg-kor-subtle text-[13px] text-kor-muted-fg">
+            <tr>
+              <th className="px-5 py-3 font-medium">Capability</th>
+              <th className="px-5 py-3 font-medium"><span className="inline-flex items-center gap-1.5 text-kor-fg"><BadgeCheck className="size-4 text-kor-primary-text" />Kor Send</span></th>
+              <th className="px-5 py-3 font-medium">Typical email API</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map(([label, us, them]) => (
+              <tr key={label} className="border-b border-kor-border last:border-0">
+                <td className="px-5 py-3">{label}</td>
+                <td className="px-5 py-3">{us ? <Check className="size-4 text-kor-primary-text" /> : <span className="text-kor-muted-fg">—</span>}</td>
+                <td className="px-5 py-3">{them ? <Check className="size-4 text-kor-muted-fg" /> : <span className="text-kor-muted-fg">—</span>}</td>
+              </tr>
             ))}
-          </ul>
-
-          <Link to="/docs"
-            className="group inline-flex items-center gap-2 text-indigo-600 font-semibold text-sm hover:text-indigo-800 transition-colors">
-            Read the full API docs
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-
-        {/* Code block */}
-        <div className="relative">
-          <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500/10 to-violet-500/10 rounded-3xl blur-2xl" />
-          <div className="relative bg-slate-950 border border-slate-700/80 rounded-2xl overflow-hidden shadow-2xl shadow-slate-900/40">
-            <div className="flex items-center justify-between px-5 py-3 bg-slate-900/80 border-b border-slate-700/60">
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-red-500/60" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/60" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/60" />
-              </div>
-              <span className="text-xs text-slate-500 font-mono">POST /v1/send</span>
-              <span className="text-xs font-semibold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-full">200 OK</span>
-            </div>
-            <div className="p-6 overflow-x-auto">
-              <pre className="text-xs leading-6 font-mono">
-                {snippet.split('\n').map((line, i) => (
-                  <div key={i} className="flex">
-                    <span className="text-slate-600 select-none w-5 flex-shrink-0 text-right mr-5">{i + 1}</span>
-                    <span className={
-                      line.includes('curl') || line.includes('-X') ? 'text-sky-400' :
-                      line.includes('-H') ? 'text-amber-400' :
-                      line.includes('-d') ? 'text-violet-400' :
-                      line.startsWith('  ') && (line.includes('"') || line.includes('{') || line.includes('}')) ? 'text-emerald-300' :
-                      'text-slate-300'
-                    }>{line}</span>
-                  </div>
-                ))}
-              </pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </tbody>
+        </table>
+      </Card>
+    </Section>
   );
 }
 
-// ─── Call To Action ───────────────────────────────────────────────────────────
+// ─── Roadmap ─────────────────────────────────────────────────────────────────
+
+const ROADMAP = [
+  { icon: Send, title: 'Emails API v2', body: 'to as a list, cc, bcc, reply-to, attachments, tags, batch sends and idempotency keys.' },
+  { icon: Webhook, title: 'Webhooks', body: 'Signed events for sent, delivered, bounced, opened, clicked and complained, with replay.' },
+  { icon: BadgeCheck, title: 'Domains', body: 'Add a domain, copy the DKIM, SPF and DMARC records, and verify them from the dashboard.' },
+  { icon: GitBranch, title: 'Scheduling and queue', body: 'Send later with scheduled_at, change or cancel before it goes, with retries in the background.' },
+  { icon: Users, title: 'Contacts and broadcasts', body: 'Audiences, segments and topics, and one-off campaigns with unsubscribe handled for you.' },
+  { icon: MessageSquare, title: 'Messages API', body: 'SMS, WhatsApp, Telegram and Kornekt through POST /v2/messages, with delivery receipts.' },
+];
+
+function Roadmap() {
+  return (
+    <Section
+      id="roadmap"
+      eyebrow="Coming in v2"
+      title="v2 adds the rest, and v1 keeps working"
+      lead="v2 lives beside v1 at /v2. Every v1 route stays as it is, covered by a compatibility test suite, and v1 keys work on v2."
+    >
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {ROADMAP.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="rounded-xl border border-dashed border-kor-border p-5">
+              <div className="flex items-center gap-2">
+                <Icon className="size-4 text-kor-accent-text" />
+                <h3 className="text-[14px] font-semibold">{title}</h3>
+              </div>
+              <p className="mt-2 text-[13px] leading-relaxed text-kor-muted-fg">{body}</p>
+            </div>
+          ))}
+        </div>
+        <div>
+          <CodeBlock samples={v2MessageSample} />
+          <p className="mt-3 text-[12.5px] text-kor-muted-fg">Preview of the planned v2 messages API. Not live yet.</p>
+        </div>
+      </div>
+    </Section>
+  );
+}
+
+// ─── Call to action ──────────────────────────────────────────────────────────
 
 function CallToAction() {
   return (
-    <section className="py-28 bg-slate-950 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-indigo-500/20 via-transparent to-transparent" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-600/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative max-w-3xl mx-auto px-6 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 shadow-2xl shadow-indigo-500/30 flex items-center justify-center mx-auto mb-8">
-          <Mail className="w-8 h-8 text-white" />
-        </div>
-        <h2 className="text-4xl lg:text-6xl font-black tracking-tight text-white mb-6">
-          Ready to take control of{' '}
-          <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent">
-            your email?
-          </span>
-        </h2>
-        <p className="text-lg text-slate-400 mb-10 leading-relaxed max-w-xl mx-auto">
-          Deploy once, use everywhere. No per-email pricing, no monthly limits, no black-box algorithms deciding if your email lands.
-        </p>
-        <div className="flex flex-wrap gap-4 justify-center">
-          <Link to="/register"
-            className="group inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl text-base transition-all shadow-2xl shadow-indigo-600/30 hover:-translate-y-0.5">
-            Get started — it's free
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Link>
-          <Link to="/login"
-            className="inline-flex items-center gap-2 border border-slate-700 hover:border-slate-500 bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-4 rounded-xl text-base transition-all">
-            Sign in
-          </Link>
+    <section>
+      <div className="mx-auto max-w-6xl px-5 py-20">
+        <div className="relative overflow-hidden rounded-2xl border border-kor-border bg-kor-card px-6 py-14 text-center shadow-kor-sm sm:px-12">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-kor-gradient" />
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Start sending with Kor Send</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[16px] text-kor-muted-fg">
+            Create an app, connect your SMTP and send your first template in a few minutes.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <ButtonLink to="/register" size="lg" variant="brand">Create an account <ArrowRight /></ButtonLink>
+            <ButtonLink to="/docs" size="lg" variant="outline">Read the docs</ButtonLink>
+          </div>
         </div>
       </div>
     </section>

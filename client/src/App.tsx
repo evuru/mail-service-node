@@ -19,6 +19,8 @@ import { LandingPage } from './pages/LandingPage';
 import { FeaturesPage } from './pages/FeaturesPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { DocsPage } from './pages/DocsPage';
+import { LegacyDocsPage } from './pages/LegacyDocsPage';
+import { DesignPage } from './pages/DesignPage';
 import { PricingPage } from './pages/PricingPage';
 import { PlatformSettingsPage } from './pages/PlatformSettingsPage';
 import SDKExportPage from './pages/SDKExportPage';
@@ -34,6 +36,8 @@ export default function App() {
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/docs" element={<DocsPage />} />
+        <Route path="/docs/legacy" element={<LegacyDocsPage />} />
+        <Route path="/design" element={<DesignPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
