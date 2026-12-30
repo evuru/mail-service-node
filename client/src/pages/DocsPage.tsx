@@ -55,6 +55,7 @@ const NAV: NavGroup[] = [
       { id: 'messages', label: 'Messages', status: 'v2' },
       { id: 'webhooks', label: 'Webhooks', status: 'v2' },
       { id: 'domains', label: 'Domains', status: 'v2' },
+      { id: 'bimi', label: 'Sender logos (BIMI)', status: 'v2' },
       { id: 'migration', label: 'Migrate from v1', status: 'v2' },
     ],
   },
@@ -417,6 +418,35 @@ export function DocsPage() {
 
           <Doc id="domains" title="Domains" status="v2">
             <p>Add a sending domain, copy the DKIM, SPF and DMARC records shown, and verify them from the dashboard or <code>POST /v2/domains/:id/verify</code>. Open and click tracking are switched on per domain.</p>
+          </Doc>
+
+          <Doc id="bimi" title="Sender logos (BIMI)" status="v2">
+            <p>
+              BIMI lets inboxes show your logo next to your emails. Kor Send walks each sending domain through it as the last step of domain setup.
+            </p>
+            <ul>
+              <li><strong>DMARC first.</strong> Your domain needs <code>p=quarantine</code> or <code>p=reject</code> at 100%. Kor Send checks the record and shows one to publish if yours is too weak.</li>
+              <li><strong>Upload your SVG logo.</strong> Kor Send converts it to SVG Tiny PS: square, with a title, and without scripts, links, animation or outside files. PNG and JPG logos can&rsquo;t be used; upload a vector version.</li>
+              <li><strong>Kor Send hosts it</strong> over HTTPS and gives you the exact TXT record to add.</li>
+              <li><strong>Gmail and Apple Mail</strong> also need a Verified Mark Certificate (VMC) or Common Mark Certificate (CMC). Upload it with the logo and Kor Send adds it to the record. Yahoo, Fastmail and others show the logo without one.</li>
+            </ul>
+            <Endpoint method="POST" path="/v2/bimi/check" />
+            <Endpoint method="PUT" path="/v2/bimi/logo" />
+            <Endpoint method="POST" path="/v2/bimi/:domain/verify" />
+            <CodeBlock samples={[{ label: 'cURL', code: `curl -X PUT ${BASE_URL}/v2/bimi/logo \\
+  -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "domain": "acme.com", "svg": "<svg viewBox=\\"0 0 100 100\\">…</svg>" }'` }, { label: 'Response', code: `{
+  "object": "bimi_logo",
+  "domain": "acme.com",
+  "logo_url": "${BASE_URL}/bimi/4ef9a417-5c1e-4d2a-9b6f-2f3c8a1d7e10/logo.svg",
+  "record": {
+    "host": "default._bimi.acme.com",
+    "type": "TXT",
+    "value": "v=BIMI1; l=${BASE_URL}/bimi/4ef9a417-5c1e-4d2a-9b6f-2f3c8a1d7e10/logo.svg; a=;"
+  },
+  "changes": ["Added a title with the brand name.", "Removed scripts."]
+}` }]} />
           </Doc>
 
           <Doc id="migration" title="Migrate from v1" status="v2">
