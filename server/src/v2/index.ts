@@ -14,12 +14,15 @@ import { templatesRouter } from './routes/templates';
 import { aliasesRouter } from './routes/aliases';
 import { messagesRouter, channelsRouter } from './routes/messages';
 import { devicesRouter, devicePhoneRouter } from './routes/devices';
+import { contactsRouter, segmentsRouter, topicsRouter, contactPropertiesRouter } from './routes/contacts';
+import { broadcastsRouter } from './routes/broadcasts';
 import type { TxtResolver } from '../domains/bimi';
 
 // Registers the queue job handlers.
 import './emails/pipeline';
 import './webhooks/events';
 import './messages/service';
+import './contacts/broadcasts';
 
 export interface V2Options {
   /** DNS TXT lookups, replaceable in tests. */
@@ -53,6 +56,11 @@ export function createV2Router(opts: V2Options = {}): Router {
   v2.use('/messages', messagesRouter(sendLimiter));
   v2.use('/channels', requireFullAccess, channelsRouter());
   v2.use('/devices', requireFullAccess, devicesRouter());
+  v2.use('/contacts', requireFullAccess, contactsRouter());
+  v2.use('/segments', requireFullAccess, segmentsRouter());
+  v2.use('/topics', requireFullAccess, topicsRouter());
+  v2.use('/contact-properties', requireFullAccess, contactPropertiesRouter());
+  v2.use('/broadcasts', requireFullAccess, broadcastsRouter());
 
   v2.use((_req, res) => v2Error(res, 404, 'not_found', 'This v2 route does not exist.'));
   return v2;

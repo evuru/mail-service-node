@@ -9,6 +9,7 @@ import { createBimiPublicRouter } from './v2/bimi';
 import { createV2Router, V2Options } from './v2';
 import { createTrackingRouter } from './v2/tracking';
 import { receiptsRouter } from './v2/routes/receipts';
+import { createUnsubscribeRouter } from './v2/contacts/unsubscribe';
 import { apiLimiter } from './middleware/rateLimit';
 
 /**
@@ -42,6 +43,7 @@ export function createApp(v2Options: V2Options = {}): Express {
   // Public, unauthenticated v2 pieces: BIMI logo hosting and open/click tracking.
   app.use('/bimi', apiLimiter, createBimiPublicRouter());
   app.use('/t', createTrackingRouter());
+  app.use('/u', apiLimiter, createUnsubscribeRouter());
 
   // OpenAPI spec — served at /v1/openapi.json so it sits under the API prefix
   app.get('/v1/openapi.json', (req, res) => {

@@ -18,6 +18,7 @@ export interface IBroadcast extends Document<string> {
   scheduled_at: Date | null;
   sent_at: Date | null;
   stats: { recipients: number; queued: number; skipped: number };
+  cursor: string | null;       // last contact id handled while sending
   created_at: Date;
   updated_at: Date;
 }
@@ -37,6 +38,7 @@ const BroadcastSchema = new Schema<IBroadcast>(
     status: { type: String, enum: ['draft', 'scheduled', 'queued', 'sending', 'sent', 'canceled', 'failed'], default: 'draft' },
     scheduled_at: { type: Date, default: null },
     sent_at: { type: Date, default: null },
+    cursor: { type: String, default: null },
     stats: { type: new Schema({ recipients: Number, queued: Number, skipped: Number }, { _id: false }), default: () => ({ recipients: 0, queued: 0, skipped: 0 }) },
   },
   { _id: false, timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } },
