@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import type { Express } from 'express';
 import { createApp } from '../../src/app';
+import type { V2Options } from '../../src/v2';
 import { User } from '../../src/models/User';
 import { EmailApp } from '../../src/models/EmailApp';
 import { Template } from '../../src/models/Template';
@@ -15,14 +16,14 @@ export type Harness = Awaited<ReturnType<typeof startHarness>>;
  * Starts everything a v1 test needs: a clean MongoDB database, an SMTP sink,
  * the Express app, and fixtures (one owner, two apps, templates, a schema).
  */
-export async function startHarness() {
+export async function startHarness(v2Options: V2Options = {}) {
   const uri = process.env.MONGODB_URI_TEST!;
   await mongoose.connect(uri);
   await mongoose.connection.dropDatabase();
   await Promise.all(Object.values(mongoose.models).map((m) => m.syncIndexes()));
 
   const smtp = await startSmtpSink();
-  const app: Express = createApp();
+  const app: Express = createApp(v2Options);
 
   const owner = await User.create({
     name: 'Ada Owner', email: 'owner@example.com',

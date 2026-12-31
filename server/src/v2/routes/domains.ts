@@ -84,7 +84,8 @@ export function domainsRouter(resolve?: TxtResolver): Router {
     let result;
     try {
       result = await verifyDomainRecords(d.records, d.created_at, resolve);
-    } catch {
+    } catch (err) {
+      console.warn('[v2 domains] DNS lookup failed:', (err as Error).message);
       throw new V2Error(502, 'dns_error', 'Could not look up DNS. Try again shortly.');
     }
     const changed = result.status !== d.status || JSON.stringify(result.records) !== JSON.stringify(d.records);

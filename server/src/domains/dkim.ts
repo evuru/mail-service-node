@@ -82,7 +82,7 @@ export async function verifyDomainRecords(
       ok = found.some((f) => /^v=DMARC1/i.test(f.trim()));
     }
     const withinWindow = now.getTime() - createdAt.getTime() < 72 * 3600_000;
-    checked.push({ ...r, status: ok ? 'verified' : withinWindow ? 'pending' : 'failed' });
+    checked.push({ record: r.record, name: r.name, type: r.type, value: r.value, required: r.required, status: ok ? 'verified' : withinWindow ? 'pending' : 'failed' });
   }
   const dkim = checked.find((r) => r.record === 'DKIM')!;
   return { records: checked, status: dkim.status === 'verified' ? 'verified' : dkim.status === 'failed' ? 'failed' : 'pending' };

@@ -8,3 +8,4 @@ process.env.MONGODB_URI_TEST =
 delete process.env.REDIS_URL; // in-memory rate limiting only
 delete process.env.CLIENT_URL;
 process.env.SERVER_URL = 'http://korsend.test';
+process.env.KORSEND_ALLOW_PRIVATE_URLS = 'true'; // v2 webhooks call a local test server
