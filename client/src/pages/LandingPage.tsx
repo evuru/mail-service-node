@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight, AtSign, BadgeCheck, BookOpen, Bot, Boxes, Braces, Check, FileCode2, GitBranch,
@@ -8,6 +8,7 @@ import { useAuthStore } from '../store/authStore';
 import { PublicPage } from '../components/PublicLayout';
 import { Badge, ButtonLink, Card, CodeBlock, cn } from '../kor/ui';
 import { v1Response, v1SendSamples, v2MessageSample } from '../kor/samples';
+import { Reveal, spotlightHandlers, useReducedMotion } from '../kor/motion';
 
 export function LandingPage() {
   const { token } = useAuthStore();
@@ -38,11 +39,11 @@ function Section({ id, eyebrow, title, lead, children, className }: {
   return (
     <section id={id} className={cn('border-b border-kor-border', className)}>
       <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-[13px] font-medium text-kor-primary-text">{eyebrow}</p>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
           {lead && <p className="mt-4 text-[16px] leading-relaxed text-kor-muted-fg">{lead}</p>}
-        </div>
+        </Reveal>
         <div className="mt-12">{children}</div>
       </div>
     </section>
@@ -54,9 +55,9 @@ function Section({ id, eyebrow, title, lead, children, className }: {
 function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-kor-border">
-      <div className="pointer-events-none absolute inset-0 bg-kor-glow" />
+      <div className="kor-float pointer-events-none absolute inset-0 bg-kor-glow" />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
+        className="kor-grid-drift pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
         style={{
           backgroundImage:
             'linear-gradient(rgb(var(--kor-border)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--kor-border)) 1px, transparent 1px)',
@@ -65,42 +66,85 @@ function Hero() {
       />
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
         <div className="min-w-0">
-          <a href="#roadmap" className="inline-flex max-w-full items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
+          <a href="#roadmap" style={enter(0)} className="kor-enter inline-flex max-w-full items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
             <span className="rounded-full bg-kor-gradient px-2 py-0.5 text-[11px] font-semibold text-kor-primary-fg">New</span>
             <span className="truncate">Kor Send v2 is on the way: webhooks, domains and messages</span>
             <ArrowRight className="size-3" />
           </a>
-          <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
+          <h1 style={enter(80)} className="kor-enter mt-6 text-[2.6rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
             Email and messages,{' '}
-            <span className="bg-kor-gradient-text bg-clip-text text-transparent">one API.</span>
+            <span className="kor-shimmer bg-kor-gradient-text bg-clip-text text-transparent">one API.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-kor-muted-fg">
+          <p style={enter(160)} className="kor-enter mt-5 max-w-xl text-[17px] leading-relaxed text-kor-muted-fg">
             Kor Send is the Kornekt sending platform for developers. Send transactional email today with versioned templates,
             verified sender aliases and your own SMTP. SMS, WhatsApp, Telegram and Kornekt messages join the same API in v2.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div style={enter(240)} className="kor-enter mt-8 flex flex-wrap gap-3">
             <ButtonLink to="/register" size="lg">Get an API key <ArrowRight /></ButtonLink>
             <ButtonLink to="/docs" size="lg" variant="outline"><BookOpen /> Read the docs</ButtonLink>
           </div>
-          <ul className="mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-2 text-[13.5px] text-kor-muted-fg">
+          <ul style={enter(320)} className="kor-enter mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-2 text-[13.5px] text-kor-muted-fg">
             {['Template versions and pinning', 'Verified sender aliases', 'Any SMTP provider', 'Typed payload schemas'].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="size-4 text-kor-primary-text" />{t}</li>
             ))}
           </ul>
         </div>
-        <div className="relative min-w-0">
-          <div className="absolute -inset-4 -z-10 rounded-3xl bg-kor-gradient opacity-20 blur-2xl" />
+        <div style={enter(200)} className="kor-enter relative min-w-0">
+          <div className="kor-float absolute -inset-4 -z-10 rounded-3xl bg-kor-gradient opacity-20 blur-2xl" />
           <CodeBlock samples={v1SendSamples} />
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-kor-border bg-kor-card px-4 py-3 shadow-kor-xs">
-            <span className="inline-flex size-7 items-center justify-center rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-              <Check className="size-4" />
-            </span>
-            <pre className="flex-1 overflow-x-auto font-mono text-[12px] leading-5 text-kor-muted-fg">{v1Response.replace(/\n\s*/g, ' ')}</pre>
-            <Badge variant="success">200 OK</Badge>
-          </div>
+          <SendResult />
         </div>
       </div>
     </section>
+  );
+}
+
+/** Inline delay for the hero's one-time entrance. */
+function enter(ms: number) {
+  return { '--kor-delay': `${ms}ms` } as React.CSSProperties;
+}
+
+/** The response row under the hero code: "Sending" for a moment, then 200 OK. Replays on hover. */
+function SendResult() {
+  const reduced = useReducedMotion();
+  const [phase, setPhase] = useState<'idle' | 'sending' | 'done'>(reduced ? 'done' : 'idle');
+  const [run, setRun] = useState(0);
+
+  useEffect(() => {
+    if (reduced) { setPhase('done'); return; }
+    setPhase('idle');
+    const a = window.setTimeout(() => setPhase('sending'), run === 0 ? 900 : 100);
+    const b = window.setTimeout(() => setPhase('done'), run === 0 ? 2100 : 1300);
+    return () => { window.clearTimeout(a); window.clearTimeout(b); };
+  }, [reduced, run]);
+
+  const done = phase === 'done';
+  return (
+    <div
+      onMouseEnter={() => { if (done && !reduced) setRun((n) => n + 1); }}
+      className="mt-3 flex items-center gap-3 rounded-xl border border-kor-border bg-kor-card px-4 py-3 shadow-kor-xs"
+      aria-live="polite"
+    >
+      <span
+        className={cn(
+          'inline-flex size-7 shrink-0 items-center justify-center rounded-md',
+          done ? 'kor-pop bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-kor-subtle text-kor-muted-fg',
+        )}
+      >
+        {done ? <Check className="size-4" /> : (
+          <span className={cn('size-3.5 rounded-full border-2 border-current border-t-transparent', phase === 'sending' && 'kor-spinner')} />
+        )}
+      </span>
+      <pre
+        className={cn(
+          'flex-1 overflow-x-auto font-mono text-[12px] leading-5 text-kor-muted-fg transition-opacity duration-500',
+          done ? 'opacity-100' : 'opacity-40',
+        )}
+      >
+        {done ? v1Response.replace(/\n\s*/g, ' ') : phase === 'sending' ? 'POST /v1/send …' : 'Ready to send'}
+      </pre>
+      {done ? <span className="kor-pop"><Badge variant="success">200 OK</Badge></span> : <Badge variant="muted">{phase === 'sending' ? 'Sending' : 'Idle'}</Badge>}
+    </div>
   );
 }
 
@@ -116,17 +160,18 @@ const CHANNELS = [
 
 function Channels() {
   return (
-    <section className="border-b border-kor-border bg-kor-subtle">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-0 sm:grid-cols-3 lg:grid-cols-5">
-        {CHANNELS.map(({ icon: Icon, name, status, note }) => (
-          <div key={name} className="flex flex-col gap-2 px-2 py-7 sm:px-4">
+    <section className="relative overflow-hidden border-b border-kor-border bg-kor-subtle">
+      <div className="kor-beam" aria-hidden />
+      <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-0 sm:grid-cols-3 lg:grid-cols-5">
+        {CHANNELS.map(({ icon: Icon, name, status, note }, i) => (
+          <Reveal key={name} delay={i * 70} className="flex flex-col gap-2 px-2 py-7 sm:px-4">
             <div className="flex items-center gap-2">
               <Icon className="size-4 text-kor-fg" />
               <span className="text-[14px] font-medium">{name}</span>
               <Badge variant={status === 'Live' ? 'success' : 'muted'}>{status}</Badge>
             </div>
             <p className="text-[12.5px] leading-snug text-kor-muted-fg">{note}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -158,14 +203,14 @@ function Features() {
       lead="These features run in production on v1. v2 keeps all of them and adds the rest of a modern sending platform."
     >
       <div className="grid gap-px overflow-hidden rounded-xl border border-kor-border bg-kor-border sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map(({ icon: Icon, title, body }) => (
-          <div key={title} className="bg-kor-card p-6">
-            <span className="inline-flex size-9 items-center justify-center rounded-lg border border-kor-border bg-kor-subtle">
+        {FEATURES.map(({ icon: Icon, title, body }, i) => (
+          <Reveal key={title} delay={(i % 3) * 80 + Math.floor(i / 3) * 40} className="kor-spotlight bg-kor-card p-6" {...spotlightHandlers()}>
+            <span className="kor-icon inline-flex size-9 items-center justify-center rounded-lg border border-kor-border bg-kor-subtle">
               <Icon className="size-4 text-kor-primary-text" />
             </span>
             <h3 className="mt-4 text-[15px] font-semibold">{title}</h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-kor-muted-fg">{body}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </Section>
@@ -182,15 +227,24 @@ function Steps() {
   ];
   return (
     <Section eyebrow="Quickstart" title="From sign-up to first email in three steps">
-      <div className="grid gap-4 md:grid-cols-3">
-        {steps.map((s) => (
-          <Card key={s.n} className="p-6">
+      <Reveal className="relative grid gap-4 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <Reveal key={s.n} delay={150 + i * 160}>
+          <Card className="kor-lift relative h-full p-6">
+            {i < steps.length - 1 && (
+              <div
+                aria-hidden
+                className="kor-draw absolute left-[72px] right-6 top-10 hidden h-px bg-kor-gradient opacity-70 md:block"
+                style={{ '--kor-delay': `${450 + i * 160}ms` } as React.CSSProperties}
+              />
+            )}
             <span className="inline-flex size-8 items-center justify-center rounded-full bg-kor-primary text-[13px] font-semibold text-kor-primary-fg">{s.n}</span>
             <h3 className="mt-4 text-[15px] font-semibold">{s.title}</h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-kor-muted-fg">{s.body}</p>
           </Card>
+          </Reveal>
         ))}
-      </div>
+      </Reveal>
       <div className="mt-6">
         <ButtonLink to="/docs#quickstart" variant="outline">Follow the quickstart <ArrowRight /></ButtonLink>
       </div>
@@ -218,6 +272,7 @@ function Edge() {
       lead="Most sending APIs give you one sender, one provider and templates without history. Kor Send was built around the parts teams fight with every day."
       className="bg-kor-subtle"
     >
+      <Reveal>
       <Card className="overflow-x-auto">
         <table className="w-full text-left text-[14px]">
           <thead className="border-b border-kor-border bg-kor-subtle text-[13px] text-kor-muted-fg">
@@ -228,16 +283,17 @@ function Edge() {
             </tr>
           </thead>
           <tbody>
-            {ROWS.map(([label, us, them]) => (
-              <tr key={label} className="border-b border-kor-border last:border-0">
+            {ROWS.map(([label, us, them], i) => (
+              <Reveal as="tr" key={label} delay={120 + i * 60} className="border-b border-kor-border last:border-0">
                 <td className="px-5 py-3">{label}</td>
                 <td className="px-5 py-3">{us ? <Check className="size-4 text-kor-primary-text" /> : <span className="text-kor-muted-fg">—</span>}</td>
                 <td className="px-5 py-3">{them ? <Check className="size-4 text-kor-muted-fg" /> : <span className="text-kor-muted-fg">—</span>}</td>
-              </tr>
+              </Reveal>
             ))}
           </tbody>
         </table>
       </Card>
+      </Reveal>
     </Section>
   );
 }
@@ -263,20 +319,20 @@ function Roadmap() {
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div className="grid min-w-0 gap-3 sm:grid-cols-2">
-          {ROADMAP.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-xl border border-dashed border-kor-border p-5">
+          {ROADMAP.map(({ icon: Icon, title, body }, i) => (
+            <Reveal key={title} delay={(i % 2) * 90 + Math.floor(i / 2) * 60} className="kor-lift rounded-xl border border-dashed border-kor-border bg-kor-bg p-5">
               <div className="flex items-center gap-2">
                 <Icon className="size-4 text-kor-accent-text" />
                 <h3 className="text-[14px] font-semibold">{title}</h3>
               </div>
               <p className="mt-2 text-[13px] leading-relaxed text-kor-muted-fg">{body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
-        <div className="min-w-0">
+        <Reveal delay={200} className="min-w-0">
           <CodeBlock samples={v2MessageSample} />
           <p className="mt-3 text-[12.5px] text-kor-muted-fg">Preview of the planned v2 messages API. Not live yet.</p>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );
@@ -288,8 +344,8 @@ function CallToAction() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-5 py-20">
-        <div className="relative overflow-hidden rounded-2xl border border-kor-border bg-kor-card px-6 py-14 text-center shadow-kor-sm sm:px-12">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-kor-gradient" />
+        <Reveal className="kor-ring-border relative isolate overflow-hidden rounded-2xl border border-kor-border bg-kor-card px-6 py-14 text-center shadow-kor-sm sm:px-12">
+          <div className="kor-float pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-kor-glow opacity-70" />
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Start sending with Kor Send</h2>
           <p className="mx-auto mt-3 max-w-xl text-[16px] text-kor-muted-fg">
             Create an app, connect your SMTP and send your first template in a few minutes.
@@ -298,7 +354,7 @@ function CallToAction() {
             <ButtonLink to="/register" size="lg" variant="brand">Create an account <ArrowRight /></ButtonLink>
             <ButtonLink to="/docs" size="lg" variant="outline">Read the docs</ButtonLink>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

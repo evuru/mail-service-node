@@ -77,8 +77,13 @@ export function themeVars(theme: KorTheme, mode: 'light' | 'dark'): Record<strin
   const textStops = stops.map((h) => (mode === 'light' ? readableOn(h, n.bg, 3) : readableOn(h, n.bg, 3, '#ffffff')));
   const gradientText = `linear-gradient(135deg, ${textStops.map((h, i) => `${h} ${Math.round((i / (textStops.length - 1)) * 100)}%`).join(', ')})`;
 
+  // Same stops with the first repeated at the end, so it can slide across text with no seam.
+  const loopStops = [...textStops, textStops[0]];
+  const gradientTextLoop = `linear-gradient(90deg, ${loopStops.map((h, i) => `${h} ${Math.round((i / (loopStops.length - 1)) * 100)}%`).join(', ')})`;
+
   return {
     '--kor-gradient-text': gradientText,
+    '--kor-gradient-text-loop': gradientTextLoop,
     '--kor-bg': channels(n.bg),
     '--kor-fg': channels(n.fg),
     '--kor-card': channels(n.card),
