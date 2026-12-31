@@ -8,6 +8,7 @@ import { buildOpenApiSpec } from './openapi';
 import { createBimiPublicRouter } from './v2/bimi';
 import { createV2Router, V2Options } from './v2';
 import { createTrackingRouter } from './v2/tracking';
+import { receiptsRouter } from './v2/routes/receipts';
 import { apiLimiter } from './middleware/rateLimit';
 
 /**
@@ -23,6 +24,8 @@ export function createApp(v2Options: V2Options = {}): Express {
 
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(cors({ origin: process.env.CLIENT_URL || '*', credentials: true }));
+  // Provider delivery receipts need the raw body for signature checks, so they sit before the JSON parser.
+  app.use('/v2/receipts', receiptsRouter());
   app.use(express.json({ limit: '10mb' }));
   app.use(requestLogger);
 

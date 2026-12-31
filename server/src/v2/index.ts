@@ -12,11 +12,14 @@ import { metricsRouter } from './routes/metrics';
 import { feedbackRouter } from './routes/feedback';
 import { templatesRouter } from './routes/templates';
 import { aliasesRouter } from './routes/aliases';
+import { messagesRouter, channelsRouter } from './routes/messages';
+import { devicesRouter, devicePhoneRouter } from './routes/devices';
 import type { TxtResolver } from '../domains/bimi';
 
 // Registers the queue job handlers.
 import './emails/pipeline';
 import './webhooks/events';
+import './messages/service';
 
 export interface V2Options {
   /** DNS TXT lookups, replaceable in tests. */
@@ -34,6 +37,9 @@ export function createV2Router(opts: V2Options = {}): Router {
   // BIMI keeps its own auth (it was the first v2 route).
   v2.use('/bimi', createBimiApiRouter(opts.resolveTxt));
 
+  // The phone side of the device gateway uses its own device token.
+  v2.use('/device', devicePhoneRouter());
+
   v2.use(requireV2Key);
   v2.use('/emails', emailsRouter(sendLimiter));
   v2.use('/api-keys', requireFullAccess, apiKeysRouter());
@@ -44,6 +50,9 @@ export function createV2Router(opts: V2Options = {}): Router {
   v2.use('/feedback', requireFullAccess, feedbackRouter());
   v2.use('/templates', requireFullAccess, templatesRouter());
   v2.use('/aliases', requireFullAccess, aliasesRouter());
+  v2.use('/messages', messagesRouter(sendLimiter));
+  v2.use('/channels', requireFullAccess, channelsRouter());
+  v2.use('/devices', requireFullAccess, devicesRouter());
 
   v2.use((_req, res) => v2Error(res, 404, 'not_found', 'This v2 route does not exist.'));
   return v2;

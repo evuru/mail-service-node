@@ -21,7 +21,7 @@ export interface IOutboundMessage extends Document<string> {
   delivered_at: Date | null;
   read_at: Date | null;
   provider_message_id: string | null;  // the provider's id, used to match delivery receipts
-  template: { name: string; language: string } | null;  // WhatsApp approved template, when used
+  template: { name: string; language: string; parameters: string[] } | null;  // WhatsApp approved template, when used
   tags: { name: string; value: string }[];
   created_at: Date;
   updated_at: Date;
@@ -44,7 +44,7 @@ const OutboundMessageSchema = new Schema<IOutboundMessage>(
     delivered_at:  { type: Date, default: null },
     read_at:       { type: Date, default: null },
     provider_message_id: { type: String, default: null },
-    template:      { type: new Schema({ name: String, language: String }, { _id: false }), default: null },
+    template:      { type: new Schema({ name: String, language: String, parameters: [String] }, { _id: false }), default: null },
     tags:          { type: [{ name: String, value: String, _id: false }], default: [] },
   },
   { _id: false, timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' } }
