@@ -30,3 +30,8 @@ jobs:
         working-directory: server
         env:
           MONGO_URL: mongodb://127.0.0.1:27017/korsend_v1_compat
+      - name: Run v2 tests
+        run: npx vitest run test/v2 test/domains test/channels
+        working-directory: server
+        env:
+          MONGO_URL: mongodb://127.0.0.1:27017/korsend_v2
