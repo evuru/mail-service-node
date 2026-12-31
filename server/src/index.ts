@@ -3,6 +3,7 @@ dotenv.config(); // fallback for plain `npm start` with a .env file; no-op when 
 
 import { connectDB } from './config/db';
 import { createApp } from './app';
+import { startWorker } from './v2/queue';
 
 const PORT = Number(process.env.PORT) || 4001;
 
@@ -15,6 +16,8 @@ const app = createApp();
 
 const start = async () => {
   await connectDB();
+  // v2 background work: queued and scheduled emails, webhooks, broadcasts, messages.
+  if (process.env.KORSEND_QUEUE_WORKER !== 'false') startWorker();
   app.listen(PORT, () => {
     console.log(`[[Server] http://localhost:${PORT} | MONGODB_ENV=${process.env.MONGODB_ENV} | NODE_ENV=${process.env.NODE_ENV}`);
   });

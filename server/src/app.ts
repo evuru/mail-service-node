@@ -5,14 +5,16 @@ import helmet from 'helmet';
 import { apiRoutes } from './routes';
 import { requestLogger } from './middleware/requestLogger';
 import { buildOpenApiSpec } from './openapi';
-import { createBimiApiRouter, createBimiPublicRouter } from './v2/bimi';
+import { createBimiPublicRouter } from './v2/bimi';
+import { createV2Router, V2Options } from './v2';
+import { createTrackingRouter } from './v2/tracking';
 import { apiLimiter } from './middleware/rateLimit';
 
 /**
  * Builds the Express app without connecting to MongoDB or listening on a port.
  * index.ts uses it for the real server; the v1 compatibility tests use it in process.
  */
-export function createApp(): Express {
+export function createApp(v2Options: V2Options = {}): Express {
   const app = express();
   const IS_PROD = process.env.NODE_ENV === 'production';
 
@@ -32,9 +34,11 @@ export function createApp(): Express {
 
   app.use('/v1', apiRoutes);
 
-  // v2 (additive; v1 above is unchanged). BIMI sender logos are the first v2 routes.
-  app.use('/v2/bimi', apiLimiter, createBimiApiRouter());
+  // v2 (additive; v1 above is unchanged).
+  app.use('/v2', createV2Router(v2Options));
+  // Public, unauthenticated v2 pieces: BIMI logo hosting and open/click tracking.
   app.use('/bimi', apiLimiter, createBimiPublicRouter());
+  app.use('/t', createTrackingRouter());
 
   // OpenAPI spec — served at /v1/openapi.json so it sits under the API prefix
   app.get('/v1/openapi.json', (req, res) => {
