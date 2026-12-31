@@ -129,7 +129,7 @@ export function PublicFooter() {
       <div className="mx-auto max-w-6xl px-5 py-14">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs">
-            <Logo withByline />
+            <Logo withByline animated />
             <p className="mt-4 text-sm leading-relaxed text-kor-muted-fg">
               Email, SMS, WhatsApp, Telegram and Kornekt messages from one API. Built for developers by Kornekt.
             </p>

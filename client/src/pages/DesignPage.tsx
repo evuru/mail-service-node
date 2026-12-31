@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight, Check, Mail, RotateCcw } from 'lucide-react';
 import { PublicPage } from '../components/PublicLayout';
 import { KorRoot, useDarkClass } from '../kor/KorRoot';
@@ -6,7 +6,7 @@ import { KORNEKT, BRAND_KEYS, THEMES, ThemeFamily, getTheme } from '../kor/theme
 import { contrast, textOn } from '../kor/color';
 import { useKorTheme } from '../kor/useKorTheme';
 import {
-  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, KornektMorph, LOGO_LOOP_MS, LogoMark, MorphHandle, Separator, Tabs, cn,
+  Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, CodeBlock, Input, Kbd, KornektMorph, LOGO_CYCLE, LOGO_MORPH_MS, LogoMark, Separator, Tabs, cn,
 } from '../kor/ui';
 
 const FAMILY_TITLE: Record<ThemeFamily, string> = {
@@ -47,16 +47,16 @@ function H2({ children, lead }: { children: React.ReactNode; lead?: string }) {
 }
 
 function LogoSection() {
-  const ref = useRef<MorphHandle>(null);
+  const [run, setRun] = useState(0);
   return (
     <>
-      <H2 lead="The Kor Send mark starts as the Kornekt K. Each of its four pills turns into one dot: lime becomes the top-left square, teal the top-right circle, pink the bottom-left circle and blue the bottom-right square. It plays on load, every 10 seconds and on hover, and stays still for people who ask for reduced motion.">
+      <H2 lead="The Kor Send mark starts as the Kornekt K. Each of its four pills turns into one dot: lime becomes the top-left square, teal the top-right circle, pink the bottom-left circle and blue the bottom-right square. The K rests for 3 to 5 seconds, morphs into the dots, the dots rest for 5 to 7 seconds, then they morph back, in the header and the footer. It stays still as the dots for people who ask for reduced motion.">
         Logo
       </H2>
       <div className="grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
         <Card className="flex flex-col items-center justify-center gap-6 p-10">
-          <KornektMorph ref={ref} autoplay loop={LOGO_LOOP_MS} className="size-40" title="Kornekt K becoming the Kor Send mark" />
-          <Button variant="outline" size="sm" onClick={() => ref.current?.play()}><RotateCcw /> Play again</Button>
+          <KornektMorph key={run} cycle={LOGO_CYCLE} duration={LOGO_MORPH_MS} className="size-40" title="Kornekt K becoming the Kor Send mark" />
+          <Button variant="outline" size="sm" onClick={() => setRun((n) => n + 1)}><RotateCcw /> Start again</Button>
         </Card>
         <Card className="flex flex-col items-center justify-center gap-3 p-8">
           <KornektMorph state="k" className="size-24" title="Kornekt K" />

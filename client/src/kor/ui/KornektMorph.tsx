@@ -81,15 +81,22 @@ export const prefersReducedMotion = () =>
 
 export interface MorphHandle { play: () => void }
 
+/** How long each form rests, in ms, as [shortest, longest]. A fresh value is picked every loop. */
+export interface MorphCycle { k: [number, number]; dots: [number, number] }
+
+const pick = ([lo, hi]: [number, number]) => lo + Math.random() * Math.max(0, hi - lo);
+
 /**
  * Animated Kor Send mark. With `autoplay` it starts as the Kornekt K and morphs into
- * the four dots; with `loop` (ms) it goes back to the K and morphs again on that interval,
- * skipping hidden tabs. `play()` runs it on demand, for example on hover.
+ * the four dots; with `loop` (ms) it goes back to the K and morphs again on that interval.
+ * With `cycle` it rests as the K, morphs into the dots, rests as the dots, morphs back,
+ * and repeats, with each rest drawn from the ranges given; it pauses while the tab is hidden.
+ * `play()` runs it on demand, for example on hover.
  * Under prefers-reduced-motion it shows the dots and never moves.
  */
 export const KornektMorph = forwardRef<MorphHandle, {
-  className?: string; autoplay?: boolean; loop?: number; state?: 'k' | 'dots'; duration?: number; delay?: number; title?: string;
-}>(({ className, autoplay = false, loop, state = 'dots', duration = 1100, delay = 350, title }, ref) => {
+  className?: string; autoplay?: boolean; loop?: number; cycle?: MorphCycle; state?: 'k' | 'dots'; duration?: number; delay?: number; title?: string;
+}>(({ className, autoplay = false, loop, cycle, state = 'dots', duration = 1100, delay = 350, title }, ref) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const lines = useRef<Array<SVGRectElement | null>>([]);
   const clip = useRef<SVGPolygonElement>(null);
@@ -164,7 +171,52 @@ export const KornektMorph = forwardRef<MorphHandle, {
 
   useImperativeHandle(ref, () => ({ play }), [play]);
 
+  // Cycle mode: K rests, morphs to dots, dots rest, morphs back, again and again.
+  const cycleK0 = cycle?.k[0]; const cycleK1 = cycle?.k[1];
+  const cycleD0 = cycle?.dots[0]; const cycleD1 = cycle?.dots[1];
   useEffect(() => {
+    if (cycleK0 === undefined || cycleK1 === undefined || cycleD0 === undefined || cycleD1 === undefined) return;
+    if (prefersReducedMotion()) { rest.current = 1; draw(1); return; }
+    let alive = true;
+    let timer: number | undefined;
+    let wake: (() => void) | undefined;
+    // Waits ms of visible time; a hidden tab pauses the clock.
+    const rest_ = (ms: number) => new Promise<void>((resolve) => {
+      let left = ms;
+      let since = performance.now();
+      const tick = () => {
+        if (!alive) { resolve(); return; }
+        if (document.hidden) { since = performance.now(); timer = window.setTimeout(tick, 250); return; }
+        const now = performance.now();
+        left -= now - since; since = now;
+        if (left <= 0) resolve(); else timer = window.setTimeout(tick, Math.min(left, 250));
+      };
+      wake = resolve;
+      timer = window.setTimeout(tick, Math.min(left, 250));
+    });
+    (async () => {
+      rest.current = 0; draw(0);
+      while (alive) {
+        await rest_(pick([cycleK0, cycleK1]));
+        if (!alive) break;
+        await run(0, 1, duration);
+        if (!alive) break;
+        await rest_(pick([cycleD0, cycleD1]));
+        if (!alive) break;
+        await run(1, 0, duration);
+      }
+    })();
+    return () => {
+      alive = false;
+      wake?.();
+      if (timer) window.clearTimeout(timer);
+      runToken.current++;
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, [cycleK0, cycleK1, cycleD0, cycleD1, duration, run, draw]);
+
+  useEffect(() => {
+    if (cycleK0 !== undefined) return; // the cycle effect above drives it
     rest.current = state === 'k' && !prefersReducedMotion() ? 0 : 1;
     draw(rest.current);
     if (autoplay) { rest.current = 0; draw(0); play(); }
@@ -177,7 +229,7 @@ export const KornektMorph = forwardRef<MorphHandle, {
       if (raf.current) cancelAnimationFrame(raf.current);
       if (timer) window.clearInterval(timer);
     };
-  }, [autoplay, loop, state, play, draw]);
+  }, [autoplay, loop, state, play, draw, cycleK0]);
 
   // Theme changes move the dot colours: redraw the resting state.
   useEffect(() => {
