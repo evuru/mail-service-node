@@ -5,6 +5,8 @@ import helmet from 'helmet';
 import { apiRoutes } from './routes';
 import { requestLogger } from './middleware/requestLogger';
 import { buildOpenApiSpec } from './openapi';
+import { createBimiApiRouter, createBimiPublicRouter } from './v2/bimi';
+import { apiLimiter } from './middleware/rateLimit';
 
 /**
  * Builds the Express app without connecting to MongoDB or listening on a port.
@@ -29,6 +31,10 @@ export function createApp(): Express {
   }
 
   app.use('/v1', apiRoutes);
+
+  // v2 (additive; v1 above is unchanged). BIMI sender logos are the first v2 routes.
+  app.use('/v2/bimi', apiLimiter, createBimiApiRouter());
+  app.use('/bimi', apiLimiter, createBimiPublicRouter());
 
   // OpenAPI spec — served at /v1/openapi.json so it sits under the API prefix
   app.get('/v1/openapi.json', (req, res) => {
