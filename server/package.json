@@ -13,7 +13,10 @@
     "seed:prod": "dotenv -e .env.prod -- ts-node src/seed.ts",
     "migrate:indexes:dev": "dotenv -e .env.dev -- ts-node src/scripts/migrateIndexes.ts",
     "migrate:indexes:staging": "dotenv -e .env.staging -- ts-node src/scripts/migrateIndexes.ts",
-    "migrate:indexes:prod": "dotenv -e .env.prod -- ts-node src/scripts/migrateIndexes.ts"
+    "migrate:indexes:prod": "dotenv -e .env.prod -- ts-node src/scripts/migrateIndexes.ts",
+    "test": "vitest run",
+    "test:v1": "vitest run test/v1",
+    "test:live": "vitest run test/live"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -38,12 +41,19 @@
     "@types/express": "^4.17.21",
     "@types/ioredis": "^4.28.10",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/mailparser": "^3.4.5",
     "@types/node": "^20.10.0",
     "@types/nodemailer": "^6.4.14",
+    "@types/smtp-server": "^3.5.10",
+    "@types/supertest": "^6.0.2",
     "@types/uuid": "^9.0.7",
     "dotenv-cli": "^7.3.0",
+    "mailparser": "^3.7.2",
+    "smtp-server": "^3.13.6",
+    "supertest": "^7.1.0",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.3.2"
+    "typescript": "^5.3.2",
+    "vitest": "^3.2.4"
   }
 }

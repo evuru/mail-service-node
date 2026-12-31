@@ -9,7 +9,8 @@
     "build:staging": "tsc && vite build --mode staging",
     "build:prod": "tsc && vite build --mode production",
     "preview": "vite preview",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "build:preview": "vite build --config vite.preview.config.ts"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.6.0",

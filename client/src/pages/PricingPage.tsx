@@ -472,7 +472,7 @@ function ComparisonTable() {
 
 const faqs = [
   {
-    q: 'What SMTP providers work with MailService?',
+    q: 'What SMTP providers work with Kor Send?',
     a: 'Any SMTP provider — Hostinger, GoDaddy, SendGrid, Mailgun, Zoho, Brevo, Gmail Workspace, Amazon SES, or your own mail server. You configure the credentials; we use them.',
   },
   {
