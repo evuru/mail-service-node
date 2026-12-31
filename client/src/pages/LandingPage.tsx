@@ -9,6 +9,7 @@ import { PublicPage } from '../components/PublicLayout';
 import { Badge, ButtonLink, Card, CodeBlock, cn } from '../kor/ui';
 import { v1Response, v1SendSamples, v2MessageSample } from '../kor/samples';
 import { Reveal, spotlightHandlers, useReducedMotion } from '../kor/motion';
+import { ChannelCrew } from '../kor/crew/ChannelCrew';
 
 export function LandingPage() {
   const { token } = useAuthStore();
@@ -64,7 +65,7 @@ function Hero() {
           backgroundSize: '44px 44px',
         }}
       />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-6 pt-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr]">
         <div className="min-w-0">
           <a href="#roadmap" style={enter(0)} className="kor-enter inline-flex max-w-full items-center gap-2 rounded-full border border-kor-border bg-kor-card py-1 pl-1 pr-3 text-[12.5px] text-kor-muted-fg shadow-kor-xs hover:text-kor-fg">
             <span className="rounded-full bg-kor-gradient px-2 py-0.5 text-[11px] font-semibold text-kor-primary-fg">New</span>
@@ -94,6 +95,9 @@ function Hero() {
           <CodeBlock samples={v1SendSamples} />
           <SendResult />
         </div>
+      </div>
+      <div className="relative mx-auto max-w-6xl px-5">
+        <ChannelCrew />
       </div>
     </section>
   );
