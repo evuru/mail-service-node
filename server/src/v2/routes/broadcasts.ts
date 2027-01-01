@@ -57,8 +57,10 @@ export function broadcastsRouter(): Router {
   r.post('/', wrap(async (req, res) => {
     const fields: Partial<IBroadcast> = { app_id: req.emailApp!._id };
     await apply(req, fields, req.body ?? {}, true);
+    // Check scheduled_at before saving, so a bad date doesn't leave a draft behind.
+    const at = req.body?.send === true ? parseScheduledAt(req.body?.scheduled_at) : null;
     const b = await Broadcast.create(fields);
-    if (req.body?.send === true) await startBroadcast(b, parseScheduledAt(req.body?.scheduled_at));
+    if (req.body?.send === true) await startBroadcast(b, at);
     res.status(201).json(serialize(b));
   }));
 

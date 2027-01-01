@@ -113,6 +113,10 @@ describe('contacts, segments, topics and properties', () => {
     await makeJobsDue(); await drain();
     expect(h.smtp.messages).toHaveLength(0);
 
+    const before = await request(h.app).get('/v2/broadcasts?limit=100').set(auth());
+    const far = await request(h.app).post('/v2/broadcasts').set(auth()).send({ segment_id: segment, from: 'news@acme.test', subject: 'Too far', html: '<p>x</p>', send: true, scheduled_at: new Date(Date.now() + 40 * 86400_000).toISOString() });
+    expect(far.status).toBe(422);
+    expect((await request(h.app).get('/v2/broadcasts?limit=100').set(auth())).body.data.length).toBe(before.body.data.length);
     const now = await request(h.app).post('/v2/broadcasts').set(auth()).send({ segment_id: segment, from: 'news@acme.test', subject: 'Now', html: '<p>no link here</p>', send: true });
     await drain(); await drain();
     expect((await request(h.app).get(`/v2/broadcasts/${now.body.id}`).set(auth())).body.status).toBe('sent');
