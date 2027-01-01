@@ -5,6 +5,108 @@ layer(base);
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── coss ui tokens (src/coss, MIT, from github.com/cosscom/ui) ─────────────
+   coss ui's components read these names. They point at the Kornekt theme's kor-*
+   variables, so coss components follow the theme picker and light/dark mode. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-caret-blink: 1s ease-out infinite caret-blink;
+  @keyframes skeleton { to { background-position: -200% 0; } }
+  @keyframes caret-blink { 0%, 70%, to { opacity: 1; } 20%, 50% { opacity: 0; } }
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: rgb(var(--kor-bg));
+  --foreground: rgb(var(--kor-fg));
+  --card: rgb(var(--kor-card));
+  --card-foreground: rgb(var(--kor-fg));
+  --popover: rgb(var(--kor-card));
+  --popover-foreground: rgb(var(--kor-fg));
+  --primary: rgb(var(--kor-fg));
+  --primary-foreground: rgb(var(--kor-bg));
+  --secondary: rgb(var(--kor-fg) / 0.04);
+  --secondary-foreground: rgb(var(--kor-fg));
+  --muted: rgb(var(--kor-fg) / 0.04);
+  --muted-foreground: rgb(var(--kor-muted-fg));
+  --accent: rgb(var(--kor-fg) / 0.04);
+  --accent-foreground: rgb(var(--kor-fg));
+  --destructive: #ef4444;
+  --destructive-foreground: #b91c1c;
+  --info: rgb(var(--kor-primary));
+  --info-foreground: rgb(var(--kor-primary-text));
+  --success: #10b981;
+  --success-foreground: #047857;
+  --warning: #f59e0b;
+  --warning-foreground: #b45309;
+  --border: rgb(var(--kor-fg) / 0.09);
+  --input: rgb(var(--kor-fg) / 0.11);
+  --ring: rgb(var(--kor-ring));
+  --chart-1: rgb(var(--kor-mark-4));
+  --chart-2: rgb(var(--kor-mark-2));
+  --chart-3: rgb(var(--kor-mark-3));
+  --chart-4: rgb(var(--kor-mark-1));
+  --chart-5: #f59e0b;
+  --sidebar: rgb(var(--kor-bg));
+  --sidebar-foreground: rgb(var(--kor-muted-fg));
+  --sidebar-primary: rgb(var(--kor-fg));
+  --sidebar-primary-foreground: rgb(var(--kor-bg));
+  --sidebar-accent: rgb(var(--kor-fg) / 0.05);
+  --sidebar-accent-foreground: rgb(var(--kor-fg));
+  --sidebar-border: rgb(var(--kor-fg) / 0.07);
+  --sidebar-ring: rgb(var(--kor-ring));
+}
+.dark {
+  --destructive: color-mix(in srgb, #ef4444 90%, white);
+  --destructive-foreground: #f87171;
+  --success-foreground: #34d399;
+  --warning-foreground: #fbbf24;
+  --border: rgb(var(--kor-fg) / 0.08);
+  --input: rgb(var(--kor-fg) / 0.1);
+}
+
 @theme {
   --color-brand-50: rgb(var(--kor-p-50));
   --color-brand-100: rgb(var(--kor-p-100));
