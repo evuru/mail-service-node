@@ -10,6 +10,7 @@ import { createV2Router, V2Options } from './v2';
 import { createTrackingRouter } from './v2/tracking';
 import { receiptsRouter } from './v2/routes/receipts';
 import { createUnsubscribeRouter } from './v2/contacts/unsubscribe';
+import { usageTracker } from './v2/usage';
 import { apiLimiter } from './middleware/rateLimit';
 
 /**
@@ -29,6 +30,8 @@ export function createApp(v2Options: V2Options = {}): Express {
   app.use('/v2/receipts', receiptsRouter());
   app.use(express.json({ limit: '10mb' }));
   app.use(requestLogger);
+  // Counts calls per app and API version after each response (for the v1 to v2 migration view).
+  app.use(usageTracker);
 
   // Serve built React client in production
   if (IS_PROD) {
