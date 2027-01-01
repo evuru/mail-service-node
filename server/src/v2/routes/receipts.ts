@@ -13,6 +13,7 @@ import { receiptUrl, setMessageStatus, handleInbound } from '../messages/service
  *   Twilio:   status callback, signed with X-Twilio-Signature
  *   WhatsApp: Meta webhook (GET verification + POST signed with X-Hub-Signature-256
  *             when credentials.app_secret is set; verify token = the receipt token)
+ *   Telegram: bot webhook (setWebhook with secret_token = the receipt token), for replies
  */
 const TWILIO: Record<string, MessageStatus> = { sent: 'sent', delivered: 'delivered', read: 'read', undelivered: 'failed', failed: 'failed' };
 const WHATSAPP: Record<string, MessageStatus> = { sent: 'sent', delivered: 'delivered', read: 'read', failed: 'failed' };
@@ -51,7 +52,7 @@ export function receiptsRouter(): Router {
         if (params.MessageSid && params.MessageStatus) {
           await apply(c.app_id, 'twilio', params.MessageSid, TWILIO[params.MessageStatus], params.ErrorMessage || params.ErrorCode);
         } else if (params.From && params.Body !== undefined) {
-          await handleInbound(c.app_id, c.channel, params.From.replace(/^whatsapp:/, ''), params.Body);
+          await handleInbound(c.app_id, c.channel, params.From.replace(/^whatsapp:/, ''), params.Body, 'twilio', params.MessageSid ?? null);
         }
         res.type('text/xml').send('<Response></Response>');
         return;
@@ -69,9 +70,20 @@ export function receiptsRouter(): Router {
               await apply(c.app_id, 'whatsapp_cloud', s.id, WHATSAPP[s.status], s.errors?.[0]?.title);
             }
             for (const m of v.messages ?? []) {
-              if (m.type === 'text' && m.from) await handleInbound(c.app_id, 'whatsapp', `+${m.from}`, m.text?.body ?? '');
+              if (m.type === 'text' && m.from) await handleInbound(c.app_id, 'whatsapp', `+${m.from}`, m.text?.body ?? '', 'whatsapp_cloud', m.id ?? null);
             }
           }
+        }
+        res.json({ ok: true });
+        return;
+      }
+      if (c.provider === 'telegram') {
+        // setWebhook with secret_token = the receipt token; Telegram sends it back on every update.
+        if (!safeEqual(req.get('x-telegram-bot-api-secret-token') ?? '', c.receipt_token)) { res.status(403).end(); return; }
+        const update = JSON.parse(raw.toString('utf8') || '{}');
+        const m = update.message;
+        if (m?.chat?.id !== undefined && typeof m.text === 'string') {
+          await handleInbound(c.app_id, 'telegram', String(m.chat.id), m.text, 'telegram', m.message_id !== undefined ? String(m.message_id) : null);
         }
         res.json({ ok: true });
         return;

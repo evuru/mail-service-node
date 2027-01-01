@@ -72,7 +72,7 @@ async function requireDevice(req: Request, res: Response, next: NextFunction) {
  *   POST /v2/device/heartbeat
  *   POST /v2/device/messages/claim       { limit? }  up to 50 messages, now "sending"
  *   POST /v2/device/messages/:id/status  { status: sent | delivered | failed, error? }
- *   POST /v2/device/inbound              { from, text }  replies; STOP opts the sender out
+ *   POST /v2/device/inbound              { from, text }  messages customers send to the phone (filed in the inbox; STOP opts out)
  */
 export function devicePhoneRouter(): Router {
   const r = Router();
@@ -100,7 +100,7 @@ export function devicePhoneRouter(): Router {
     const from = str(req.body?.from, 'from', { required: true, max: 20 })!;
     if (!isE164(from)) throw validation('from must be a phone number in E.164 format');
     const text = str(req.body?.text, 'text', { max: 1600 }) ?? '';
-    const optedOut = await handleInbound(req.smsDevice!.app_id, 'sms', from, text);
+    const optedOut = await handleInbound(req.smsDevice!.app_id, 'sms', from, text, 'device');
     res.json({ object: 'inbound', opted_out: optedOut });
   }));
   return r;

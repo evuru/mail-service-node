@@ -7,6 +7,8 @@ export interface IContact extends Document<string> {
   email: string;
   first_name: string | null;
   last_name: string | null;
+  phone: string | null;           // E.164, for SMS and WhatsApp
+  telegram: string | null;        // Telegram chat id or @username
   unsubscribed: boolean;
   properties: Record<string, string | number>;
   segment_ids: string[];
@@ -22,6 +24,8 @@ const ContactSchema = new Schema<IContact>(
     email: { type: String, required: true, lowercase: true, trim: true },
     first_name: { type: String, default: null },
     last_name: { type: String, default: null },
+    phone: { type: String, default: null },
+    telegram: { type: String, default: null },
     unsubscribed: { type: Boolean, default: false },
     properties: { type: Schema.Types.Mixed, default: {} },
     segment_ids: { type: [String], default: [] },
@@ -32,6 +36,7 @@ const ContactSchema = new Schema<IContact>(
 ContactSchema.index({ app_id: 1, email: 1 }, { unique: true });
 ContactSchema.index({ app_id: 1, created_at: -1, _id: -1 });
 ContactSchema.index({ app_id: 1, segment_ids: 1 });
+ContactSchema.index({ app_id: 1, phone: 1 }, { sparse: true });
 
 export const Contact = model<IContact>('Contact', ContactSchema);
 

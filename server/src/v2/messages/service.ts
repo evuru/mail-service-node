@@ -11,6 +11,7 @@ import { obj, publicBaseNoReq, str } from '../http';
 import { enqueue, registerJobHandler, backoffMs } from '../queue';
 import { emitEvent, WebhookEventType } from '../webhooks/events';
 import { parseScheduledAt } from '../emails/pipeline';
+import { recordInbound, recordOutbound } from './inbox';
 
 export const CHANNELS: MessageChannel[] = ['sms', 'whatsapp', 'telegram', 'kornekt'];
 const MAX_TEXT = { sms: 1600, whatsapp: 4096, telegram: 4096, kornekt: 4096 } as const;
@@ -61,7 +62,6 @@ export async function createMessage(app: IEmailApp, input: CreateMessageInput): 
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw validation('The request body must be a JSON object');
   const channel = str(input.channel, 'channel', { required: true }) as MessageChannel;
   if (!CHANNELS.includes(channel)) throw validation(`channel must be one of ${CHANNELS.join(', ')}`);
-  if (channel === 'kornekt') throw new V2Error(422, 'channel_unavailable', 'The Kornekt channel is not available in this build yet.');
   const to = str(input.to, 'to', { required: true, max: 64 })!.trim();
   const problem = recipientProblem(channel, to);
   if (problem) throw validation(problem);
@@ -87,8 +87,9 @@ export async function createMessage(app: IEmailApp, input: CreateMessageInput): 
   const requested = str(input.provider, 'provider', { max: 50 });
   const config = await ChannelConfig.findOne({ app_id: app._id, channel, enabled: true });
   const provider = requested ?? config?.provider;
-  if (!provider) throw new V2Error(422, 'channel_not_configured', `No provider is connected for ${channel}. Connect one with POST /v2/channels.`);
-  if (provider !== 'device' && (!config || config.provider !== provider)) {
+  if (!provider) throw new V2Error(422, 'channel_not_configured', `No provider is connected for ${channel}. Connect one with POST /v2/channels, or send with "provider": "sandbox" to test without one.`);
+  if (channel === 'kornekt' && provider !== 'sandbox') throw new V2Error(422, 'channel_unavailable', 'The Kornekt channel has no provider yet. Use "provider": "sandbox" to build and test against it.');
+  if (provider !== 'device' && provider !== 'sandbox' && (!config || config.provider !== provider)) {
     throw new V2Error(422, 'channel_not_configured', `The ${provider} provider is not connected for ${channel} on this app.`);
   }
 
@@ -102,6 +103,7 @@ export async function createMessage(app: IEmailApp, input: CreateMessageInput): 
       const m = await getProvider('device')!.send({ appId: app._id, channel, to, text, options: input.device_id !== undefined ? { device_id: input.device_id } : undefined });
       if (tags.length) { m.tags = tags; await OutboundMessage.updateOne({ _id: m._id }, { $set: { tags } }); }
       await emitEvent(app._id, 'message.queued', messageWebhookData(m));
+      await recordOutbound(m);
       return m;
     } catch (e) {
       if (e instanceof MessageError) throw new V2Error(e.code === 'not_found' ? 404 : 422, e.code, e.message);
@@ -113,6 +115,7 @@ export async function createMessage(app: IEmailApp, input: CreateMessageInput): 
   const m = await OutboundMessage.create({ app_id: app._id, channel, provider, to, text, template, tags, status: 'queued' });
   await enqueue('message.send', m._id, { appId: app._id, runAt: scheduledAt ?? new Date(), maxAttempts: MAX_SEND_ATTEMPTS });
   await emitEvent(app._id, 'message.queued', messageWebhookData(m, scheduledAt ? { scheduled_at: scheduledAt.toISOString() } : {}));
+  await recordOutbound(m);
   return m;
 }
 
@@ -125,8 +128,14 @@ async function failSuppressed(app: IEmailApp, channel: MessageChannel, to: strin
 registerJobHandler('message.send', async (job) => {
   const m = await OutboundMessage.findById(job.ref_id);
   if (!m || m.status !== 'queued') return;
-  const config = await ChannelConfig.findOne({ app_id: m.app_id, channel: m.channel, provider: m.provider });
   const adapter = getAdapter(m.provider);
+  if (m.provider === 'sandbox' && adapter) {
+    const r = await adapter.send(m, {}, null, { receiptUrl: null });
+    await setMessageStatus(m, 'sent', { provider_message_id: r.provider_message_id, attempts: job.attempts });
+    await setMessageStatus(m, r.status);
+    return;
+  }
+  const config = await ChannelConfig.findOne({ app_id: m.app_id, channel: m.channel, provider: m.provider });
   if (!config || !adapter) {
     await setMessageStatus(m, 'failed', { error_message: `The ${m.provider} provider is no longer connected` });
     return;
@@ -153,8 +162,12 @@ registerJobHandler('message.send', async (job) => {
 
 const STOP_WORDS = /^\s*(stop|stopall|unsubscribe|cancel|end|quit|opt\s?out)\s*$/i;
 
-/** An incoming message from a recipient. STOP and friends opt them out of the channel. */
-export async function handleInbound(appId: string, channel: MessageChannel, from: string, text: string): Promise<boolean> {
+/**
+ * A message from a customer: filed in the inbox (message.received). STOP and
+ * friends also opt them out of the channel. Returns whether they opted out.
+ */
+export async function handleInbound(appId: string, channel: MessageChannel, from: string, text: string, provider: string | null = null, providerMessageId: string | null = null): Promise<boolean> {
+  await recordInbound(appId, channel, from, text, provider, providerMessageId);
   if (!STOP_WORDS.test(text)) return false;
   await Suppression.updateOne(
     { app_id: appId, channel, address: from.toLowerCase() },

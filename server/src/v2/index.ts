@@ -20,6 +20,8 @@ import { messagesRouter, channelsRouter } from './routes/messages';
 import { devicesRouter, devicePhoneRouter } from './routes/devices';
 import { contactsRouter, segmentsRouter, topicsRouter, contactPropertiesRouter } from './routes/contacts';
 import { broadcastsRouter } from './routes/broadcasts';
+import { conversationsRouter, inboundRouter } from './routes/conversations';
+import { appIconRouter } from './routes/appIcon';
 import type { TxtResolver } from '../domains/bimi';
 
 // Registers the queue job handlers.
@@ -60,6 +62,7 @@ export function createV2Router(opts: V2Options = {}): Router {
   // Everything below acts on one app: the key's app, or the one a person picked.
   v2.use(requireApp, memberGuard);
   v2.use('/emails', emailsRouter(sendLimiter));
+  v2.use('/app-icon', requireFullAccess, appIconRouter());
   v2.use('/api-keys', requireManage, apiKeysRouter());
   v2.use('/domains', requireManage, domainsRouter(opts.resolveTxt));
   v2.use('/webhooks', requireManage, webhooksRouter());
@@ -70,6 +73,8 @@ export function createV2Router(opts: V2Options = {}): Router {
   v2.use('/templates', requireFullAccess, templatesRouter());
   v2.use('/aliases', requireFullAccess, aliasesRouter());
   v2.use('/messages', messagesRouter(sendLimiter));
+  v2.use('/conversations', requireFullAccess, conversationsRouter(sendLimiter));
+  v2.use('/inbound', requireFullAccess, inboundRouter());
   v2.use('/channels', requireManage, channelsRouter());
   v2.use('/devices', requireManage, devicesRouter());
   v2.use('/contacts', requireFullAccess, contactsRouter());

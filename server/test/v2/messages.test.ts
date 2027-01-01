@@ -232,9 +232,11 @@ describe('phone-sent SMS (device gateway)', () => {
     }
   });
 
-  it('the Kornekt channel says it is not available yet', async () => {
-    const r = await request(h.app).post('/v2/messages').set(auth()).send({ channel: 'kornekt', to: 'user_1', text: 'hi' });
+  it('the Kornekt channel has no real provider yet, only the sandbox', async () => {
+    const r = await request(h.app).post('/v2/messages').set(auth()).send({ channel: 'kornekt', to: 'user_1', text: 'hi', provider: 'twilio' });
     expect(r.status).toBe(422);
     expect(r.body.name).toBe('channel_unavailable');
+    const ok = await request(h.app).post('/v2/messages').set(auth()).send({ channel: 'kornekt', to: 'user_1', text: 'hi', provider: 'sandbox' });
+    expect(ok.status).toBe(200);
   });
 });

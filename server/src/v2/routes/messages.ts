@@ -84,7 +84,7 @@ export function channelsRouter(): Router {
 
   r.post('/', wrap(async (req, res) => {
     const channel = str(req.body?.channel, 'channel', { required: true }) as MessageChannel;
-    if (!CHANNELS.includes(channel) || channel === 'kornekt') throw validation('channel must be sms, whatsapp or telegram');
+    if (!CHANNELS.includes(channel)) throw validation(`channel must be one of ${CHANNELS.join(', ')}`);
     const provider = str(req.body?.provider, 'provider', { required: true, max: 50 })!;
     const sender = str(req.body?.sender, 'sender', { max: 64 }) ?? null;
     const credsIn = obj(req.body?.credentials, 'credentials') ?? {};

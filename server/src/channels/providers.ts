@@ -17,6 +17,7 @@ export interface DeliveryResult {
   status: 'sent' | 'delivered';
 }
 
+
 export class ProviderError extends Error {
   /** retry: the provider was unreachable or busy (network, 429, 5xx). */
   constructor(message: string, public retry: boolean) { super(message); }
@@ -182,6 +183,7 @@ const whatsappCloud: ProviderAdapter = {
 
 const telegram: ProviderAdapter = {
   id: 'telegram', label: 'Telegram Bot API', channels: ['telegram'], credentialFields: ['bot_token'],
+  receipts: true, // the receipt URL takes replies: setWebhook(url, secret_token = the token at the end of the URL)
   validate(creds) {
     if (!/^\d{5,15}:[A-Za-z0-9_-]{30,}$/.test(creds.bot_token)) return 'bot_token must be the token BotFather gave you, like 123456:ABC…';
     return null;
@@ -196,8 +198,22 @@ const telegram: ProviderAdapter = {
   },
 };
 
+// ─── Sandbox (no provider yet) ───────────────────────────────────────────────
+
+/**
+ * Sends nothing. Messages go through the whole pipeline (queue, statuses,
+ * webhooks, inbox) and end as "delivered", so an app can be built and tested
+ * before any provider account exists. Works on every channel, Kornekt included.
+ */
+const sandbox: ProviderAdapter = {
+  id: 'sandbox', label: 'Sandbox (sends nothing)', channels: ['sms', 'whatsapp', 'telegram', 'kornekt'], credentialFields: [],
+  async send(msg) {
+    return { provider_message_id: `sbx_${msg._id.replace(/-/g, '').slice(0, 16)}`, status: 'delivered' };
+  },
+};
+
 const adapters = new Map<string, ProviderAdapter>(
-  [termii, twilio, africasTalking, httpGateway, whatsappCloud, telegram].map((a) => [a.id, a]),
+  [termii, twilio, africasTalking, httpGateway, whatsappCloud, telegram, sandbox].map((a) => [a.id, a]),
 );
 
 export function registerAdapter(a: ProviderAdapter): void { adapters.set(a.id, a); }
@@ -208,6 +224,7 @@ export function listAdapters(): ProviderAdapter[] { return [...adapters.values()
 export function recipientProblem(channel: MessageChannel, to: string): string | null {
   if (channel === 'sms' || channel === 'whatsapp') return isE164(to) ? null : 'to must be a phone number in E.164 format, e.g. +2348012345678';
   if (channel === 'telegram') return /^-?\d{5,20}$|^@[A-Za-z0-9_]{5,32}$/.test(to) ? null : 'to must be a Telegram chat id or @username that has messaged your bot';
+  if (channel === 'kornekt') return /^[A-Za-z0-9_-]{3,64}$/.test(to) ? null : 'to must be a Kornekt user id';
   return null;
 }
 

@@ -7,22 +7,23 @@ import { Organization } from '../../models/Organization';
 import { Plan } from '../../models/Plan';
 import { AccessToken, IAccessToken, UserSettings } from '../../models/AccountSettings';
 import { clearAppTransporter } from '../../config/smtp';
+import { AppIcon } from '../../models/AppIcon';
 import { getPlanLimitsForOwner } from '../../services/planLimits';
 import { sha256 } from '../../lib/secretBox';
 import { newAccessToken } from '../auth';
 import { entitlementsForOwner } from '../entitlements';
-import { wrap, str, bool, iso, isEmail } from '../http';
+import { wrap, str, bool, iso, isEmail, publicBase } from '../http';
 import { notFound, validation, V2Error } from '../errors';
 
 const perms = (m: IAppMember) => ({ read: canRead(m), write: canWrite(m), delete: canDelete(m), manage: canManage(m) });
 
 /** An app as v2 shows it. SMTP password never leaves; the API key only for managers. */
-export function serializeApp(a: IEmailApp, m: IAppMember | null, superadmin = false) {
+export function serializeApp(a: IEmailApp, m: IAppMember | null, superadmin = false, base = '') {
   const p = m ? perms(m) : { read: true, write: superadmin, delete: superadmin, manage: superadmin };
   return {
     object: 'app', id: a._id, name: a.app_name, url: a.app_url || null, owner_id: a.owner_id,
     smtp: { host: a.smtp_host, port: a.smtp_port, secure: a.smtp_secure, user: a.smtp_user, from_name: a.smtp_from_name, from_email: a.smtp_from_email, password_set: !!a.smtp_pass },
-    role: m?.role ?? null, permissions: p,
+    role: m?.role ?? null, permissions: p, icon_url: `${base}/icons/${a._id}`,
     ...(p.manage ? { api_key: a.api_key } : {}),
     created_at: iso(a.created_at),
   };
@@ -74,7 +75,7 @@ export function accountRouter(): Router {
         const o = orgByOwner.get(ownerId);
         return {
           owner_id: ownerId, organization: o ? { id: o._id, name: o.name, slug: o.slug } : null, own: ownerId === user._id,
-          apps: apps.filter((a) => a.owner_id === ownerId).map((a) => ({ id: a._id, name: a.app_name, role: byApp.get(a._id)?.role ?? null, permissions: perms(byApp.get(a._id)!) })),
+          apps: apps.filter((a) => a.owner_id === ownerId).map((a) => ({ id: a._id, name: a.app_name, icon_url: `${publicBase(req)}/icons/${a._id}`, role: byApp.get(a._id)?.role ?? null, permissions: perms(byApp.get(a._id)!) })),
         };
       }),
     });
@@ -145,7 +146,7 @@ export function appsRouter(): Router {
     const memberships = await AppMember.find({ user_id: user._id });
     const byApp = new Map(memberships.map((m) => [m.app_id, m]));
     const apps = await EmailApp.find({ _id: { $in: [...byApp.keys()] } }).sort({ created_at: -1 });
-    res.json({ object: 'list', has_more: false, data: apps.map((a) => serializeApp(a, byApp.get(a._id) ?? null)) });
+    res.json({ object: 'list', has_more: false, data: apps.map((a) => serializeApp(a, byApp.get(a._id) ?? null, false, publicBase(req))) });
   }));
 
   r.post('/', wrap(async (req, res) => {
@@ -161,12 +162,12 @@ export function appsRouter(): Router {
       smtp_from_name: name, ...smtpPatch(b),
     });
     const m = await AppMember.create({ app_id: app._id, user_id: user._id, role: 'owner', ...permissionsFromRole('owner') });
-    res.status(201).json(serializeApp(app, m));
+    res.status(201).json(serializeApp(app, m, false, publicBase(req)));
   }));
 
   r.get('/:id', wrap(async (req, res) => {
     const { app, m } = await membership(req, req.params.id);
-    res.json(serializeApp(app, m, req.v2User!.role === 'superadmin'));
+    res.json(serializeApp(app, m, req.v2User!.role === 'superadmin', publicBase(req)));
   }));
 
   r.patch('/:id', wrap(async (req, res) => {
@@ -183,7 +184,7 @@ export function appsRouter(): Router {
       clearAppTransporter(app._id);
     }
     const updated = await EmailApp.findByIdAndUpdate(app._id, { $set: update }, { new: true });
-    res.json(serializeApp(updated!, m, req.v2User!.role === 'superadmin'));
+    res.json(serializeApp(updated!, m, req.v2User!.role === 'superadmin', publicBase(req)));
   }));
 
   r.delete('/:id', wrap(async (req, res) => {
@@ -191,6 +192,7 @@ export function appsRouter(): Router {
     if (!p.manage) throw new V2Error(403, 'forbidden', 'You need manage permission to delete this app.');
     if (req.body?.confirm !== app.app_name) throw validation(`To delete, send { "confirm": "${app.app_name}" }`);
     await EmailApp.deleteOne({ _id: app._id });
+    await AppIcon.deleteOne({ app_id: app._id });
     await AppMember.deleteMany({ app_id: app._id });
     clearAppTransporter(app._id);
     res.json({ object: 'app', id: app._id, deleted: true });
