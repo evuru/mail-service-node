@@ -58,7 +58,12 @@ export function templatesRouter(): Router {
     res.status(201).json(serialize(t, true));
   }));
 
-  r.get('/:id', wrap(async (req, res) => res.json(serialize(await find(req, false), true))));
+  r.get('/:id', wrap(async (req, res) => {
+    const t = await find(req, false);
+    const live = t.active_version ? await TemplateVersion.findOne({ template_id: t._id, version: t.active_version }).lean() : null;
+    // draft_changed: the draft has edits that sends do not use until you publish.
+    res.json({ ...serialize(t, true), draft_changed: live ? live.html !== t.body_html || live.subject !== t.subject : true });
+  }));
 
   r.patch('/:id', wrap(async (req, res) => {
     const t = await find(req, true);
@@ -115,6 +120,47 @@ export function templatesRouter(): Router {
       object: 'list', has_more: false,
       data: versions.map((v) => ({ object: 'template_version', version: v.version, subject: v.subject, note: v.note, published: v.version === t.active_version, created_at: iso(v.created_at) })),
     });
+  }));
+
+  const versionOf = async (req: Request, t: ITemplate) => {
+    const v = Number(req.params.v);
+    if (!Number.isInteger(v) || v < 1) throw validation('version must be a positive integer');
+    const tv = await TemplateVersion.findOne({ template_id: t._id, version: v });
+    if (!tv) throw notFound('Version');
+    return tv;
+  };
+
+  r.get('/:id/versions/:v', wrap(async (req, res) => {
+    const t = await find(req, false);
+    const tv = await versionOf(req, t);
+    res.json({ object: 'template_version', template_id: t._id, version: tv.version, subject: tv.subject, html: tv.html, note: tv.note, published: tv.version === t.active_version, created_at: iso(tv.created_at) });
+  }));
+
+  // Roll back or forward: sends use this version from now on. The draft is not touched.
+  r.post('/:id/versions/:v/publish', wrap(async (req, res) => {
+    const t = await find(req, true);
+    const tv = await versionOf(req, t);
+    t.active_version = tv.version;
+    await t.save();
+    res.json(serialize(t, true));
+  }));
+
+  // Copy a version into the draft, to edit from there. Sends keep using the published version.
+  r.post('/:id/versions/:v/restore', wrap(async (req, res) => {
+    const t = await find(req, true);
+    const tv = await versionOf(req, t);
+    t.body_html = tv.html;
+    t.subject = tv.subject;
+    await t.save();
+    res.json(serialize(t, true));
+  }));
+
+  r.delete('/:id/versions/:v', wrap(async (req, res) => {
+    const t = await find(req, true);
+    const tv = await versionOf(req, t);
+    if (tv.version === t.active_version) throw new V2Error(409, 'conflict', 'This version is published. Publish another version before deleting it.');
+    await tv.deleteOne();
+    res.json({ object: 'template_version', version: tv.version, deleted: true });
   }));
 
   r.post('/:id/render', wrap(async (req, res) => {

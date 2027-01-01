@@ -6,6 +6,20 @@ import { notFound, validation, V2Error } from '../errors';
 import { emitEvent } from '../webhooks/events';
 import { serializeContact } from '../contacts/serialize';
 import { parseCsv } from '../contacts/csv';
+import { isE164 } from '../../channels/types';
+
+function phoneOf(v: unknown): string | null | undefined {
+  if (v === undefined) return undefined;
+  if (v === null || v === '') return null;
+  if (typeof v !== 'string' || !isE164(v)) throw validation('phone must be in E.164 format, e.g. +2348012345678');
+  return v;
+}
+function telegramOf(v: unknown): string | null | undefined {
+  if (v === undefined) return undefined;
+  if (v === null || v === '') return null;
+  if (typeof v !== 'string' || !/^-?\d{5,20}$|^@[A-Za-z0-9_]{5,32}$/.test(v)) throw validation('telegram must be a chat id or @username');
+  return v;
+}
 
 const KEY_RE = /^[a-z][a-z0-9_]{0,49}$/;
 const MAX_IMPORT_ROWS = 10_000;
@@ -75,6 +89,8 @@ export function contactsRouter(): Router {
       app_id: appId, email,
       first_name: str(b.first_name, 'first_name', { max: 100 }) ?? null,
       last_name: str(b.last_name, 'last_name', { max: 100 }) ?? null,
+      phone: phoneOf(b.phone) ?? null,
+      telegram: telegramOf(b.telegram) ?? null,
       unsubscribed: bool(b.unsubscribed, 'unsubscribed') ?? false,
       properties: await checkProperties(appId, b.properties),
       segment_ids: (await checkSegments(appId, b.segment_ids)) ?? [],
@@ -97,7 +113,7 @@ export function contactsRouter(): Router {
     const emailCol = header.indexOf('email');
     if (emailCol < 0) throw validation('csv needs an email column');
     const defs = new Map((await ContactProperty.find({ app_id: appId }).lean()).map((d) => [d.key, d]));
-    const unknown = header.filter((h) => h && !['email', 'first_name', 'last_name', 'unsubscribed'].includes(h) && !defs.has(h));
+    const unknown = header.filter((h) => h && !['email', 'first_name', 'last_name', 'unsubscribed', 'phone', 'telegram'].includes(h) && !defs.has(h));
 
     let created = 0; let updated = 0;
     const errors: { row: number; message: string }[] = [];
@@ -112,6 +128,8 @@ export function contactsRouter(): Router {
         if (col === emailCol || val === '') return;
         if (h === 'first_name' || h === 'last_name') set[h] = val.slice(0, 100);
         else if (h === 'unsubscribed') set.unsubscribed = /^(true|yes|1)$/i.test(val);
+        else if (h === 'phone') { if (isE164(val)) set.phone = val; else bad = 'phone must be in E.164 format'; }
+        else if (h === 'telegram') set.telegram = val;
         else if (defs.has(h)) {
           if (defs.get(h)!.type === 'number') {
             const n = Number(val);
@@ -138,6 +156,8 @@ export function contactsRouter(): Router {
     if (b.first_name !== undefined) c.first_name = str(b.first_name, 'first_name', { max: 100 }) ?? null;
     if (b.last_name !== undefined) c.last_name = str(b.last_name, 'last_name', { max: 100 }) ?? null;
     if (b.unsubscribed !== undefined) c.unsubscribed = bool(b.unsubscribed, 'unsubscribed')!;
+    if (b.phone !== undefined) c.phone = phoneOf(b.phone) ?? null;
+    if (b.telegram !== undefined) c.telegram = telegramOf(b.telegram) ?? null;
     if (b.properties !== undefined) c.properties = { ...c.properties, ...(await checkProperties(c.app_id, b.properties)) };
     const segs = await checkSegments(c.app_id, b.segment_ids);
     if (segs) c.segment_ids = segs;
@@ -258,7 +278,7 @@ export function contactPropertiesRouter(): Router {
   r.get('/', wrap(async (req, res) => res.json(await listPage(ContactProperty, req, { app_id: req.emailApp!._id }, serializeProperty))));
   r.post('/', wrap(async (req, res) => {
     const key = str(req.body?.key, 'key', { required: true, max: 50 })!;
-    if (!KEY_RE.test(key) || ['email', 'first_name', 'last_name', 'unsubscribed'].includes(key)) throw validation('key must start with a letter and use lower-case letters, numbers and _ (and not be a built-in field)');
+    if (!KEY_RE.test(key) || ['email', 'first_name', 'last_name', 'unsubscribed', 'phone', 'telegram'].includes(key)) throw validation('key must start with a letter and use lower-case letters, numbers and _ (and not be a built-in field)');
     const type = req.body?.type;
     if (!['string', 'number'].includes(type)) throw validation('type must be string or number');
     if (await ContactProperty.exists({ app_id: req.emailApp!._id, key })) throw new V2Error(409, 'conflict', `Property "${key}" already exists.`);

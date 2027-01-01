@@ -1,7 +1,8 @@
 import { Schema, model, Document } from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 
-export type JobType = 'email.send' | 'webhook.deliver' | 'broadcast.send' | 'message.send';
+// Extensions can add their own job types (see src/extensions.ts).
+export type JobType = 'email.send' | 'webhook.deliver' | 'broadcast.send' | 'message.send' | (string & {});
 export type JobStatus = 'pending' | 'running' | 'done' | 'failed' | 'canceled';
 
 /** A unit of background work. MongoDB is the queue, so no extra service is needed. */

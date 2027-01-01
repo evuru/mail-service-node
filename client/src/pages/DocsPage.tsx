@@ -51,6 +51,8 @@ const NAV: NavGroup[] = [
     title: 'Kor Send v2',
     items: [
       { id: 'v2-overview', label: 'Overview', status: 'v2' },
+      { id: 'v2-versions', label: 'Versions and usage', status: 'v2' },
+      { id: 'accounts', label: 'Accounts and apps', status: 'v2' },
       { id: 'api-keys', label: 'API keys', status: 'v2' },
       { id: 'v2-emails', label: 'Emails', status: 'v2' },
       { id: 'domains', label: 'Domains and DKIM', status: 'v2' },
@@ -58,9 +60,11 @@ const NAV: NavGroup[] = [
       { id: 'deliverability', label: 'Bounces and metrics', status: 'v2' },
       { id: 'v2-templates', label: 'Templates and aliases', status: 'v2' },
       { id: 'messages', label: 'Messages', status: 'v2' },
+      { id: 'inbox', label: 'Inbox (two-way)', status: 'v2' },
       { id: 'contacts', label: 'Contacts', status: 'v2' },
       { id: 'broadcasts', label: 'Broadcasts', status: 'v2' },
       { id: 'bimi', label: 'Sender logos (BIMI)', status: 'v2' },
+      { id: 'app-icons', label: 'App icons', status: 'v2' },
       { id: 'migration', label: 'Migrate from v1', status: 'v2' },
     ],
   },
@@ -389,6 +393,47 @@ export function DocsPage() {
             </ul>
           </Doc>
 
+          <Doc id="v2-versions" title="Versions and usage" status="v2">
+            <p>
+              Kor Send has two API versions side by side. <strong>v1</strong> is stable and frozen: its routes and responses will not change, so
+              existing apps keep working. <strong>v2</strong> is current and gets every new feature. <code>GET /v2</code> lists both, with no key needed,
+              and <code>GET /v2/openapi.json</code> is the full v2 reference as OpenAPI 3.1, which the SDKs are generated from.
+            </p>
+            <Endpoint method="GET" path="/v2" />
+            <Endpoint method="GET" path="/v2/openapi.json" />
+            <Endpoint method="GET" path="/v2/usage" />
+            <p>
+              <code>GET /v2/usage?from=2027-01-01&amp;to=2027-01-31</code> counts calls per day, per version and per route, with errors, so you can
+              see how much of your traffic still uses v1 before you switch it off.
+            </p>
+            <p>
+              Templates keep numbered versions too: <code>GET /v2/templates/:id/versions/:v</code> reads one, <code>POST …/versions/:v/publish</code>
+              rolls back to it, <code>POST …/versions/:v/restore</code> copies it into the draft, and <code>DELETE …/versions/:v</code> removes an
+              unpublished one. <code>GET /v2/templates/:id</code> shows <code>draft_changed</code> when the draft differs from the live version.
+            </p>
+          </Doc>
+
+          <Doc id="accounts" title="Accounts and apps" status="v2">
+            <p>
+              App keys act on their own app. People can use v2 too, with a dashboard session or a personal access token (<code>kpat_…</code>), and
+              choose the app with the <code>Kor-App-Id</code> header. Without the header, calls go to the active app. Members get the permissions
+              their role gives them in that app: read, write, delete and manage.
+            </p>
+            <Endpoint method="GET" path="/v2/account" />
+            <Endpoint method="PUT" path="/v2/account/active-app" />
+            <Endpoint method="POST" path="/v2/account/tokens" />
+            <Endpoint method="GET" path="/v2/apps" />
+            <Endpoint method="POST" path="/v2/apps/:id/members" />
+            <p>
+              <code>GET /v2/account</code> returns you, your organization and plan, what the plan unlocks, the active app, and every app you can use
+              grouped by owner, which is what the account switcher shows. <code>/v2/apps</code> creates, edits and deletes apps (deleting needs
+              <code>confirm</code> set to the app&rsquo;s name), rotates the app key and manages members. An app always keeps at least one manager.
+            </p>
+            <CodeBlock samples={[{ label: 'cURL', code: `curl ${BASE_URL}/v2/emails \\
+  -H "Authorization: Bearer $KORSEND_ACCESS_TOKEN" \\
+  -H "Kor-App-Id: 4ef9a417-5c1e-4d2a-9b6f-2f3c8a1d7e10"` }]} />
+          </Doc>
+
           <Doc id="api-keys" title="API keys" status="v2">
             <Endpoint method="POST" path="/v2/api-keys" />
             <p>
@@ -562,6 +607,25 @@ function verify(secret, headers, rawBody) {
             </p>
           </Doc>
 
+          <Doc id="inbox" title="Inbox (two-way)" status="v2">
+            <p>
+              Customers can message you first. Every inbound SMS, WhatsApp or Telegram message lands in a conversation, one per customer and channel,
+              linked to the contact with that phone number or Telegram id. You get a <code>message.received</code> webhook, and replying sends on
+              the same channel. Texting STOP still unsubscribes.
+            </p>
+            <Endpoint method="GET" path="/v2/conversations" />
+            <Endpoint method="GET" path="/v2/conversations/:id/messages" />
+            <Endpoint method="POST" path="/v2/conversations/:id/messages" />
+            <Endpoint method="PATCH" path="/v2/conversations/:id" />
+            <Endpoint method="POST" path="/v2/inbound" />
+            <p>
+              Filter the list with <code>status</code>, <code>channel</code> or <code>unread=true</code>. <code>PATCH</code> closes a conversation
+              or marks it read. <code>POST /v2/inbound</code> records a message your own system received, for providers Kor Send doesn&rsquo;t
+              connect to yet. The <code>sandbox</code> provider works on every channel with no account, so you can build and test the whole flow
+              before you choose a real provider.
+            </p>
+          </Doc>
+
           <Doc id="contacts" title="Contacts" status="v2">
             <p>
               <code>/v2/contacts</code> stores the people you write to: <code>email</code>, <code>first_name</code>, <code>last_name</code>,
@@ -616,6 +680,28 @@ function verify(secret, headers, rawBody) {
   },
   "changes": ["Added a title with the brand name.", "Removed scripts."]
 }` }]} />
+          </Doc>
+
+          <Doc id="app-icons" title="App icons" status="v2">
+            <p>
+              Every app has an icon. Until you choose one it shows the app&rsquo;s initials. Design one from a shape, a glyph or your initials and
+              Kornekt colours, or upload a small logo: SVG, PNG, WebP or JPEG, 50 KB at most. Uploaded SVGs must not contain scripts, event
+              handlers or outside links.
+            </p>
+            <Endpoint method="GET" path="/v2/app-icon/options" />
+            <Endpoint method="PUT" path="/v2/app-icon" />
+            <Endpoint method="DELETE" path="/v2/app-icon" />
+            <CodeBlock samples={[{ label: 'Preset', code: `curl -X PUT ${BASE_URL}/v2/app-icon \\
+  -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "preset": { "shape": "rounded", "glyph": "rocket", "background": "#5f7aed", "foreground": "#FFFFFF" } }'` }, { label: 'Upload', code: `curl -X PUT ${BASE_URL}/v2/app-icon \\
+  -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "upload": { "content_type": "image/png", "data": "iVBORw0KGgo…" } }'` }]} />
+            <p>
+              The image is served at <code>{BASE_URL}/icons/:app_id</code>, and <code>icon_url</code> on <code>/v2/apps</code> and
+              <code>/v2/account</code> points to it.
+            </p>
           </Doc>
 
           <Doc id="migration" title="Migrate from v1" status="v2">

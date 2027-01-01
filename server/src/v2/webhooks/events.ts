@@ -8,7 +8,7 @@ import { signWebhook } from './signing';
 export const WEBHOOK_EVENTS = [
   'email.sent', 'email.delivered', 'email.delivery_delayed', 'email.bounced', 'email.complained',
   'email.opened', 'email.clicked', 'email.failed', 'email.scheduled', 'email.suppressed', 'email.canceled',
-  'message.queued', 'message.sent', 'message.delivered', 'message.read', 'message.failed',
+  'message.queued', 'message.sent', 'message.delivered', 'message.read', 'message.failed', 'message.received',
   'contact.created', 'contact.updated', 'contact.deleted',
   'domain.created', 'domain.updated', 'domain.deleted',
 ] as const;
