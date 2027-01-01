@@ -108,6 +108,7 @@ const NEXT: Record<MessageStatus, MessageStatus[]> = {
   sending: ['sent', 'delivered', 'failed'],
   sent: ['delivered', 'failed'],
   delivered: [],
+  read: [],
   failed: [],
 };
 

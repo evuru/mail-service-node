@@ -155,28 +155,32 @@ export const v2MessageSample: CodeSample[] = [
     label: 'WhatsApp',
     code: `curl -X POST ${BASE_URL}/v2/messages \\
   -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
   -d '{
     "channel": "whatsapp",
     "to": "+2348012345678",
-    "template": { "id": "otp", "variables": { "code": "482913" } }
+    "whatsapp_template": { "name": "otp", "language": "en", "parameters": ["482913"] }
   }'`,
   },
   {
     label: 'SMS',
     code: `curl -X POST ${BASE_URL}/v2/messages \\
   -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
   -d '{ "channel": "sms", "to": "+2348012345678", "text": "Your code is 482913" }'`,
   },
   {
     label: 'Telegram',
     code: `curl -X POST ${BASE_URL}/v2/messages \\
   -H "Authorization: Bearer $KORSEND_API_KEY" \\
+  -H "Content-Type: application/json" \\
   -d '{ "channel": "telegram", "to": "@ada", "text": "Your table is ready" }'`,
   },
   {
-    label: 'Kornekt',
+    label: 'Your phones',
     code: `curl -X POST ${BASE_URL}/v2/messages \\
   -H "Authorization: Bearer $KORSEND_API_KEY" \\
-  -d '{ "channel": "kornekt", "to": "kor_usr_8f2c", "text": "Your ride is 2 minutes away" }'`,
+  -H "Content-Type: application/json" \\
+  -d '{ "channel": "sms", "provider": "device", "to": "+2348012345678", "text": "Your order is on the way" }'`,
   },
 ];

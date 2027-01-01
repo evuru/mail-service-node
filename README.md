@@ -145,6 +145,42 @@ Content-Type: application/json
 | `POST` | `/v1/preview/raw` | Render raw HTML + Handlebars |
 | `GET/POST/PUT/DELETE` | `/v1/payload-schemas` | Payload schema management |
 
+### v2 API (API key auth, `Authorization: Bearer <key>`)
+
+v2 runs beside v1 at `/v2` and accepts v1 app keys. v1 is unchanged. Full reference on the in-app docs page (`/docs`).
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/v2/emails` | Send: to list, cc, bcc, reply_to, text, attachments, headers, tags, template, alias, scheduled_at |
+| `POST` | `/v2/emails/batch` | Up to 100 emails (strict, or `x-batch-validation: permissive`) |
+| `GET` | `/v2/emails`, `/v2/emails/:id`, `/v2/emails/:id/events` | List, read and see events |
+| `PATCH` / `POST` | `/v2/emails/:id`, `/v2/emails/:id/cancel` | Reschedule or cancel a scheduled email |
+| `GET/POST/DELETE` | `/v2/api-keys` | Scoped keys (`full_access`, `sending_access`, one domain) |
+| `GET/POST/GET/PATCH/DELETE` | `/v2/domains`, `POST /v2/domains/:id/verify` | Sending domains with DKIM signing, SPF/DMARC checks, open/click tracking |
+| `GET/POST/PATCH/DELETE` | `/v2/webhooks`, `…/:id/events`, `…/events/:eid/replay`, `…/signing-secret/rotate` | Signed webhooks (Standard Webhooks), event log, replay |
+| `POST` | `/v2/feedback` | Delivery results from your SMTP provider (delivered, bounced, complained) |
+| `GET/POST/DELETE` | `/v2/suppressions` | Per-channel suppression list |
+| `GET` | `/v2/metrics` | Counts and rates |
+| `GET/POST/GET/PATCH/DELETE` | `/v2/templates`, `…/:id/publish`, `…/duplicate`, `…/versions`, `…/render` | Templates by id or slug (shared with v1) |
+| `GET/POST/DELETE` | `/v2/aliases`, `POST /v2/aliases/:name/verify` | Sender aliases |
+| `POST` | `/v2/messages`, `/v2/messages/batch` | SMS, WhatsApp and Telegram |
+| `GET/POST/PATCH/DELETE` | `/v2/channels` | Connect Termii, Twilio, Africa's Talking, an HTTP gateway, WhatsApp Cloud API, Telegram or your phones |
+| `GET/POST/PATCH/DELETE` | `/v2/devices`; `/v2/device/*` with `Authorization: Device <token>` | Phones that send SMS (heartbeat, claim, status, inbound) |
+| `…` | `/v2/contacts`, `/v2/contacts/imports`, `/v2/segments`, `/v2/topics`, `/v2/contact-properties` | Contacts, CSV import, segments, topics, properties |
+| `…` | `/v2/broadcasts`, `…/:id/send`, `…/:id/cancel`, `…/:id/recipients` | Broadcasts to a segment |
+| `…` | `/v2/bimi/*` | BIMI sender logos |
+| `GET/PUT/DELETE` | `/v2/app-icon`, `GET /v2/app-icon/options` | App icon: preset (shape, glyph, Kornekt colours) or an upload up to 50 KB |
+| `GET` | `/v2`, `/v2/openapi.json` | API versions (no key) and the OpenAPI 3.1 spec |
+| `GET` | `/v2/usage` | Calls per day, version and route |
+| `GET/PUT/POST/DELETE` | `/v2/account`, `/v2/account/active-app`, `/v2/account/tokens` | People only: account, app switching, personal access tokens (`kpat_…`) |
+| `…` | `/v2/apps`, `…/:id/api-key/rotate`, `…/:id/members` | People only: apps and members |
+| `GET/PATCH/POST` | `/v2/conversations`, `…/:id/messages`; `POST /v2/inbound` | Two-way inbox for SMS, WhatsApp and Telegram |
+
+People can call v2 with a dashboard session or a personal access token and pick the app with the `Kor-App-Id` header (or their active app). The `sandbox` messaging provider works on every channel with no account. Private builds add routes through `KORSEND_EXTENSIONS` (see `server/src/extensions.ts`).
+
+Public v2 paths: `/icons/:app_id` (app icons), `/t/*` (open and click tracking), `/u/:token` (broadcast unsubscribe), `/v2/receipts/:token` (provider delivery receipts), `/bimi/*` (hosted logos).
+Background work (queued and scheduled sends, webhooks, broadcasts) runs on a MongoDB-backed queue inside the server; set `KORSEND_QUEUE_WORKER=false` on instances that should not run it. Set `KORSEND_SECRET_KEY` once to encrypt DKIM keys, provider credentials and webhook secrets.
+
 ### JWT + API key auth
 
 | Method | Path | Description |
