@@ -81,7 +81,17 @@ export function themeVars(theme: KorTheme, mode: 'light' | 'dark'): Record<strin
   const loopStops = [...textStops, textStops[0]];
   const gradientTextLoop = `linear-gradient(90deg, ${loopStops.map((h, i) => `${h} ${Math.round((i / (loopStops.length - 1)) * 100)}%`).join(', ')})`;
 
+  // A fixed primary ramp (50 to 900) for the signed-in app, where Tailwind's brand-* classes
+  // are used with light and dark variants. 600 is always readable as text on white.
+  const p600 = readableOn(c1, '#ffffff', 4.5);
+  const ramp: Record<string, string> = {
+    50: mix(c1, '#ffffff', 0.92), 100: mix(c1, '#ffffff', 0.84), 200: mix(c1, '#ffffff', 0.68), 300: mix(c1, '#ffffff', 0.46),
+    400: mix(c1, '#ffffff', 0.2), 500: c1, 600: p600, 700: mix(p600, '#000000', 0.16), 800: mix(p600, '#000000', 0.32), 900: mix(p600, '#000000', 0.48),
+  };
+  const rampVars = Object.fromEntries(Object.entries(ramp).map(([k, v]) => [`--kor-p-${k}`, channels(v)]));
+
   return {
+    ...rampVars,
     '--kor-gradient-text': gradientText,
     '--kor-gradient-text-loop': gradientTextLoop,
     '--kor-bg': channels(n.bg),

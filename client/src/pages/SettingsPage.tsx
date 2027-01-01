@@ -36,9 +36,9 @@ function Toggle({ enabled, onChange }: { enabled: boolean; onChange: () => void 
   return (
     <button
       type="button" onClick={onChange}
-      className={`relative inline-flex h-[22px] w-10 items-center rounded-full shrink-0 transition-colors ${enabled ? 'bg-brand-600' : 'bg-[var(--border)]'}`}
+      className={`relative inline-flex h-[22px] w-10 items-center rounded-full shrink-0 transition-colors ${enabled ? 'bg-brand-600' : 'bg-(--border)'}`}
     >
-      <span className={`absolute left-[3px] h-4 w-4 transform rounded-full bg-white shadow transition-transform ${enabled ? 'translate-x-[18px]' : 'translate-x-0'}`} />
+      <span className={`absolute left-[3px] h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform ${enabled ? 'translate-x-[18px]' : 'translate-x-0'}`} />
     </button>
   );
 }
@@ -260,7 +260,7 @@ export function SettingsPage() {
         <div className="max-w-2xl">
 
           {/* ── Tab bar ───────────────────────────────────────────────── */}
-          <div className="flex gap-0 border-b border-[var(--border)] mb-6">
+          <div className="flex gap-0 border-b border-(--border) mb-6">
             {tabs.map((t) => (
               <button
                 key={t.id}
@@ -268,7 +268,7 @@ export function SettingsPage() {
                 className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors ${
                   activeTab === t.id
                     ? 'border-brand-600 text-brand-600 dark:text-brand-400 dark:border-brand-400'
-                    : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                    : 'border-transparent text-(--text-muted) hover:text-(--text-secondary)'
                 }`}
               >
                 {t.label}
@@ -284,41 +284,41 @@ export function SettingsPage() {
 
               {/* Identity card */}
               <div className="card overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Your account</h3>
+                <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Your account</h3>
                   <Link to="/profile" className="btn-secondary text-xs py-1 px-2.5">
                     <Pencil className="w-3 h-3" /> Edit profile
                   </Link>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--border)">
                   <div className="px-5 py-4 flex items-center gap-3 sm:col-span-1">
                     {user.profile_image_base64 ? (
-                      <img src={user.profile_image_base64} alt="Profile" className="w-10 h-10 rounded-xl object-cover border border-[var(--border)] shrink-0" />
+                      <img src={user.profile_image_base64} alt="Profile" className="w-10 h-10 rounded-xl object-cover border border-(--border) shrink-0" />
                     ) : (
                       <div className="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-base font-bold text-brand-600 dark:text-brand-400 shrink-0">
                         {initial}
                       </div>
                     )}
                     <div className="min-w-0">
-                      <div className="font-semibold text-sm text-[var(--text-primary)] truncate">{user.name || '—'}</div>
-                      <div className="text-xs text-[var(--text-muted)] truncate">{user.email}</div>
+                      <div className="font-semibold text-sm text-(--text-primary) truncate">{user.name || '—'}</div>
+                      <div className="text-xs text-(--text-muted) truncate">{user.email}</div>
                     </div>
                   </div>
                   <div className="px-5 py-4">
-                    <p className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wide mb-1">Role</p>
+                    <p className="text-[11px] font-medium text-(--text-muted) uppercase tracking-wide mb-1">Role</p>
                     <Badge variant={user.role === 'superadmin' ? 'info' : 'neutral'}>
                       {user.role === 'superadmin' ? 'Superadmin' : 'User'}
                     </Badge>
                   </div>
                   <div className="px-5 py-4">
-                    <p className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wide mb-1">Membership</p>
+                    <p className="text-[11px] font-medium text-(--text-muted) uppercase tracking-wide mb-1">Membership</p>
                     {user.org_id ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-[var(--text-secondary)]">
+                      <span className="inline-flex items-center gap-1 text-xs text-(--text-secondary)">
                         <Building2 className="w-3.5 h-3.5" />
                         {isOrgAdmin ? 'Org admin' : 'Org member'}
                       </span>
                     ) : (
-                      <span className="text-xs text-[var(--text-muted)]">No organisation</span>
+                      <span className="text-xs text-(--text-muted)">No organisation</span>
                     )}
                   </div>
                 </div>
@@ -326,9 +326,9 @@ export function SettingsPage() {
 
               {/* Change password */}
               <div className="card overflow-hidden">
-                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[var(--border)]">
-                  <Lock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Change password</h3>
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-(--border)">
+                  <Lock className="w-3.5 h-3.5 text-(--text-muted)" />
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Change password</h3>
                 </div>
                 <div className="px-5 py-4 space-y-3">
                   <FeedbackMsg msg={passwordMsg} />
@@ -352,8 +352,8 @@ export function SettingsPage() {
                 </div>
                 <div className="px-5 py-4 flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-medium text-[var(--text-primary)]">Sign out</p>
-                    <p className="text-xs text-[var(--text-muted)] mt-0.5">You will be redirected to the login page</p>
+                    <p className="text-sm font-medium text-(--text-primary)">Sign out</p>
+                    <p className="text-xs text-(--text-muted) mt-0.5">You will be redirected to the login page</p>
                   </div>
                   <button
                     onClick={() => setShowLogoutConfirm(true)}
@@ -375,8 +375,8 @@ export function SettingsPage() {
 
               {/* Org identity */}
               <div className="card overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Organisation details</h3>
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-(--border)">
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Organisation details</h3>
                   {isOrgAdmin && !editingOrg && (
                     <button onClick={() => setEditingOrg(true)} className="btn-secondary text-xs py-1 px-2.5">
                       <Pencil className="w-3 h-3" /> Edit
@@ -394,15 +394,15 @@ export function SettingsPage() {
                 {!editingOrg ? (
                   <div className="px-5 py-4 flex items-center gap-4">
                     {org?.logo_base64 ? (
-                      <img src={org.logo_base64} alt="Logo" className="w-14 h-14 rounded-xl object-cover border border-[var(--border)] shrink-0" />
+                      <img src={org.logo_base64} alt="Logo" className="w-14 h-14 rounded-xl object-cover border border-(--border) shrink-0" />
                     ) : (
-                      <div className="w-14 h-14 rounded-xl bg-[var(--surface-raised)] flex items-center justify-center border border-[var(--border)] shrink-0">
-                        <Building2 className="w-6 h-6 text-[var(--text-muted)]" />
+                      <div className="w-14 h-14 rounded-xl bg-(--surface-raised) flex items-center justify-center border border-(--border) shrink-0">
+                        <Building2 className="w-6 h-6 text-(--text-muted)" />
                       </div>
                     )}
                     <div>
-                      <div className="font-semibold text-[var(--text-primary)]">{org?.name}</div>
-                      <div className="text-xs text-[var(--text-muted)] mt-0.5">/{org?.slug}</div>
+                      <div className="font-semibold text-(--text-primary)">{org?.name}</div>
+                      <div className="text-xs text-(--text-muted) mt-0.5">/{org?.slug}</div>
                       {isOrgAdmin && <span className="inline-flex items-center gap-1 text-xs text-brand-600 dark:text-brand-400 mt-1"><ShieldCheck className="w-3 h-3" /> You are an admin</span>}
                     </div>
                   </div>
@@ -411,10 +411,10 @@ export function SettingsPage() {
                     <div className="flex items-center gap-4">
                       <div className="relative group shrink-0">
                         {org?.logo_base64 ? (
-                          <img src={org.logo_base64} alt="Logo" className="w-14 h-14 rounded-xl object-cover border border-[var(--border)]" />
+                          <img src={org.logo_base64} alt="Logo" className="w-14 h-14 rounded-xl object-cover border border-(--border)" />
                         ) : (
-                          <div className="w-14 h-14 rounded-xl bg-[var(--surface-raised)] flex items-center justify-center border border-[var(--border)]">
-                            <Building2 className="w-6 h-6 text-[var(--text-muted)]" />
+                          <div className="w-14 h-14 rounded-xl bg-(--surface-raised) flex items-center justify-center border border-(--border)">
+                            <Building2 className="w-6 h-6 text-(--text-muted)" />
                           </div>
                         )}
                         <button onClick={() => orgLogoInputRef.current?.click()} disabled={orgSaving}
@@ -423,7 +423,7 @@ export function SettingsPage() {
                         </button>
                         <input ref={orgLogoInputRef} type="file" accept="image/*" className="hidden" onChange={handleOrgLogoChange} />
                       </div>
-                      <p className="text-xs text-[var(--text-muted)]">Click the logo to upload a new one. Max 300 KB.</p>
+                      <p className="text-xs text-(--text-muted)">Click the logo to upload a new one. Max 300 KB.</p>
                     </div>
                     <div>
                       <label className="input-label">Organisation name</label>
@@ -441,13 +441,13 @@ export function SettingsPage() {
 
               {/* Members */}
               <div className="card overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-[var(--border)]">
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Members
-                    <span className="ml-2 text-xs font-normal text-[var(--text-muted)]">{members.length}</span>
+                <div className="px-5 py-3.5 border-b border-(--border)">
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Members
+                    <span className="ml-2 text-xs font-normal text-(--text-muted)">{members.length}</span>
                   </h3>
                 </div>
 
-                <div className="divide-y divide-[var(--border)]">
+                <div className="divide-y divide-(--border)">
                   {members.map((m) => (
                     <div key={m._id} className="flex items-center gap-3 px-5 py-3">
                       {m.profile_image_base64 ? (
@@ -459,7 +459,7 @@ export function SettingsPage() {
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-sm font-medium text-[var(--text-primary)] truncate">{m.name || '—'}</span>
+                          <span className="text-sm font-medium text-(--text-primary) truncate">{m.name || '—'}</span>
                           {m._id === user._id && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 font-semibold">You</span>
                           )}
@@ -467,7 +467,7 @@ export function SettingsPage() {
                             <span title="Org admin"><Shield className="w-3.5 h-3.5 text-brand-500 shrink-0" /></span>
                           )}
                         </div>
-                        <div className="text-xs text-[var(--text-muted)] truncate">{m.email}</div>
+                        <div className="text-xs text-(--text-muted) truncate">{m.email}</div>
                       </div>
                       {isOrgAdmin && m._id !== user._id && (
                         <div className="flex gap-1.5 shrink-0">
@@ -487,13 +487,13 @@ export function SettingsPage() {
                 </div>
 
                 {isOrgAdmin && (
-                  <div className="px-5 py-4 border-t border-[var(--border)] bg-[var(--surface-raised)]">
-                    <p className="text-xs font-medium text-[var(--text-muted)] mb-2">Invite by email</p>
+                  <div className="px-5 py-4 border-t border-(--border) bg-(--surface-raised)">
+                    <p className="text-xs font-medium text-(--text-muted) mb-2">Invite by email</p>
                     <FeedbackMsg msg={inviteMsg} />
                     <form onSubmit={handleInvite} className="flex gap-2 mt-2">
                       <input type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)}
                         required placeholder="colleague@example.com" className="input flex-1" />
-                      <label className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)] whitespace-nowrap cursor-pointer select-none">
+                      <label className="flex items-center gap-1.5 text-xs text-(--text-secondary) whitespace-nowrap cursor-pointer select-none">
                         <input type="checkbox" checked={inviteAdmin} onChange={(e) => setInviteAdmin(e.target.checked)} className="accent-brand-600" />
                         Admin
                       </label>
@@ -508,10 +508,10 @@ export function SettingsPage() {
 
               {/* Plan */}
               <div className="card overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-(--border)">
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">Plan &amp; usage</h3>
+                    <CreditCard className="w-3.5 h-3.5 text-(--text-muted)" />
+                    <h3 className="text-sm font-semibold text-(--text-primary)">Plan &amp; usage</h3>
                   </div>
                   {isOrgAdmin && publicPlans.length > 0 && (
                     <button onClick={() => setShowPlanPicker((v) => !v)}
@@ -525,16 +525,16 @@ export function SettingsPage() {
                   {planMsg && <FeedbackMsg msg={planMsg} />}
 
                   {planLoading ? (
-                    <div className="h-8 rounded-lg bg-[var(--surface-raised)] animate-pulse" />
+                    <div className="h-8 rounded-lg bg-(--surface-raised) animate-pulse" />
                   ) : (
                     <div className="flex items-center gap-3">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-gradient-to-br ${
-                        orgPlan ? 'from-brand-500 to-violet-600' : 'from-slate-400 to-slate-600'
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                        orgPlan ? 'bg-kor-gradient text-kor-primary-fg' : 'border border-kor-border bg-kor-muted text-kor-muted-fg'
                       }`}>
-                        <CreditCard className="w-4 h-4 text-white" />
+                        <CreditCard className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-[var(--text-primary)]">
+                        <div className="text-sm font-semibold text-(--text-primary)">
                           {orgPlan ? orgPlan.name : 'Free'}
                           {orgPlan?.badge && (
                             <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 font-semibold">
@@ -542,7 +542,7 @@ export function SettingsPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                        <div className="text-xs text-(--text-muted) mt-0.5">
                           {orgPlan
                             ? `$${orgPlan.price_monthly}/mo · ${orgPlan.description}`
                             : 'No paid plan — limited features'}
@@ -565,13 +565,13 @@ export function SettingsPage() {
                         return (
                           <div key={label}>
                             <div className="flex items-center justify-between text-[11px] mb-1">
-                              <span className="text-[var(--text-muted)]">{label}</span>
-                              <span className={`font-medium ${over ? 'text-red-500' : 'text-[var(--text-secondary)]'}`}>
+                              <span className="text-(--text-muted)">{label}</span>
+                              <span className={`font-medium ${over ? 'text-red-500' : 'text-(--text-secondary)'}`}>
                                 {used.toLocaleString()} {max === -1 ? '/ ∞' : `/ ${max.toLocaleString()}`}
                               </span>
                             </div>
                             {max !== -1 && (
-                              <div className="h-1.5 rounded-full bg-[var(--surface-raised)] overflow-hidden">
+                              <div className="h-1.5 rounded-full bg-(--surface-raised) overflow-hidden">
                                 <div
                                   className={`h-full rounded-full transition-all ${over ? 'bg-red-500' : pct > 80 ? 'bg-amber-400' : 'bg-brand-500'}`}
                                   style={{ width: `${pct}%` }}
@@ -586,8 +586,8 @@ export function SettingsPage() {
 
                   {/* Plan picker */}
                   {showPlanPicker && (
-                    <div className="space-y-2 pt-2 border-t border-[var(--border)]">
-                      <p className="text-xs font-medium text-[var(--text-muted)]">Select a plan</p>
+                    <div className="space-y-2 pt-2 border-t border-(--border)">
+                      <p className="text-xs font-medium text-(--text-muted)">Select a plan</p>
                       {publicPlans.map((p) => (
                         <button
                           key={p._id}
@@ -596,24 +596,24 @@ export function SettingsPage() {
                           className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-all
                             ${orgPlan?._id === p._id
                               ? 'border-brand-400 bg-brand-50 dark:bg-brand-900/20'
-                              : 'border-[var(--border)] hover:border-brand-300 hover:bg-[var(--surface-raised)]'}
+                              : 'border-(--border) hover:border-brand-300 hover:bg-(--surface-raised)'}
                             disabled:opacity-50`}
                         >
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-semibold text-[var(--text-primary)]">{p.name}</span>
+                              <span className="text-sm font-semibold text-(--text-primary)">{p.name}</span>
                               {p.badge && (
                                 <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400">
                                   {p.badge}
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs text-[var(--text-muted)] mt-0.5">{p.description}</div>
+                            <div className="text-xs text-(--text-muted) mt-0.5">{p.description}</div>
                           </div>
                           <div className="shrink-0 text-right">
-                            <div className="text-sm font-bold text-[var(--text-primary)]">${p.price_monthly}<span className="font-normal text-xs text-[var(--text-muted)]">/mo</span></div>
+                            <div className="text-sm font-bold text-(--text-primary)">${p.price_monthly}<span className="font-normal text-xs text-(--text-muted)">/mo</span></div>
                           </div>
-                          <ChevronRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                          <ChevronRight className="w-3.5 h-3.5 text-(--text-muted) shrink-0" />
                         </button>
                       ))}
                       {orgPlan && (
@@ -641,20 +641,20 @@ export function SettingsPage() {
 
               {/* AI Configuration */}
               <div className="card overflow-hidden">
-                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[var(--border)]">
-                  <Cpu className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Organisation AI</h3>
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-(--border)">
+                  <Cpu className="w-3.5 h-3.5 text-(--text-muted)" />
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Organisation AI</h3>
                 </div>
                 <div className="px-5 py-4 space-y-4">
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-(--text-muted)">
                     Set your own LLM API key. When configured, it overrides the platform default for all org members.
                   </p>
                   <FeedbackMsg msg={llmMsg} />
                   <form onSubmit={saveLlm} className="space-y-4">
-                    <div className="flex items-center justify-between rounded-xl bg-[var(--surface-raised)] px-4 py-3">
+                    <div className="flex items-center justify-between rounded-xl bg-(--surface-raised) px-4 py-3">
                       <div>
-                        <p className="text-sm font-medium text-[var(--text-secondary)]">Enable org AI</p>
-                        <p className="text-xs text-[var(--text-muted)] mt-0.5">Allow members to use AI features</p>
+                        <p className="text-sm font-medium text-(--text-secondary)">Enable org AI</p>
+                        <p className="text-xs text-(--text-muted) mt-0.5">Allow members to use AI features</p>
                       </div>
                       <Toggle enabled={llmEnabled} onChange={() => setLlmEnabled((v) => !v)} />
                     </div>
@@ -712,19 +712,19 @@ export function SettingsPage() {
 
               {/* Verification */}
               <div className="card overflow-hidden">
-                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[var(--border)]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Member verification</h3>
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-(--border)">
+                  <ShieldCheck className="w-3.5 h-3.5 text-(--text-muted)" />
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Member verification</h3>
                 </div>
                 <div className="px-5 py-4 space-y-4">
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="text-xs text-(--text-muted)">
                     Require members to provide certain information before accessing org resources.
                   </p>
                   <FeedbackMsg msg={verifyMsg} />
-                  <div className="flex items-center justify-between rounded-xl bg-[var(--surface-raised)] px-4 py-3">
+                  <div className="flex items-center justify-between rounded-xl bg-(--surface-raised) px-4 py-3">
                     <div>
-                      <p className="text-sm font-medium text-[var(--text-secondary)]">Require phone number</p>
-                      <p className="text-xs text-[var(--text-muted)] mt-0.5">Members must add a phone to their profile</p>
+                      <p className="text-sm font-medium text-(--text-secondary)">Require phone number</p>
+                      <p className="text-xs text-(--text-muted) mt-0.5">Members must add a phone to their profile</p>
                     </div>
                     <Toggle enabled={requirePhone} onChange={() => setRequirePhone((v) => !v)} />
                   </div>
@@ -745,27 +745,27 @@ export function SettingsPage() {
 
               {/* Server status */}
               <div className="card overflow-hidden">
-                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-[var(--border)]">
-                  <Server className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Server status</h3>
+                <div className="flex items-center gap-2 px-5 py-3.5 border-b border-(--border)">
+                  <Server className="w-3.5 h-3.5 text-(--text-muted)" />
+                  <h3 className="text-sm font-semibold text-(--text-primary)">Server status</h3>
                 </div>
-                <div className="divide-y divide-[var(--border)]">
+                <div className="divide-y divide-(--border)">
                   {healthError ? (
                     <div className="flex items-center gap-2 px-5 py-4 text-sm text-red-600 dark:text-red-400">
                       <span className="w-2 h-2 rounded-full bg-red-500 shrink-0" />
                       {healthError}
                     </div>
                   ) : !health ? (
-                    <div className="px-5 py-4 text-sm text-[var(--text-muted)] animate-pulse">Checking…</div>
+                    <div className="px-5 py-4 text-sm text-(--text-muted) animate-pulse">Checking…</div>
                   ) : (
                     [
                       { label: 'API status',          value: <Badge variant="success" dot>Online</Badge> },
                       { label: 'MongoDB environment', value: <Badge variant="info">{health.env || 'unknown'}</Badge> },
                       { label: 'Node environment',    value: <Badge variant="neutral">{health.node_env}</Badge> },
-                      { label: 'Server time',         value: <span className="text-xs font-mono text-[var(--text-secondary)]">{new Date(health.timestamp).toLocaleString()}</span> },
+                      { label: 'Server time',         value: <span className="text-xs font-mono text-(--text-secondary)">{new Date(health.timestamp).toLocaleString()}</span> },
                     ].map(({ label, value }) => (
                       <div key={label} className="flex items-center justify-between px-5 py-3">
-                        <span className="text-sm text-[var(--text-muted)]">{label}</span>
+                        <span className="text-sm text-(--text-muted)">{label}</span>
                         {value}
                       </div>
                     ))
@@ -775,10 +775,10 @@ export function SettingsPage() {
 
               {/* API Reference */}
               <div className="card overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-[var(--border)]">
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">API reference</h3>
+                <div className="px-5 py-3.5 border-b border-(--border)">
+                  <h3 className="text-sm font-semibold text-(--text-primary)">API reference</h3>
                 </div>
-                <div className="divide-y divide-[var(--border)]">
+                <div className="divide-y divide-(--border)">
                   {[
                     { method: 'POST',   path: '/v1/send',           desc: 'Send an email using a template' },
                     { method: 'GET',    path: '/v1/templates',       desc: 'List templates (app-scoped)' },
@@ -791,11 +791,11 @@ export function SettingsPage() {
                     { method: 'GET',    path: '/v1/smtp-providers',  desc: 'List SMTP provider presets' },
                   ].map(({ method, path, desc }) => (
                     <div key={path} className="flex items-center gap-3 px-5 py-2.5">
-                      <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold font-mono shrink-0 ${METHOD_COLORS[method] ?? ''}`}>
+                      <span className={`inline-block px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono shrink-0 ${METHOD_COLORS[method] ?? ''}`}>
                         {method}
                       </span>
-                      <code className="text-xs text-[var(--text-secondary)] shrink-0">{path}</code>
-                      <span className="text-xs text-[var(--text-muted)] truncate">{desc}</span>
+                      <code className="text-xs text-(--text-secondary) shrink-0">{path}</code>
+                      <span className="text-xs text-(--text-muted) truncate">{desc}</span>
                     </div>
                   ))}
                 </div>

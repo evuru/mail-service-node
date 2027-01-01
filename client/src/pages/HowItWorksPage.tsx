@@ -10,7 +10,7 @@ export function HowItWorksPage() {
     <PublicPage>
       <PageHero
         badge="How it works"
-        title={<>From zero to sending<br /><span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">in minutes</span></>}
+        title={<>From zero to sending<br /><span className="bg-linear-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">in minutes</span></>}
         subtitle="Three steps to production-ready email delivery. No vendor lock-in, no per-email pricing, no black-box spam filters."
       />
       <StepsSection />
@@ -82,7 +82,7 @@ function StepsSection() {
                 <div className="h-full bg-white border border-slate-200 hover:border-indigo-200 rounded-2xl p-7 transition-all hover:shadow-xl hover:shadow-slate-200/80 hover:-translate-y-1">
                   {/* Step number + icon */}
                   <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shadow-lg ${s.glow}`}>
+                    <div className={`w-12 h-12 rounded-xl bg-linear-to-br ${s.color} flex items-center justify-center shadow-lg ${s.glow}`}>
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     <span className="text-5xl font-black text-slate-100 select-none leading-none">{s.number}</span>
@@ -92,7 +92,7 @@ function StepsSection() {
                   <ul className="space-y-2">
                     {s.details.map((d) => (
                       <li key={d} className="flex items-start gap-2 text-xs text-slate-600">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                        <CheckCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                         {d}
                       </li>
                     ))}
@@ -101,7 +101,7 @@ function StepsSection() {
 
                 {/* Connector arrow */}
                 {i < steps.length - 1 && (
-                  <div className="hidden lg:flex absolute -right-4 top-14 z-10 w-8 h-8 bg-white border border-slate-200 rounded-full items-center justify-center shadow-sm">
+                  <div className="hidden lg:flex absolute -right-4 top-14 z-10 w-8 h-8 bg-white border border-slate-200 rounded-full items-center justify-center shadow-xs">
                     <ChevronRight className="w-4 h-4 text-indigo-400" />
                   </div>
                 )}
@@ -272,7 +272,7 @@ function DetailedWalkthrough() {
                 className="grid lg:grid-cols-2 gap-6 bg-slate-900 border border-slate-700/80 hover:border-indigo-500/30 rounded-2xl p-6 transition-all">
                 {/* Left */}
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <div className="w-10 h-10 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center mb-2">
                       <Icon className="w-4.5 h-4.5 text-indigo-400" />
                     </div>
@@ -313,7 +313,7 @@ function HowItWorksCta() {
       <div className="max-w-2xl mx-auto px-6 text-center">
         <h2 className="text-3xl lg:text-4xl font-black text-slate-900 mb-4 tracking-tight">
           Looks simple?{' '}
-          <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
             It is.
           </span>
         </h2>

@@ -104,7 +104,7 @@ function Para({ children }: { children: React.ReactNode }) {
 }
 
 function InlineCode({ children }: { children: React.ReactNode }) {
-  return <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-[12px] font-mono">{children}</code>;
+  return <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded-sm text-[12px] font-mono">{children}</code>;
 }
 
 function CodeBlock({ label, code }: { label?: string; code: string }) {
@@ -178,7 +178,7 @@ function RouteTable({ rows }: { rows: { method: string; path: string; desc: stri
       </div>
       {rows.map((r) => (
         <div key={r.path} className="grid grid-cols-[80px_1fr_2fr] px-4 py-2.5 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors items-center gap-2">
-          <span className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold font-mono w-fit ${methodColor(r.method)}`}>{r.method}</span>
+          <span className={`inline-block px-1.5 py-0.5 rounded-sm text-[10px] font-bold font-mono w-fit ${methodColor(r.method)}`}>{r.method}</span>
           <code className="text-[12px] font-mono text-indigo-700">{r.path}</code>
           <span className="text-[12px] text-slate-600">{r.desc}</span>
         </div>
@@ -195,7 +195,7 @@ function InfoBox({ children, color = 'indigo' }: { children: React.ReactNode; co
   }[color];
   return (
     <div className={`flex items-start gap-3 border rounded-xl p-4 text-sm ${cls}`}>
-      <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5 opacity-60" />
+      <CheckCircle className="w-4 h-4 shrink-0 mt-0.5 opacity-60" />
       <span className="leading-relaxed">{children}</span>
     </div>
   );
@@ -436,7 +436,7 @@ function PermissionsSection() {
           { role: 'viewer', color: 'bg-slate-100 text-slate-600', flags: [true, false, false, false] },
         ].map((r) => (
           <div key={r.role} className="grid grid-cols-[100px_1fr_1fr_1fr_1fr] px-4 py-2.5 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors items-center">
-            <span className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold w-fit ${r.color}`}>{r.role}</span>
+            <span className={`inline-block px-2 py-0.5 rounded-sm text-[11px] font-bold w-fit ${r.color}`}>{r.role}</span>
             {r.flags.map((f, i) => (
               <div key={i} className="text-center">
                 {f ? <span className="text-emerald-600 font-bold">✓</span> : <span className="text-slate-300">—</span>}
@@ -618,7 +618,7 @@ smtp_from_email: noreply@acme.com     // all sends use this as From: by default`
           { step: '4', text: 'Pass "alias": "<name>" in any send call.' },
         ].map(({ step, text }) => (
           <div key={step} className="flex items-start gap-3">
-            <div className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">{step}</div>
+            <div className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">{step}</div>
             <span className="text-sm text-slate-600 pt-0.5">{text}</span>
           </div>
         ))}
@@ -934,7 +934,7 @@ function SdkExportSection() {
           },
         ].map(({ n, title, body }) => (
           <div key={n} className="flex gap-4 items-start">
-            <div className="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center flex-shrink-0 mt-0.5">{n}</div>
+            <div className="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">{n}</div>
             <div>
               <div className="text-sm font-semibold text-slate-900">{title}</div>
               <div className="text-sm text-slate-500 mt-0.5">{body}</div>
@@ -1227,7 +1227,7 @@ def send_invoice_ready(
           <div className="space-y-1 text-sm text-slate-700">
             {['TypeScript', 'JavaScript', 'Python', 'PHP', 'Go', 'Ruby', 'Java', 'C#', 'Kotlin', 'Swift'].map((l) => (
               <div key={l} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0" />{l}
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />{l}
               </div>
             ))}
           </div>
@@ -1237,7 +1237,7 @@ def send_invoice_ready(
           <div className="space-y-1 text-sm text-slate-700">
             {['Shell (curl)', 'HTTP', 'PowerShell', 'R', 'JSON config', 'C', 'C++', 'Objective-C', 'OCaml', 'Clojure'].map((l) => (
               <div key={l} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 flex-shrink-0" />{l}
+                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />{l}
               </div>
             ))}
           </div>

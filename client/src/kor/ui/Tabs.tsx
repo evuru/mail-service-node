@@ -18,7 +18,7 @@ export function Tabs<T extends string>({ items, value, onChange, className, size
             aria-selected={active}
             onClick={() => onChange(it.value)}
             className={cn(
-              'rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kor-ring',
+              'rounded-md font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-kor-ring',
               size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-[13px]',
               active ? 'bg-kor-bg text-kor-fg shadow-kor-sm' : 'text-kor-muted-fg hover:text-kor-fg',
             )}

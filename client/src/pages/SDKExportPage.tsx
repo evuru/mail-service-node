@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { Header } from '../components/Header';
 import JSZip from 'jszip';
 import axios from 'axios';
 import {
@@ -261,13 +262,14 @@ export default function SDKExportPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
+      <Header />
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-1">
           <Package className="w-6 h-6 text-brand-600 dark:text-brand-400" />
-          <h1 className="text-2xl font-bold text-[var(--text-primary)]">SDK Export</h1>
+          <h1 className="text-2xl font-bold text-(--text-primary)">SDK Export</h1>
         </div>
-        <p className="text-[var(--text-muted)] text-sm">
+        <p className="text-(--text-muted) text-sm">
           Generate a ready-to-use mail client in your language of choice — pre-populated with your apps, templates, and API keys.
         </p>
       </div>
@@ -282,7 +284,7 @@ export default function SDKExportPage() {
                   ? 'bg-brand-600 text-white'
                   : i < step
                     ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 cursor-pointer hover:bg-emerald-200 dark:hover:bg-emerald-900/40'
-                    : 'bg-[var(--surface-raised)] text-[var(--text-muted)] cursor-default'
+                    : 'bg-(--surface-raised) text-(--text-muted) cursor-default'
               }`}
               onClick={() => i < step && setStep(i)}
               disabled={i > step}
@@ -290,7 +292,7 @@ export default function SDKExportPage() {
               {i < step ? <Check className="w-3 h-3" /> : <span>{i + 1}</span>}
               {label}
             </button>
-            {i < STEPS.length - 1 && <ChevronRight className="w-4 h-4 text-[var(--border)]" />}
+            {i < STEPS.length - 1 && <ChevronRight className="w-4 h-4 text-(--border)" />}
           </div>
         ))}
       </div>
@@ -298,10 +300,10 @@ export default function SDKExportPage() {
       {/* ── Step 0: Language ─────────────────────────────────────────────── */}
       {step === 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-[var(--text-secondary)] mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-(--text-secondary) mb-3 flex items-center gap-2">
             <Layers className="w-4 h-4" /> Full SDK
           </h2>
-          <p className="text-xs text-[var(--text-muted)] mb-3">Generates a config file, service class, and .env</p>
+          <p className="text-xs text-(--text-muted) mb-3">Generates a config file, service class, and .env</p>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
             {fullSdk.map((g) => (
               <button
@@ -309,25 +311,25 @@ export default function SDKExportPage() {
                 onClick={() => setLangId(g.id)}
                 className={`p-3 rounded-xl border-2 text-center transition-all ${
                   langId === g.id
-                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm'
-                    : 'border-[var(--border)] hover:border-brand-300 hover:bg-[var(--surface-raised)]'
+                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-xs'
+                    : 'border-(--border) hover:border-brand-300 hover:bg-(--surface-raised)'
                 }`}
               >
                 {(() => {
                   const lang = LANG_ICONS[g.id];
                   return lang
                     ? <lang.Icon className="w-6 h-6 mx-auto mb-1.5" style={{ color: langId === g.id ? lang.color : '#9CA3AF' }} />
-                    : <div className="w-6 h-6 rounded mx-auto mb-1.5" style={{ backgroundColor: g.color }} />;
+                    : <div className="w-6 h-6 rounded-sm mx-auto mb-1.5" style={{ backgroundColor: g.color }} />;
                 })()}
-                <div className="text-xs font-medium text-[var(--text-primary)]">{g.name}</div>
+                <div className="text-xs font-medium text-(--text-primary)">{g.name}</div>
               </button>
             ))}
           </div>
 
-          <h2 className="text-sm font-semibold text-[var(--text-secondary)] mb-3 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-(--text-secondary) mb-3 flex items-center gap-2">
             <Layers className="w-4 h-4" /> Request Examples
           </h2>
-          <p className="text-xs text-[var(--text-muted)] mb-3">Generates example HTTP requests + .env (no service class)</p>
+          <p className="text-xs text-(--text-muted) mb-3">Generates example HTTP requests + .env (no service class)</p>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8">
             {reqExamples.map((g) => (
               <button
@@ -335,17 +337,17 @@ export default function SDKExportPage() {
                 onClick={() => setLangId(g.id)}
                 className={`p-3 rounded-xl border-2 text-center transition-all ${
                   langId === g.id
-                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm'
-                    : 'border-[var(--border)] hover:border-brand-300 hover:bg-[var(--surface-raised)]'
+                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-xs'
+                    : 'border-(--border) hover:border-brand-300 hover:bg-(--surface-raised)'
                 }`}
               >
                 {(() => {
                   const lang = LANG_ICONS[g.id];
                   return lang
                     ? <lang.Icon className="w-6 h-6 mx-auto mb-1.5" style={{ color: langId === g.id ? lang.color : '#9CA3AF' }} />
-                    : <div className="w-6 h-6 rounded mx-auto mb-1.5" style={{ backgroundColor: g.color }} />;
+                    : <div className="w-6 h-6 rounded-sm mx-auto mb-1.5" style={{ backgroundColor: g.color }} />;
                 })()}
-                <div className="text-xs font-medium text-[var(--text-primary)]">{g.name}</div>
+                <div className="text-xs font-medium text-(--text-primary)">{g.name}</div>
               </button>
             ))}
           </div>
@@ -362,33 +364,33 @@ export default function SDKExportPage() {
       {step === 1 && (
         <div className="flex flex-col" style={{ minHeight: 0 }}>
           {loadingTemplates ? (
-            <div className="flex flex-col items-center justify-center py-20 text-[var(--text-muted)]">
+            <div className="flex flex-col items-center justify-center py-20 text-(--text-muted)">
               <div className="w-6 h-6 border-2 border-brand-500 border-t-transparent rounded-full animate-spin mb-3" />
               <span className="text-sm">Loading templates…</span>
             </div>
           ) : (
             <>
               {/* Toolbar */}
-              <div className="flex items-center justify-between mb-3 pb-3 border-b border-[var(--border)]">
+              <div className="flex items-center justify-between mb-3 pb-3 border-b border-(--border)">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium text-[var(--text-secondary)]">
+                  <span className="text-sm font-medium text-(--text-secondary)">
                     {selectedAppCount} app{selectedAppCount !== 1 ? 's' : ''}
                   </span>
-                  <span className="text-[var(--border)]">·</span>
-                  <span className="text-sm text-[var(--text-muted)]">
+                  <span className="text-(--border)">·</span>
+                  <span className="text-sm text-(--text-muted)">
                     {selectedTemplateCount} template{selectedTemplateCount !== 1 ? 's' : ''} selected
                   </span>
                 </div>
                 <div className="flex gap-2">
                   <button
                     onClick={() => apps.forEach((a) => { if (!state.appSelections[a._id]?.selected) toggleApp(a._id); (allTemplates[a._id] ?? []).forEach((t) => { if (!state.appSelections[a._id]?.templates[t.slug]) toggleTemplate(a._id, t.slug); }); })}
-                    className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 font-medium px-2 py-1 rounded hover:bg-brand-50 dark:hover:bg-brand-900/20"
+                    className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 font-medium px-2 py-1 rounded-sm hover:bg-brand-50 dark:hover:bg-brand-900/20"
                   >
                     Select all
                   </button>
                   <button
                     onClick={() => apps.forEach((a) => { if (state.appSelections[a._id]?.selected) toggleApp(a._id); })}
-                    className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] font-medium px-2 py-1 rounded hover:bg-[var(--surface-raised)]"
+                    className="text-xs text-(--text-muted) hover:text-(--text-secondary) font-medium px-2 py-1 rounded-sm hover:bg-(--surface-raised)"
                   >
                     Clear all
                   </button>
@@ -409,14 +411,14 @@ export default function SDKExportPage() {
                       key={app._id}
                       className={`border rounded-xl overflow-hidden transition-colors ${
                         sel?.selected
-                          ? 'border-brand-200 dark:border-brand-800 bg-[var(--surface)]'
-                          : 'border-[var(--border)] bg-[var(--surface-raised)] opacity-60'
+                          ? 'border-brand-200 dark:border-brand-800 bg-(--surface)'
+                          : 'border-(--border) bg-(--surface-raised) opacity-60'
                       }`}
                     >
                       {/* App header */}
                       <div
                         className={`flex items-center gap-3 px-4 py-3 cursor-pointer select-none ${
-                          sel?.selected ? 'bg-brand-50/50 dark:bg-brand-900/10' : 'bg-[var(--surface-raised)]'
+                          sel?.selected ? 'bg-brand-50/50 dark:bg-brand-900/10' : 'bg-(--surface-raised)'
                         }`}
                         onClick={() => toggleApp(app._id)}
                       >
@@ -425,18 +427,18 @@ export default function SDKExportPage() {
                           checked={sel?.selected ?? false}
                           onChange={() => toggleApp(app._id)}
                           onClick={(e) => e.stopPropagation()}
-                          className="rounded accent-brand-600 pointer-events-none"
+                          className="rounded-sm accent-brand-600 pointer-events-none"
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="font-semibold text-sm text-[var(--text-primary)] leading-tight">{app.app_name}</div>
-                          <div className="text-xs text-[var(--text-muted)] mt-0.5">{app.smtp_user}</div>
+                          <div className="font-semibold text-sm text-(--text-primary) leading-tight">{app.app_name}</div>
+                          <div className="text-xs text-(--text-muted) mt-0.5">{app.smtp_user}</div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           {sel?.selected && (
                             <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                               selectedCount > 0
                                 ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400'
-                                : 'bg-[var(--surface-raised)] text-[var(--text-muted)]'
+                                : 'bg-(--surface-raised) text-(--text-muted)'
                             }`}>
                               {selectedCount}/{appTemplates.length}
                             </span>
@@ -446,14 +448,14 @@ export default function SDKExportPage() {
                               <button
                                 onClick={() => toggleAllTemplates(app._id, true)}
                                 disabled={allSelected}
-                                className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-800 disabled:opacity-30 px-1.5 py-0.5 rounded hover:bg-brand-50 dark:hover:bg-brand-900/20"
+                                className="text-xs text-brand-600 dark:text-brand-400 hover:text-brand-800 disabled:opacity-30 px-1.5 py-0.5 rounded-sm hover:bg-brand-50 dark:hover:bg-brand-900/20"
                               >
                                 All
                               </button>
                               <button
                                 onClick={() => toggleAllTemplates(app._id, false)}
                                 disabled={noneSelected}
-                                className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] disabled:opacity-30 px-1.5 py-0.5 rounded hover:bg-[var(--surface-raised)]"
+                                className="text-xs text-(--text-muted) hover:text-(--text-secondary) disabled:opacity-30 px-1.5 py-0.5 rounded-sm hover:bg-(--surface-raised)"
                               >
                                 None
                               </button>
@@ -466,7 +468,7 @@ export default function SDKExportPage() {
                       {sel?.selected && (
                         <div className={`${appTemplates.length === 0 ? 'px-4 py-3' : 'p-2 grid grid-cols-1 sm:grid-cols-2 gap-1'}`}>
                           {appTemplates.length === 0 ? (
-                            <p className="text-xs text-[var(--text-muted)]">No templates for this app.</p>
+                            <p className="text-xs text-(--text-muted)">No templates for this app.</p>
                           ) : (
                             appTemplates.map((t) => (
                               <label
@@ -474,21 +476,21 @@ export default function SDKExportPage() {
                                 className={`flex items-start gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors ${
                                   sel?.templates[t.slug]
                                     ? 'bg-brand-50 dark:bg-brand-900/20 hover:bg-brand-100/70 dark:hover:bg-brand-900/30'
-                                    : 'hover:bg-[var(--surface-raised)]'
+                                    : 'hover:bg-(--surface-raised)'
                                 }`}
                               >
                                 <input
                                   type="checkbox"
                                   checked={sel?.templates[t.slug] ?? false}
                                   onChange={() => toggleTemplate(app._id, t.slug)}
-                                  className="rounded accent-brand-600 mt-0.5 shrink-0"
+                                  className="rounded-sm accent-brand-600 mt-0.5 shrink-0"
                                 />
                                 <div className="flex-1 min-w-0">
-                                  <div className="text-sm text-[var(--text-primary)] font-medium leading-tight">{t.name}</div>
-                                  <div className="text-xs text-[var(--text-muted)] font-mono truncate mt-0.5">{t.slug}</div>
+                                  <div className="text-sm text-(--text-primary) font-medium leading-tight">{t.name}</div>
+                                  <div className="text-xs text-(--text-muted) font-mono truncate mt-0.5">{t.slug}</div>
                                 </div>
                                 {t.payload_schema_id && (
-                                  <span className="text-xs bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 px-1.5 py-0.5 rounded font-medium shrink-0 mt-0.5">
+                                  <span className="text-xs bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 px-1.5 py-0.5 rounded-sm font-medium shrink-0 mt-0.5">
                                     typed
                                   </span>
                                 )}
@@ -503,7 +505,7 @@ export default function SDKExportPage() {
               </div>
 
               {/* Nav — outside scroll area */}
-              <div className="flex justify-between mt-5 pt-4 border-t border-[var(--border)]">
+              <div className="flex justify-between mt-5 pt-4 border-t border-(--border)">
                 <button onClick={() => setStep(0)} className="btn-secondary">
                   <ChevronLeft className="w-4 h-4" /> Back
                 </button>
@@ -526,7 +528,7 @@ export default function SDKExportPage() {
           <div className="space-y-6">
             {/* Service URL */}
             <div className="card p-4">
-              <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-3 flex items-center gap-2">
+              <h3 className="text-sm font-semibold text-(--text-primary) mb-3 flex items-center gap-2">
                 <Settings2 className="w-4 h-4" /> Service Configuration
               </h3>
               <div className="grid grid-cols-2 gap-4">
@@ -554,14 +556,14 @@ export default function SDKExportPage() {
 
             {/* Per-app env var names */}
             <div className="card p-4">
-              <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-1">API Key Variable Names</h3>
-              <p className="text-xs text-[var(--text-muted)] mb-3">Rename the env var for each app's API key.</p>
+              <h3 className="text-sm font-semibold text-(--text-primary) mb-1">API Key Variable Names</h3>
+              <p className="text-xs text-(--text-muted) mb-3">Rename the env var for each app's API key.</p>
               <div className="space-y-3">
                 {apps
                   .filter((app) => state.appSelections[app._id]?.selected)
                   .map((app) => (
                     <div key={app._id} className="flex items-center gap-3">
-                      <div className="w-32 text-sm text-[var(--text-secondary)] font-medium truncate">{app.app_name}</div>
+                      <div className="w-32 text-sm text-(--text-secondary) font-medium truncate">{app.app_name}</div>
                       <input
                         type="text"
                         value={state.appSelections[app._id]?.envVarName ?? ''}
@@ -620,7 +622,7 @@ export default function SDKExportPage() {
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
                   i === activeFile
                     ? 'bg-gray-900 text-white'
-                    : 'bg-[var(--surface-raised)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)]'
+                    : 'bg-(--surface-raised) text-(--text-secondary) hover:bg-(--surface-raised)'
                 }`}
               >
                 {f.filename}
@@ -630,7 +632,7 @@ export default function SDKExportPage() {
 
           {/* Code preview */}
           {generatedFiles[activeFile] && (
-            <div className="relative rounded-xl border border-[var(--border)] overflow-hidden">
+            <div className="relative rounded-xl border border-(--border) overflow-hidden">
               <div className="flex items-center justify-between px-4 py-2 bg-gray-900 border-b border-gray-700">
                 <span className="text-xs text-gray-400 font-mono">{generatedFiles[activeFile].filename}</span>
                 <button

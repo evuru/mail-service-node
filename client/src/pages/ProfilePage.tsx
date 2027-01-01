@@ -126,10 +126,10 @@ export function ProfilePage() {
                   <img
                     src={user.profile_image_base64}
                     alt="Profile"
-                    className="w-20 h-20 rounded-2xl object-cover border-2 border-[var(--border)]"
+                    className="w-20 h-20 rounded-2xl object-cover border-2 border-(--border)"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-2xl font-bold text-brand-600 dark:text-brand-400 border-2 border-[var(--border)]">
+                  <div className="w-20 h-20 rounded-2xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-2xl font-bold text-brand-600 dark:text-brand-400 border-2 border-(--border)">
                     {initial}
                   </div>
                 )}
@@ -153,10 +153,10 @@ export function ProfilePage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="min-w-0">
-                    <h2 className="text-xl font-bold text-[var(--text-primary)] leading-tight truncate">
-                      {user.name || <span className="font-normal italic text-base text-[var(--text-muted)]">No name set</span>}
+                    <h2 className="text-xl font-bold text-(--text-primary) leading-tight truncate">
+                      {user.name || <span className="font-normal italic text-base text-(--text-muted)">No name set</span>}
                     </h2>
-                    <p className="text-sm text-[var(--text-muted)] truncate">{user.email}</p>
+                    <p className="text-sm text-(--text-muted) truncate">{user.email}</p>
                   </div>
                   <div className="flex gap-1.5 flex-wrap justify-end shrink-0">
                     {user.role === 'superadmin' && (
@@ -165,14 +165,14 @@ export function ProfilePage() {
                       </span>
                     )}
                     {user.org_id && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--surface-raised)] text-[var(--text-secondary)] border border-[var(--border)]">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-(--surface-raised) text-(--text-secondary) border border-(--border)">
                         <Building2 className="w-3 h-3" /> Org member
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)] mb-4">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-(--text-muted) mb-4">
                   {user.phone && (
                     <span className="flex items-center gap-1">
                       <Phone className="w-3 h-3" /> {user.phone}
@@ -189,12 +189,12 @@ export function ProfilePage() {
                 {/* Completion */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs text-[var(--text-muted)]">Profile completion</span>
+                    <span className="text-xs text-(--text-muted)">Profile completion</span>
                     <span className={`text-xs font-bold ${pct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-brand-600 dark:text-brand-400'}`}>
                       {pct}%
                     </span>
                   </div>
-                  <div className="h-1.5 bg-[var(--surface-raised)] rounded-full overflow-hidden mb-2">
+                  <div className="h-1.5 bg-(--surface-raised) rounded-full overflow-hidden mb-2">
                     <div
                       className={`h-1.5 rounded-full transition-all duration-700 ${pct === 100 ? 'bg-emerald-500' : 'bg-brand-600'}`}
                       style={{ width: `${pct}%` }}
@@ -203,7 +203,7 @@ export function ProfilePage() {
                   {missing.length > 0 && (
                     <div className="flex flex-wrap gap-x-3 gap-y-0.5">
                       {missing.map((i) => (
-                        <span key={i.label} className="text-[11px] text-[var(--text-muted)] flex items-center gap-1">
+                        <span key={i.label} className="text-[11px] text-(--text-muted) flex items-center gap-1">
                           <XCircle className="w-3 h-3 opacity-40" /> {i.label}
                         </span>
                       ))}
@@ -218,8 +218,8 @@ export function ProfilePage() {
 
           {/* ── Personal Information ───────────────────────────────────── */}
           <div className="card overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
-              <h3 className="text-sm font-semibold text-[var(--text-primary)]">Personal Information</h3>
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-(--border)">
+              <h3 className="text-sm font-semibold text-(--text-primary)">Personal Information</h3>
               {!editingInfo ? (
                 <button
                   onClick={() => { setName(user.name ?? ''); setEmail(user.email); setPhone(user.phone ?? ''); setEditingInfo(true); }}
@@ -238,7 +238,7 @@ export function ProfilePage() {
 
             {!editingInfo ? (
               /* Read view — grid with dividers */
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--border)">
                 <InfoCell
                   label="Full Name"
                   value={user.name || '—'}
@@ -273,7 +273,7 @@ export function ProfilePage() {
                   <div>
                     <label className="input-label">
                       Phone Number
-                      <span className="ml-1 font-normal text-[var(--text-muted)]">(optional)</span>
+                      <span className="ml-1 font-normal text-(--text-muted)">(optional)</span>
                     </label>
                     <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="input" placeholder="+1 555 000 0000" />
                   </div>
@@ -301,10 +301,10 @@ export function ProfilePage() {
 
           {/* ── Security ──────────────────────────────────────────────── */}
           <div className="card overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--border)]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-(--border)">
               <div className="flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">Security</h3>
+                <Shield className="w-3.5 h-3.5 text-(--text-muted)" />
+                <h3 className="text-sm font-semibold text-(--text-primary)">Security</h3>
               </div>
               {!editingPw ? (
                 <button onClick={() => setEditingPw(true)} className="btn-secondary text-xs py-1 px-2.5">
@@ -320,7 +320,7 @@ export function ProfilePage() {
             {pwMsg && <FeedbackBanner msg={pwMsg} className="mx-5 mt-4" />}
 
             {!editingPw ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-(--border)">
                 <InfoCell label="Password" value="••••••••••••" />
                 <InfoCell label="Account status" value={user.is_active ? 'Active' : 'Inactive'}
                   sub={
@@ -396,9 +396,9 @@ function InfoCell({
 }) {
   return (
     <div className="px-5 py-4">
-      <p className="text-[11px] font-medium text-[var(--text-muted)] uppercase tracking-wide mb-1">{label}</p>
-      <p className="text-sm font-medium text-[var(--text-primary)]">{value}</p>
-      {sub && <div className="text-xs mt-0.5 text-[var(--text-muted)]">{sub}</div>}
+      <p className="text-[11px] font-medium text-(--text-muted) uppercase tracking-wide mb-1">{label}</p>
+      <p className="text-sm font-medium text-(--text-primary)">{value}</p>
+      {sub && <div className="text-xs mt-0.5 text-(--text-muted)">{sub}</div>}
     </div>
   );
 }

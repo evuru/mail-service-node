@@ -33,7 +33,7 @@ function FieldPill({ field }: { field: SchemaField }) {
   return (
     <span
       title={field.description || field.key}
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-medium ${TYPE_COLORS[field.type] ?? 'bg-[var(--surface-raised)] text-[var(--text-secondary)]'}`}
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-medium ${TYPE_COLORS[field.type] ?? 'bg-(--surface-raised) text-(--text-secondary)'}`}
     >
       {field.required && <span className="text-red-500 font-bold leading-none" title="required">*</span>}
       {`{{${field.key}}}`}
@@ -224,7 +224,7 @@ export function SchemasPage() {
             {/* Row 1: search + usage filter */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative flex-1 min-w-[180px] max-w-xs">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)] pointer-events-none" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--text-muted) pointer-events-none" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -234,7 +234,7 @@ export function SchemasPage() {
                 {query && (
                   <button
                     onClick={() => setQuery('')}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-(--text-muted) hover:text-(--text-secondary)"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -242,15 +242,15 @@ export function SchemasPage() {
               </div>
 
               {/* Usage filter */}
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-[var(--surface-raised)] border border-[var(--border)]">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-(--surface-raised) border border-(--border)">
                 {(['all', 'used', 'unused'] as UsageFilter[]).map((u) => (
                   <button
                     key={u}
                     onClick={() => setUsage(u)}
                     className={`px-3 py-1 rounded-md text-xs font-medium transition-colors capitalize ${
                       usage === u
-                        ? 'bg-[var(--surface)] text-[var(--text-primary)] shadow-sm'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                        ? 'bg-(--surface) text-(--text-primary) shadow-xs'
+                        : 'text-(--text-muted) hover:text-(--text-secondary)'
                     }`}
                   >
                     {u === 'all' ? 'All' : u === 'used' ? 'In use' : 'Unused'}
@@ -262,7 +262,7 @@ export function SchemasPage() {
               {hasFilters && (
                 <button
                   onClick={clearFilters}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors"
+                  className="text-xs text-(--text-muted) hover:text-(--text-secondary) flex items-center gap-1 transition-colors"
                 >
                   <X className="w-3 h-3" /> Clear filters
                 </button>
@@ -270,14 +270,14 @@ export function SchemasPage() {
 
               <div className="flex-1" />
 
-              <span className="text-xs text-[var(--text-muted)]">
+              <span className="text-xs text-(--text-muted)">
                 {filtered.length} of {schemas.length}
               </span>
             </div>
 
             {/* Row 2: field type pills */}
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs text-[var(--text-muted)] mr-1">Field type:</span>
+              <span className="text-xs text-(--text-muted) mr-1">Field type:</span>
               {ALL_TYPES.map((t) => {
                 const active = activeTypes.has(t);
                 return (
@@ -287,7 +287,7 @@ export function SchemasPage() {
                     className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
                       active
                         ? TYPE_ACTIVE[t]
-                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--text-muted)]'
+                        : 'border-(--border) bg-(--surface) text-(--text-muted) hover:border-(--text-muted)'
                     }`}
                   >
                     {t}
@@ -308,24 +308,24 @@ export function SchemasPage() {
         {/* ── Loading ──────────────────────────────────────────────────── */}
         {isLoading && (
           <div className="space-y-3">
-            {[1, 2, 3].map((i) => <div key={i} className="card h-28 animate-pulse bg-[var(--surface-raised)]" />)}
+            {[1, 2, 3].map((i) => <div key={i} className="card h-28 animate-pulse bg-(--surface-raised)" />)}
           </div>
         )}
 
         {/* ── Empty state ──────────────────────────────────────────────── */}
         {isEmpty && (
           <div className="empty-state">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--surface-raised)] flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-(--surface-raised) flex items-center justify-center mb-4">
               {hasFilters ? (
-                <Search className="w-6 h-6 text-[var(--text-muted)]" />
+                <Search className="w-6 h-6 text-(--text-muted)" />
               ) : (
-                <FolderOpen className="w-6 h-6 text-[var(--text-muted)]" />
+                <FolderOpen className="w-6 h-6 text-(--text-muted)" />
               )}
             </div>
-            <p className="text-sm font-medium text-[var(--text-secondary)]">
+            <p className="text-sm font-medium text-(--text-secondary)">
               {hasFilters ? 'No schemas match' : 'No schemas yet'}
             </p>
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-(--text-muted)">
               {hasFilters
                 ? <button onClick={clearFilters} className="hover:underline">Clear filters</button>
                 : 'Create one to define what variables your templates expect'}
@@ -394,56 +394,56 @@ export function SchemasPage() {
 
       {/* Schema Version History Drawer */}
       {historySchema && (
-        <div className="fixed inset-y-0 right-0 w-96 bg-[var(--surface)] border-l border-[var(--border)] shadow-modal z-40 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div className="fixed inset-y-0 right-0 w-96 bg-(--surface) border-l border-(--border) shadow-modal z-40 flex flex-col">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
             <div className="flex items-center gap-2 min-w-0">
-              <History className="w-4 h-4 text-[var(--text-secondary)] shrink-0" />
-              <span className="text-sm font-semibold text-[var(--text-primary)] truncate">{historySchema.name}</span>
+              <History className="w-4 h-4 text-(--text-secondary) shrink-0" />
+              <span className="text-sm font-semibold text-(--text-primary) truncate">{historySchema.name}</span>
             </div>
-            <button onClick={() => setHistorySchema(null)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors ml-2">
+            <button onClick={() => setHistorySchema(null)} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors ml-2">
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto">
             {versionsLoading ? (
-              <div className="flex items-center justify-center h-32 text-[var(--text-muted)] text-sm">
+              <div className="flex items-center justify-center h-32 text-(--text-muted) text-sm">
                 <Loader2 className="w-4 h-4 animate-spin mr-2" /> Loading…
               </div>
             ) : schemaVersions.length === 0 ? (
               <div className="p-5 text-center space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-raised)] flex items-center justify-center mx-auto">
-                  <History className="w-5 h-5 text-[var(--text-muted)]" />
+                <div className="w-10 h-10 rounded-xl bg-(--surface-raised) flex items-center justify-center mx-auto">
+                  <History className="w-5 h-5 text-(--text-muted)" />
                 </div>
-                <p className="text-sm font-medium text-[var(--text-secondary)]">No versions yet</p>
-                <p className="text-xs text-[var(--text-muted)]">Click <strong>"Edit"</strong> then <strong>"Save as version"</strong> to start tracking history for this schema.</p>
+                <p className="text-sm font-medium text-(--text-secondary)">No versions yet</p>
+                <p className="text-xs text-(--text-muted)">Click <strong>"Edit"</strong> then <strong>"Save as version"</strong> to start tracking history for this schema.</p>
               </div>
             ) : (
-              <div className="divide-y divide-[var(--border)]">
+              <div className="divide-y divide-(--border)">
                 {schemaVersions.map((v) => {
                   const isActive = v.version === historyActiveVer;
                   return (
-                    <div key={v._id} className={`p-4 ${isActive ? 'bg-brand-50 dark:bg-brand-900/20' : 'hover:bg-[var(--surface-raised)]'} transition-colors`}>
+                    <div key={v._id} className={`p-4 ${isActive ? 'bg-brand-50 dark:bg-brand-900/20' : 'hover:bg-(--surface-raised)'} transition-colors`}>
                       <div className="flex items-start justify-between gap-2 mb-1.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-semibold text-[var(--text-primary)] font-mono">v{v.version}</span>
+                          <span className="text-sm font-semibold text-(--text-primary) font-mono">v{v.version}</span>
                           {isActive && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-brand-100 dark:bg-brand-800/50 text-brand-700 dark:text-brand-300">
                               <CheckCircle2 className="w-2.5 h-2.5" /> Active
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-[var(--text-muted)] whitespace-nowrap shrink-0">
+                        <span className="text-[11px] text-(--text-muted) whitespace-nowrap shrink-0">
                           {formatDistanceToNow(new Date(v.created_at), { addSuffix: true })}
                         </span>
                       </div>
-                      {v.note && <p className="text-xs text-[var(--text-secondary)] mb-2 italic">"{v.note}"</p>}
-                      <p className="text-xs text-[var(--text-muted)] mb-2">{v.fields.length} field{v.fields.length !== 1 ? 's' : ''}</p>
+                      {v.note && <p className="text-xs text-(--text-secondary) mb-2 italic">"{v.note}"</p>}
+                      <p className="text-xs text-(--text-muted) mb-2">{v.fields.length} field{v.fields.length !== 1 ? 's' : ''}</p>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {/* Load into editor */}
                         <button
                           onClick={() => handleLoadSchemaVersionIntoEditor(v.version)}
-                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] transition-colors"
+                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-secondary) hover:bg-(--surface-raised) transition-colors"
                         >
                           Edit
                         </button>
@@ -461,7 +461,7 @@ export function SchemasPage() {
                         <button
                           onClick={() => handleRestoreSchemaVersion(v.version)}
                           disabled={restoringVer === v.version}
-                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] disabled:opacity-50 transition-colors"
+                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-secondary) hover:bg-(--surface-raised) disabled:opacity-50 transition-colors"
                         >
                           {restoringVer === v.version ? <Loader2 className="w-3 h-3 animate-spin" /> : <RotateCcw className="w-3 h-3" />}
                           Restore
@@ -475,14 +475,14 @@ export function SchemasPage() {
                             >
                               {deletingVer === v.version ? <Loader2 className="w-3 h-3 animate-spin" /> : 'Confirm delete'}
                             </button>
-                            <button onClick={() => setDeleteVerConfirm(null)} className="text-xs text-[var(--text-muted)] hover:underline">Cancel</button>
+                            <button onClick={() => setDeleteVerConfirm(null)} className="text-xs text-(--text-muted) hover:underline">Cancel</button>
                           </>
                         ) : (
                           <button
                             onClick={() => { if (!isActive) setDeleteVerConfirm(v.version); }}
                             disabled={isActive}
                             title={isActive ? 'Activate another version first' : `Delete v${v.version}`}
-                            className="ml-auto flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-red-600 hover:border-red-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            className="ml-auto flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-muted) hover:text-red-600 hover:border-red-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -495,14 +495,14 @@ export function SchemasPage() {
             )}
           </div>
 
-          <div className="px-5 py-4 border-t border-[var(--border)] bg-[var(--surface-raised)] space-y-3">
-            <p className="text-xs font-semibold text-[var(--text-secondary)]">Commit current fields as version</p>
+          <div className="px-5 py-4 border-t border-(--border) bg-(--surface-raised) space-y-3">
+            <p className="text-xs font-semibold text-(--text-secondary)">Commit current fields as version</p>
             <input
               value={commitNote}
               onChange={(e) => setCommitNote(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') handleCommitSchemaVersion(); }}
               placeholder="Version note (optional)…"
-              className="w-full px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-xs bg-[var(--surface)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full px-2.5 py-1.5 border border-(--border) rounded-lg text-xs bg-(--surface) text-(--text-primary) focus:outline-hidden focus:ring-2 focus:ring-brand-500"
             />
             <button
               onClick={handleCommitSchemaVersion}
@@ -512,7 +512,7 @@ export function SchemasPage() {
               {isCommitting ? <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" /> : null}
               {isCommitting ? 'Committing…' : 'Commit version'}
             </button>
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-(--text-muted)">
               <strong>Edit + Save</strong> updates the working draft. Commit creates a named snapshot.
             </p>
           </div>
@@ -520,14 +520,14 @@ export function SchemasPage() {
       )}
 
       {showAiPanel && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="card shadow-modal w-full max-w-md flex flex-col animate-slide-up">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-(--border)">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                <span className="text-sm font-semibold text-[var(--text-primary)]">Generate schema with AI</span>
+                <span className="text-sm font-semibold text-(--text-primary)">Generate schema with AI</span>
               </div>
-              <button onClick={() => setShowAiPanel(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+              <button onClick={() => setShowAiPanel(false)} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -543,7 +543,7 @@ export function SchemasPage() {
                 />
               </div>
               {aiError && <p className="text-xs text-red-600 dark:text-red-400">{aiError}</p>}
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-(--text-muted)">
                 The AI will generate a schema with field names, types, and examples. You can review and edit it after creation.
               </p>
             </div>
@@ -574,7 +574,7 @@ function highlight(text: string, query: string) {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300 rounded-sm px-0.5">
+      <mark className="bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300 rounded-xs px-0.5">
         {text.slice(idx, idx + query.trim().length)}
       </mark>
       {text.slice(idx + query.trim().length)}
@@ -596,7 +596,7 @@ function SchemaCard({ schema, query, onEdit, onDelete, onHistory }: SchemaCardPr
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-1 flex-wrap">
-            <h3 className="font-semibold text-[var(--text-primary)]">
+            <h3 className="font-semibold text-(--text-primary)">
               {highlight(schema.name, query)}
             </h3>
             {(schema.template_count ?? 0) > 0 ? (
@@ -604,14 +604,14 @@ function SchemaCard({ schema, query, onEdit, onDelete, onHistory }: SchemaCardPr
                 {schema.template_count} template{schema.template_count !== 1 ? 's' : ''}
               </Badge>
             ) : (
-              <span className="text-[10px] px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--text-muted)] font-medium">
+              <span className="text-[10px] px-2 py-0.5 rounded-full border border-(--border) text-(--text-muted) font-medium">
                 unused
               </span>
             )}
           </div>
 
           {schema.description && (
-            <p className="text-sm text-[var(--text-secondary)] mb-3">
+            <p className="text-sm text-(--text-secondary) mb-3">
               {highlight(schema.description, query)}
             </p>
           )}
@@ -619,40 +619,40 @@ function SchemaCard({ schema, query, onEdit, onDelete, onHistory }: SchemaCardPr
           <div className="flex flex-wrap gap-1.5">
             {schema.fields.map((f) => <FieldPill key={f.key} field={f} />)}
             {schema.fields.length === 0 && (
-              <span className="text-xs text-[var(--text-muted)] italic">No fields defined</span>
+              <span className="text-xs text-(--text-muted) italic">No fields defined</span>
             )}
           </div>
 
           {schema.fields.length > 0 && (
             <details className="mt-3">
-              <summary className="text-xs text-[var(--text-muted)] cursor-pointer hover:text-[var(--text-secondary)] select-none transition-colors">
+              <summary className="text-xs text-(--text-muted) cursor-pointer hover:text-(--text-secondary) select-none transition-colors">
                 Show field details ({schema.fields.length})
               </summary>
               <div className="mt-2 overflow-x-auto">
                 <table className="w-full text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--border)]">
+                    <tr className="border-b border-(--border)">
                       {['Key', 'Type', 'Req.', 'Example', 'Description'].map((h) => (
-                        <th key={h} className="text-left py-1.5 px-2 text-[var(--text-muted)] font-medium">{h}</th>
+                        <th key={h} className="text-left py-1.5 px-2 text-(--text-muted) font-medium">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border)]">
+                  <tbody className="divide-y divide-(--border)">
                     {schema.fields.map((f) => (
                       <tr key={f.key}>
-                        <td className="py-1.5 px-2 font-mono text-[var(--text-primary)]">
+                        <td className="py-1.5 px-2 font-mono text-(--text-primary)">
                           {highlight(`{{${f.key}}}`, query)}
                         </td>
                         <td className="py-1.5 px-2">
-                          <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${TYPE_COLORS[f.type] ?? ''}`}>
+                          <span className={`px-1.5 py-0.5 rounded-sm text-xs font-medium ${TYPE_COLORS[f.type] ?? ''}`}>
                             {f.type}
                           </span>
                         </td>
                         <td className="py-1.5 px-2 text-center">
                           {f.required && <Check className="w-3.5 h-3.5 mx-auto text-emerald-600 dark:text-emerald-400" />}
                         </td>
-                        <td className="py-1.5 px-2 text-[var(--text-secondary)] max-w-[120px] truncate font-mono">{f.example}</td>
-                        <td className="py-1.5 px-2 text-[var(--text-muted)]">{f.description}</td>
+                        <td className="py-1.5 px-2 text-(--text-secondary) max-w-[120px] truncate font-mono">{f.example}</td>
+                        <td className="py-1.5 px-2 text-(--text-muted)">{f.description}</td>
                       </tr>
                     ))}
                   </tbody>

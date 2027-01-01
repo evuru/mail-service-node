@@ -7,7 +7,7 @@ type Size = 'sm' | 'md' | 'lg';
 
 const base =
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-kor font-medium transition-colors ' +
-  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kor-ring focus-visible:ring-offset-2 focus-visible:ring-offset-kor-bg ' +
+  'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-kor-ring focus-visible:ring-offset-2 focus-visible:ring-offset-kor-bg ' +
   'disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0';
 
 const variants: Record<Variant, string> = {

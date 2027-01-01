@@ -15,7 +15,7 @@ export function PasswordInput({ className = 'input', ...props }: Props) {
       <button
         type="button"
         onClick={() => setShow((v) => !v)}
-        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors"
+        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-(--text-muted) hover:text-(--text-secondary) transition-colors"
         tabIndex={-1}
         aria-label={show ? 'Hide password' : 'Show password'}
       >

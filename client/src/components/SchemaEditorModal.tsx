@@ -78,15 +78,15 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
     } finally { setIsLoading(false); }
   };
 
-  const inputCls = 'px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-sm bg-[var(--surface)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent';
+  const inputCls = 'px-2.5 py-1.5 border border-(--border) rounded-lg text-sm bg-(--surface) text-(--text-primary) focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-transparent';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
       <div className="card shadow-modal w-full max-w-5xl max-h-[90vh] flex flex-col animate-slide-up">
 
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-(--border) shrink-0">
           <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">
+            <h2 className="text-base font-semibold text-(--text-primary)">
               {schema ? 'Edit Schema' : 'New Payload Schema'}
             </h2>
             {loadedFromVersion !== null && (
@@ -95,13 +95,13 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
               </p>
             )}
           </div>
-          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+          <button onClick={onClose} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
-          <div className="flex flex-1 min-h-0 divide-x divide-[var(--border)]">
+          <div className="flex flex-1 min-h-0 divide-x divide-(--border)">
 
             {/* Form side */}
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
@@ -120,7 +120,7 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-medium text-[var(--text-muted)]">
+                  <label className="text-xs font-medium text-(--text-muted)">
                     Fields ({fields.filter((f) => f.key.trim()).length} defined)
                   </label>
                   <button type="button" onClick={addField} className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline">
@@ -130,7 +130,7 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
 
                 <div className="grid grid-cols-[1fr_100px_60px_1fr_1fr_28px] gap-2 mb-1 px-1">
                   {['Key', 'Type', 'Req.', 'Example', 'Description', ''].map((h) => (
-                    <span key={h} className="text-xs text-[var(--text-muted)] font-medium">{h}</span>
+                    <span key={h} className="text-xs text-(--text-muted) font-medium">{h}</span>
                   ))}
                 </div>
 
@@ -145,14 +145,14 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
                       </select>
                       <div className="flex justify-center">
                         <input type="checkbox" checked={f.required} onChange={(e) => setField(idx, 'required', e.target.checked)}
-                          className="w-4 h-4 rounded accent-brand-600 cursor-pointer" />
+                          className="w-4 h-4 rounded-sm accent-brand-600 cursor-pointer" />
                       </div>
                       <input value={f.example} onChange={(e) => setField(idx, 'example', e.target.value)}
                         placeholder="Jane Doe" className={inputCls} />
                       <input value={f.description} onChange={(e) => setField(idx, 'description', e.target.value)}
                         placeholder="Short description" className={inputCls} />
                       <button type="button" onClick={() => removeField(idx)} disabled={fields.length === 1}
-                        className="text-[var(--text-muted)] hover:text-red-500 disabled:opacity-20 transition-colors"
+                        className="text-(--text-muted) hover:text-red-500 disabled:opacity-20 transition-colors"
                         title="Remove field">
                         <X className="w-4 h-4" />
                       </button>
@@ -160,8 +160,8 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
                   ))}
                 </div>
 
-                <p className="text-xs text-[var(--text-muted)] mt-2">
-                  Fields map to <code className="bg-[var(--surface-raised)] px-1 rounded">{`{{key}}`}</code> variables.
+                <p className="text-xs text-(--text-muted) mt-2">
+                  Fields map to <code className="bg-(--surface-raised) px-1 rounded-sm">{`{{key}}`}</code> variables.
                   <strong> Example</strong> pre-fills the test modal.
                 </p>
               </div>
@@ -181,15 +181,15 @@ export function SchemaEditorModal({ schema, loadedFromVersion = null, onClose, o
                 value={jsonText}
                 onChange={(e) => handleJsonChange(e.target.value)}
                 spellCheck={false}
-                className={`flex-1 w-full resize-none bg-transparent text-gray-100 text-xs font-mono leading-relaxed p-4 focus:outline-none ${jsonError ? 'border-l-2 border-red-500' : ''}`}
+                className={`flex-1 w-full resize-none bg-transparent text-gray-100 text-xs font-mono leading-relaxed p-4 focus:outline-hidden ${jsonError ? 'border-l-2 border-red-500' : ''}`}
                 placeholder='{}'
               />
             </div>
           </div>
 
-          <div className="flex items-center gap-3 justify-end px-6 py-4 border-t border-[var(--border)] bg-[var(--surface-raised)] rounded-b-2xl shrink-0">
+          <div className="flex items-center gap-3 justify-end px-6 py-4 border-t border-(--border) bg-(--surface-raised) rounded-b-2xl shrink-0">
             {schema && loadedFromVersion === null && (
-              <p className="flex-1 text-xs text-[var(--text-muted)]">
+              <p className="flex-1 text-xs text-(--text-muted)">
                 Saves the working draft. Use <strong>History → Commit version</strong> to create a named snapshot.
               </p>
             )}

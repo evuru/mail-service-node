@@ -1,66 +1,72 @@
-import { useLocation } from 'react-router-dom';
-import { Menu, Sun, Moon, Monitor } from 'lucide-react';
+import { Fragment } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Search, Sun, Moon, Monitor } from 'lucide-react';
+import { SidebarTrigger } from '@/coss/components/sidebar';
+import { Separator } from '@/coss/components/separator';
+import {
+  Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+} from '@/coss/components/breadcrumb';
+import { Button } from '@/coss/components/button';
+import { Kbd } from '@/coss/components/kbd';
 import { useUIStore } from '../store/uiStore';
-
-const titles: Record<string, string> = {
-  '/templates':         'Templates',
-  '/schemas':           'Payload Schemas',
-  '/logs':              'Send Logs',
-  '/settings':          'Settings',
-  '/apps':              'Email Apps',
-  '/users':             'Users',
-  '/profile':           'Profile',
-  '/sdk-export':        'SDK Export',
-  '/platform-settings': 'Platform Settings',
-};
-
-function getTitle(pathname: string): string {
-  if (pathname.startsWith('/templates/new'))  return 'New Template';
-  if (pathname.startsWith('/templates/') && pathname.length > '/templates/'.length) return 'Edit Template';
-  if (pathname.includes('/settings') && pathname.startsWith('/apps/')) return 'App Settings';
-  return titles[pathname] || 'Mail Service';
-}
+import { ThemePicker } from '../kor/ui';
+import { crumbsFor } from '../shell/nav';
+import { useCommandMenu } from '../shell/CommandMenu';
 
 const themeIcons = {
-  light:  { Icon: Sun,     next: 'dark'   as const, title: 'Switch to dark mode'   },
-  dark:   { Icon: Moon,    next: 'system' as const, title: 'Switch to system mode' },
-  system: { Icon: Monitor, next: 'light'  as const, title: 'Switch to light mode'  },
+  light: { Icon: Sun, next: 'dark' as const, title: 'Switch to dark mode' },
+  dark: { Icon: Moon, next: 'system' as const, title: 'Switch to system mode' },
+  system: { Icon: Monitor, next: 'light' as const, title: 'Switch to light mode' },
 };
 
-interface HeaderProps { actions?: React.ReactNode }
+interface HeaderProps {
+  actions?: React.ReactNode;
+  /** Replaces the last breadcrumb, e.g. a template's name. */
+  title?: string;
+}
 
-export function Header({ actions }: HeaderProps) {
+/** The bar at the top of every signed-in page: where you are, search, theme and the page's own buttons. */
+export function Header({ actions, title }: HeaderProps) {
   const { pathname } = useLocation();
-  const { setSidebarOpen, sidebarOpen, theme, setTheme } = useUIStore();
-  const { Icon, next, title } = themeIcons[theme];
+  const { theme, setTheme } = useUIStore();
+  const { Icon, next, title: modeTitle } = themeIcons[theme];
+  const crumbs = crumbsFor(pathname);
+  if (title) crumbs[crumbs.length - 1] = { label: title };
+  const openMenu = () => useCommandMenu.getState().setOpen(true);
 
   return (
-    <header className="page-header">
-      <div className="flex items-center gap-3">
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="btn-ghost p-2 lg:hidden"
-          aria-label="Toggle sidebar"
-        >
-          <Menu className="w-4 h-4" />
-        </button>
-        <h1 className="text-sm font-semibold text-[var(--text-primary)]">
-          {getTitle(pathname)}
-        </h1>
-      </div>
+    <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-md sm:px-4">
+      <SidebarTrigger className="-ms-1" />
+      <Separator orientation="vertical" className="me-1 h-4 max-sm:hidden" />
+      <Breadcrumb className="min-w-0 flex-1">
+        <BreadcrumbList className="flex-nowrap">
+          {crumbs.map((c, i) => {
+            const last = i === crumbs.length - 1;
+            return (
+              <Fragment key={i}>
+                <BreadcrumbItem className={last ? 'min-w-0' : 'max-md:hidden'}>
+                  {last ? <BreadcrumbPage className="truncate font-medium">{c.label}</BreadcrumbPage>
+                    : c.to ? <BreadcrumbLink render={<Link to={c.to} />}>{c.label}</BreadcrumbLink>
+                    : <span>{c.label}</span>}
+                </BreadcrumbItem>
+                {!last && <BreadcrumbSeparator className="max-md:hidden" />}
+              </Fragment>
+            );
+          })}
+        </BreadcrumbList>
+      </Breadcrumb>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5">
         {actions}
-        {/* Theme toggle */}
-        <button
-          onClick={() => setTheme(next)}
-          title={title}
-          className="btn-ghost p-2 rounded-xl"
-          aria-label={title}
-        >
-          <Icon className="w-4 h-4" />
-        </button>
+        <Button variant="outline" size="sm" onClick={openMenu} className="text-muted-foreground max-md:hidden lg:w-52 lg:justify-start" aria-label="Search">
+          <Search /> <span className="max-lg:hidden">Search or jump to…</span>
+          <Kbd className="ms-auto max-lg:hidden">⌘K</Kbd>
+        </Button>
+        <Button variant="ghost" size="icon" onClick={openMenu} className="md:hidden" aria-label="Search"><Search /></Button>
+        <span className="max-sm:hidden"><ThemePicker /></span>
+        <Button variant="ghost" size="icon" onClick={() => setTheme(next)} title={modeTitle} aria-label={modeTitle}>
+          <Icon />
+        </Button>
       </div>
     </header>
   );

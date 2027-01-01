@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
+import { Header } from '../components/Header';
 import { Link } from 'react-router-dom';
 import {
   Users, Building2, LayoutGrid, Send, TrendingUp, TrendingDown,
@@ -6,6 +7,7 @@ import {
   DollarSign, CreditCard,
 } from 'lucide-react';
 import { format, isValid } from 'date-fns';
+import { spotlightHandlers } from '../kor/motion';
 import client from '../api/client';
 import type { DashboardData, DashboardChartPoint, FinanceData } from '../types';
 
@@ -58,8 +60,8 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
         onMouseMove={handleMouseMove} onMouseLeave={() => setTooltip(null)}>
         <defs>
           <linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+            <stop offset="0%" stopColor="rgb(var(--kor-primary))" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="rgb(var(--kor-primary))" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -74,7 +76,7 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
         {data.length >= 2 && (
           <>
             <path d={areaD} fill="url(#agrad)" />
-            <path d={bezierPath(totalPts)} fill="none" stroke="#6366f1" strokeWidth={2.5} strokeLinecap="round" />
+            <path d={bezierPath(totalPts)} fill="none" stroke="rgb(var(--kor-primary-text))" strokeWidth={2} strokeLinecap="round" />
             <path d={bezierPath(successPts)} fill="none" stroke="#10b981" strokeWidth={1.5} strokeDasharray="5 3" strokeLinecap="round" />
           </>
         )}
@@ -89,15 +91,15 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
           <>
             <line x1={tooltip.x} y1={PAD.top} x2={tooltip.x} y2={PAD.top + innerH}
               stroke="var(--border)" strokeWidth={1} strokeDasharray="3 2" />
-            <circle cx={tooltip.x} cy={tooltip.y} r={4} fill="#6366f1" stroke="white" strokeWidth={2} />
+            <circle cx={tooltip.x} cy={tooltip.y} r={4} fill="rgb(var(--kor-primary-text))" stroke="rgb(var(--kor-card))" strokeWidth={2} />
           </>
         )}
       </svg>
 
       {tooltip && (
         <div className="absolute top-2 left-1/2 -translate-x-1/2 pointer-events-none
-          bg-[var(--surface)] border border-[var(--border)] rounded-lg px-3 py-2 shadow-lg text-xs z-10">
-          <div className="font-semibold text-[var(--text-primary)] mb-1">{tooltip.d.date}</div>
+          bg-(--surface) border border-(--border) rounded-lg px-3 py-2 shadow-lg text-xs z-10">
+          <div className="font-semibold text-(--text-primary) mb-1">{tooltip.d.date}</div>
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-indigo-500 inline-block" /> {tooltip.d.total} total</span>
             <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> {tooltip.d.success} ok</span>
@@ -119,16 +121,16 @@ function KpiCard({
   icon: React.ElementType; gradient: string;
 }) {
   return (
-    <div className="card p-5 flex flex-col gap-3">
+    <div className="card kor-spotlight p-5 flex flex-col gap-3" data-tone={gradient ? 'kor' : undefined} {...spotlightHandlers()}>
       <div className="flex items-start justify-between">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient}`}>
-          <Icon className="w-5 h-5 text-white" />
-        </div>
+        <span className="kor-icon inline-flex size-9 items-center justify-center rounded-lg border border-kor-border bg-kor-subtle">
+          <Icon className="size-4 text-kor-primary-text" />
+        </span>
         {delta && trend && (
           <span className={`flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full ${
             trend === 'up'   ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400' :
             trend === 'down' ? 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400'               :
-                               'bg-[var(--surface-raised)] text-[var(--text-muted)]'
+                               'bg-(--surface-raised) text-(--text-muted)'
           }`}>
             {trend === 'up'   && <TrendingUp   className="w-3 h-3" />}
             {trend === 'down' && <TrendingDown  className="w-3 h-3" />}
@@ -138,8 +140,8 @@ function KpiCard({
         )}
       </div>
       <div>
-        <div className="text-2xl font-bold text-[var(--text-primary)] tabular-nums">{value}</div>
-        <div className="text-xs text-[var(--text-muted)] mt-0.5">{label}</div>
+        <div className="text-[1.75rem] leading-none font-semibold tracking-tight text-kor-fg tabular-nums">{value}</div>
+        <div className="text-[13px] text-kor-muted-fg mt-1.5">{label}</div>
       </div>
     </div>
   );
@@ -155,10 +157,10 @@ function DistBar({ data }: { data: { plan_id?: string; name: string; count: numb
       {data.map((d, i) => (
         <div key={d.plan_id ?? i}>
           <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-[var(--text-primary)] font-medium">{d.name}</span>
-            <span className="text-[var(--text-muted)]">{d.count} org{d.count !== 1 ? 's' : ''} · ${d.revenue}/mo</span>
+            <span className="text-(--text-primary) font-medium">{d.name}</span>
+            <span className="text-(--text-muted)">{d.count} org{d.count !== 1 ? 's' : ''} · ${d.revenue}/mo</span>
           </div>
-          <div className="h-1.5 bg-[var(--surface-raised)] rounded-full overflow-hidden">
+          <div className="h-1.5 bg-(--surface-raised) rounded-full overflow-hidden">
             <div className={`h-full ${colors[i % colors.length]} rounded-full`}
               style={{ width: `${(d.count / total) * 100}%` }} />
           </div>
@@ -200,11 +202,12 @@ export function AdminDashboardPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
+      <Header />
       {/* Header */}
-      <div className="px-6 py-4 border-b border-[var(--border)] shrink-0 flex items-center justify-between">
+      <div className="px-6 py-4 border-b border-(--border) shrink-0 flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold text-[var(--text-primary)]">Admin Overview</h1>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">{today} · Platform-wide metrics</p>
+          <h1 className="text-lg font-bold text-(--text-primary)">Admin Overview</h1>
+          <p className="text-xs text-(--text-muted) mt-0.5">{today} · Platform-wide metrics</p>
         </div>
         <div className="flex items-center gap-3">
           <Link to="/admin/plans" className="btn-secondary gap-1.5 text-xs">
@@ -227,7 +230,7 @@ export function AdminDashboardPage() {
         {/* KPI row */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {loading && !data
-            ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-28 animate-pulse bg-[var(--surface-raised)]" />)
+            ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-28 animate-pulse bg-(--surface-raised)" />)
             : data && (
               <>
                 <KpiCard label="Total Users"      value={data.stats.total_users} gradient="from-brand-500 to-brand-700"    icon={Users}    />
@@ -247,7 +250,7 @@ export function AdminDashboardPage() {
         {/* Finance KPIs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {loading && !finance
-            ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-24 animate-pulse bg-[var(--surface-raised)]" />)
+            ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-24 animate-pulse bg-(--surface-raised)" />)
             : finance && (
               <>
                 <KpiCard label="Est. MRR"      value={`$${finance.mrr.toLocaleString()}`}  gradient="from-emerald-500 to-green-700"  icon={DollarSign} />
@@ -264,29 +267,29 @@ export function AdminDashboardPage() {
           <div className="card p-5 lg:col-span-2">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <div className="text-sm font-semibold text-[var(--text-primary)]">Email Volume — last 30 days</div>
-                <div className="text-xs text-[var(--text-muted)] mt-0.5">Hover for details</div>
+                <div className="text-sm font-semibold text-(--text-primary)">Email Volume — last 30 days</div>
+                <div className="text-xs text-(--text-muted) mt-0.5">Hover for details</div>
               </div>
-              <div className="flex items-center gap-4 text-xs text-[var(--text-secondary)]">
-                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-indigo-500 inline-block rounded" /> Total</span>
-                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-emerald-500 inline-block rounded border-dashed border-t-2 border-emerald-500" style={{ background: 'none' }} /> Success</span>
+              <div className="flex items-center gap-4 text-xs text-(--text-secondary)">
+                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-indigo-500 inline-block rounded-sm" /> Total</span>
+                <span className="flex items-center gap-1.5"><span className="w-3 h-0.5 bg-emerald-500 inline-block rounded-sm border-dashed border-t-2 border-emerald-500" style={{ background: 'none' }} /> Success</span>
               </div>
             </div>
             {data && data.chart.length > 0
               ? <LineChart data={data.chart} />
-              : <div className="h-44 flex items-center justify-center text-sm text-[var(--text-muted)]">
+              : <div className="h-44 flex items-center justify-center text-sm text-(--text-muted)">
                   {loading ? 'Loading…' : 'No data for the last 30 days'}
                 </div>
             }
           </div>
 
           <div className="card p-5">
-            <div className="text-sm font-semibold text-[var(--text-primary)] mb-4">Plan Distribution</div>
+            <div className="text-sm font-semibold text-(--text-primary) mb-4">Plan Distribution</div>
             {finance && finance.distribution.length > 0
               ? <DistBar data={finance.distribution} />
-              : <p className="text-sm text-[var(--text-muted)]">{loading ? 'Loading…' : 'No plan data'}</p>
+              : <p className="text-sm text-(--text-muted)">{loading ? 'Loading…' : 'No plan data'}</p>
             }
-            <div className="mt-4 pt-4 border-t border-[var(--border)]">
+            <div className="mt-4 pt-4 border-t border-(--border)">
               <Link to="/admin/plans" className="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
                 Manage plans <ArrowRight className="w-3 h-3" />
               </Link>
@@ -297,50 +300,50 @@ export function AdminDashboardPage() {
         {/* Recent logs + Quick links */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div className="card lg:col-span-2">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
-              <div className="text-sm font-semibold text-[var(--text-primary)]">Recent Activity</div>
+            <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
+              <div className="text-sm font-semibold text-(--text-primary)">Recent Activity</div>
               <Link to="/logs" className="text-xs text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
                 All logs <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
-            <div className="divide-y divide-[var(--border)]">
+            <div className="divide-y divide-(--border)">
               {loading && !data
                 ? [...Array(5)].map((_, i) => (
                     <div key={i} className="px-5 py-3 flex items-center gap-3">
-                      <div className="w-3.5 h-3.5 rounded-full bg-[var(--surface-raised)] animate-pulse shrink-0" />
-                      <div className="flex-1 h-3 rounded bg-[var(--surface-raised)] animate-pulse" />
-                      <div className="w-20 h-3 rounded bg-[var(--surface-raised)] animate-pulse" />
+                      <div className="w-3.5 h-3.5 rounded-full bg-(--surface-raised) animate-pulse shrink-0" />
+                      <div className="flex-1 h-3 rounded-sm bg-(--surface-raised) animate-pulse" />
+                      <div className="w-20 h-3 rounded-sm bg-(--surface-raised) animate-pulse" />
                     </div>
                   ))
                 : data?.recent_logs.length
                 ? data.recent_logs.map((log) => {
                     const d = new Date(log.sent_at);
                     return (
-                      <div key={log._id} className="px-5 py-3 flex items-center gap-3 hover:bg-[var(--surface-raised)] transition-colors">
+                      <div key={log._id} className="px-5 py-3 flex items-center gap-3 hover:bg-(--surface-raised) transition-colors">
                         {log.status === 'success'
                           ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                           : log.status === 'failed'
                           ? <XCircle      className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                          : <MinusCircle  className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />}
+                          : <MinusCircle  className="w-3.5 h-3.5 text-(--text-muted) shrink-0" />}
                         <div className="flex-1 min-w-0">
-                          <div className="text-xs font-medium text-[var(--text-primary)] truncate">{log.recipient}</div>
-                          <div className="text-[10px] text-[var(--text-muted)] truncate">
+                          <div className="text-xs font-medium text-(--text-primary) truncate">{log.recipient}</div>
+                          <div className="text-[10px] text-(--text-muted) truncate">
                             {log.template_slug}{log.app_name ? ` · ${log.app_name}` : ''}
                           </div>
                         </div>
-                        <div className="text-[10px] text-[var(--text-muted)] shrink-0">
+                        <div className="text-[10px] text-(--text-muted) shrink-0">
                           {isValid(d) ? format(d, 'MMM d, HH:mm') : '—'}
                         </div>
                       </div>
                     );
                   })
-                : <div className="px-5 py-8 text-center text-sm text-[var(--text-muted)]">No recent activity</div>
+                : <div className="px-5 py-8 text-center text-sm text-(--text-muted)">No recent activity</div>
               }
             </div>
           </div>
 
           <div className="card p-5">
-            <div className="text-sm font-semibold text-[var(--text-primary)] mb-4">Admin Actions</div>
+            <div className="text-sm font-semibold text-(--text-primary) mb-4">Admin Actions</div>
             <div className="space-y-1.5">
               {[
                 { to: '/admin/plans',       label: 'Manage Plans',     desc: 'Tiers, pricing, limits'     },
@@ -350,14 +353,14 @@ export function AdminDashboardPage() {
                 { to: '/logs',              label: 'All Send Logs',    desc: 'Audit trail'                },
               ].map((item) => (
                 <Link key={item.to} to={item.to}
-                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-[var(--surface-raised)] transition-colors group">
+                  className="flex items-center justify-between p-2.5 rounded-xl hover:bg-(--surface-raised) transition-colors group">
                   <div>
-                    <div className="text-xs font-medium text-[var(--text-primary)] group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                    <div className="text-xs font-medium text-(--text-primary) group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                       {item.label}
                     </div>
-                    <div className="text-[10px] text-[var(--text-muted)]">{item.desc}</div>
+                    <div className="text-[10px] text-(--text-muted)">{item.desc}</div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors shrink-0" />
+                  <ArrowRight className="w-3.5 h-3.5 text-(--text-muted) group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors shrink-0" />
                 </Link>
               ))}
             </div>

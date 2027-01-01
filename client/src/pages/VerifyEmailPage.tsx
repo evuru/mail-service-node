@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, XCircle, Loader2, Mail } from 'lucide-react';
+import { AuthShell } from '../components/AuthShell';
 import client from '../api/client';
 import { useAuthStore } from '../store/authStore';
 
@@ -34,37 +35,37 @@ export function VerifyEmailPage() {
   }, [token]);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex items-center justify-center px-4">
-      <div className="card max-w-md w-full p-8 text-center space-y-5">
+    <AuthShell>
+      <div className="card w-full p-8 text-center space-y-5">
         <div className="flex justify-center">
           {status === 'loading' && (
-            <div className="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center">
-              <Loader2 className="w-7 h-7 text-brand-600 dark:text-brand-400 animate-spin" />
+            <div className="w-12 h-12 rounded-xl border border-kor-border bg-kor-muted flex items-center justify-center">
+              <Loader2 className="w-5 h-5 text-kor-primary-text animate-spin" />
             </div>
           )}
           {status === 'success' && (
-            <div className="w-14 h-14 rounded-2xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
               <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
             </div>
           )}
           {status === 'error' && (
-            <div className="w-14 h-14 rounded-2xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
               <XCircle className="w-7 h-7 text-red-500" />
             </div>
           )}
         </div>
 
         <div>
-          <h1 className="text-lg font-semibold text-[var(--text-primary)]">
+          <h1 className="text-lg font-semibold text-(--text-primary)">
             {status === 'loading' ? 'Verifying your email…'
               : status === 'success' ? 'Email verified!'
               : 'Verification failed'}
           </h1>
-          <p className="text-sm text-[var(--text-muted)] mt-2">{message}</p>
+          <p className="text-sm text-(--text-muted) mt-2">{message}</p>
         </div>
 
         {status === 'success' && (
-          <Link to="/apps" className="btn-primary w-full justify-center">
+          <Link to="/apps" className="btn-primary w-full">
             Continue to dashboard
           </Link>
         )}
@@ -73,7 +74,7 @@ export function VerifyEmailPage() {
           <div className="space-y-3">
             {user && !user.email_verified && (
               <button
-                className="btn-secondary w-full justify-center gap-2"
+                className="btn-secondary w-full"
                 onClick={async () => {
                   try {
                     await client.post('/auth/resend-verification');
@@ -88,12 +89,12 @@ export function VerifyEmailPage() {
               </button>
             )}
             <Link to={user ? '/templates' : '/login'}
-              className="block text-sm text-brand-600 dark:text-brand-400 hover:underline">
+              className="block text-sm text-kor-fg underline underline-offset-4 decoration-kor-border">
               {user ? 'Back to dashboard' : 'Go to login'}
             </Link>
           </div>
         )}
       </div>
-    </div>
+    </AuthShell>
   );
 }

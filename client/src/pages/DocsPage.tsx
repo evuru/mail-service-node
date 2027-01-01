@@ -87,7 +87,7 @@ function Endpoint({ method, path }: { method: string; path: string }) {
   };
   return (
     <div className="my-4 flex items-center gap-2 overflow-x-auto rounded-lg border border-kor-border bg-kor-subtle px-3 py-2 font-mono text-[12.5px]">
-      <span className={cn('rounded px-1.5 py-0.5 text-[11px] font-semibold', color[method])}>{method}</span>
+      <span className={cn('rounded-sm px-1.5 py-0.5 text-[11px] font-semibold', color[method])}>{method}</span>
       <span className="text-kor-fg">{path}</span>
     </div>
   );

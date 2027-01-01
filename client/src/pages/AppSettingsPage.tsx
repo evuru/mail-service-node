@@ -186,7 +186,7 @@ export function AppSettingsPage() {
     { id: 'dns',     label: 'DNS Guide' },
   ];
 
-  if (loading) return <><Header /><main className="p-6 text-sm text-[var(--text-muted)]">Loading…</main></>;
+  if (loading) return <><Header /><main className="p-6 text-sm text-(--text-muted)">Loading…</main></>;
 
   return (
     <>
@@ -194,11 +194,11 @@ export function AppSettingsPage() {
       <main className="page-content">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 mb-6">
-            <button onClick={() => navigate('/apps')} className="text-sm text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors">
+            <button onClick={() => navigate('/apps')} className="text-sm text-(--text-muted) hover:text-(--text-primary) transition-colors">
               Apps
             </button>
-            <span className="text-[var(--text-muted)]">/</span>
-            <span className="text-sm font-medium text-[var(--text-primary)]">{app?.app_name}</span>
+            <span className="text-(--text-muted)">/</span>
+            <span className="text-sm font-medium text-(--text-primary)">{app?.app_name}</span>
           </div>
 
           {error && (
@@ -213,7 +213,7 @@ export function AppSettingsPage() {
           )}
 
           {/* Tabs */}
-          <div className="flex gap-1 border-b border-[var(--border)] mb-6">
+          <div className="flex gap-1 border-b border-(--border) mb-6">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -221,7 +221,7 @@ export function AppSettingsPage() {
                 className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors -mb-px ${
                   tab === t.id
                     ? 'border-brand-600 text-brand-600 dark:text-brand-400'
-                    : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    : 'border-transparent text-(--text-muted) hover:text-(--text-primary)'
                 }`}
               >
                 {t.label}
@@ -232,18 +232,18 @@ export function AppSettingsPage() {
           {/* ── General ── */}
           {tab === 'general' && (
             <div className="card p-5 space-y-4">
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">General</h2>
+              <h2 className="text-sm font-semibold text-(--text-primary)">General</h2>
               <div>
                 <label className="input-label">App name</label>
                 <input value={appName} onChange={(e) => setAppName(e.target.value)} className="input" />
-                <p className="text-xs text-[var(--text-muted)] mt-1">Used as the <code className="bg-[var(--surface-raised)] px-1 rounded">{'{{appName}}'}</code> variable in templates.</p>
+                <p className="text-xs text-(--text-muted) mt-1">Used as the <code className="bg-(--surface-raised) px-1 rounded-sm">{'{{appName}}'}</code> variable in templates.</p>
               </div>
               <div>
                 <label className="input-label">App URL</label>
                 <input type="url" value={appUrl} onChange={(e) => setAppUrl(e.target.value)}
                   placeholder="https://yourapp.com" className="input" />
-                <p className="text-xs text-[var(--text-muted)] mt-1">
-                  Base URL for unsubscribe links. Falls back to the server's <code className="bg-[var(--surface-raised)] px-1 rounded">SERVER_URL</code> env var if blank.
+                <p className="text-xs text-(--text-muted) mt-1">
+                  Base URL for unsubscribe links. Falls back to the server's <code className="bg-(--surface-raised) px-1 rounded-sm">SERVER_URL</code> env var if blank.
                 </p>
               </div>
               <button onClick={saveGeneral} disabled={saving} className="btn-primary disabled:opacity-50">
@@ -256,7 +256,7 @@ export function AppSettingsPage() {
           {tab === 'smtp' && (
             <div className="card p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">SMTP Settings</h2>
+                <h2 className="text-sm font-semibold text-(--text-primary)">SMTP Settings</h2>
                 <SmtpProviderPicker onSelect={applyProvider} />
               </div>
 
@@ -270,8 +270,8 @@ export function AppSettingsPage() {
                   <input type="number" value={smtpPort} onChange={(e) => setSmtpPort(Number(e.target.value))} className="input" />
                 </div>
                 <div className="flex items-end pb-2">
-                  <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)] cursor-pointer">
-                    <input type="checkbox" checked={smtpSecure} onChange={(e) => setSmtpSecure(e.target.checked)} className="w-4 h-4 rounded accent-brand-600" />
+                  <label className="flex items-center gap-2 text-sm text-(--text-secondary) cursor-pointer">
+                    <input type="checkbox" checked={smtpSecure} onChange={(e) => setSmtpSecure(e.target.checked)} className="w-4 h-4 rounded-sm accent-brand-600" />
                     TLS / SSL (port 465)
                   </label>
                 </div>
@@ -290,7 +290,7 @@ export function AppSettingsPage() {
                 <div>
                   <label className="input-label">
                     From Email
-                    <span className="ml-1.5 text-[var(--text-muted)] font-normal">(alias)</span>
+                    <span className="ml-1.5 text-(--text-muted) font-normal">(alias)</span>
                   </label>
                   <input
                     type="email"
@@ -299,7 +299,7 @@ export function AppSettingsPage() {
                     className="input"
                     placeholder={smtpUser || 'noreply@yourapp.com'}
                   />
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  <p className="mt-1 text-xs text-(--text-muted)">
                     If your provider supports it, emails send from this address instead of the SMTP user. Leave blank to use the SMTP user.
                   </p>
                 </div>
@@ -314,16 +314,16 @@ export function AppSettingsPage() {
           {/* ── API Key ── */}
           {tab === 'apikey' && (
             <div className="card p-5 space-y-4">
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">API Key</h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Send this as the <code className="bg-[var(--surface-raised)] px-1 rounded">X-API-KEY</code> header to authenticate API requests for this app.
+              <h2 className="text-sm font-semibold text-(--text-primary)">API Key</h2>
+              <p className="text-xs text-(--text-muted)">
+                Send this as the <code className="bg-(--surface-raised) px-1 rounded-sm">X-API-KEY</code> header to authenticate API requests for this app.
               </p>
               <div className="flex gap-2 items-center">
                 <input
                   type={showKey ? 'text' : 'password'}
                   readOnly
                   value={app?.api_key ?? ''}
-                  className="input flex-1 font-mono bg-[var(--surface-raised)]"
+                  className="input flex-1 font-mono bg-(--surface-raised)"
                 />
                 <button onClick={() => setShowKey((v) => !v)} className="btn-secondary">{showKey ? 'Hide' : 'Show'}</button>
                 <button onClick={() => { navigator.clipboard.writeText(app?.api_key ?? ''); flash('Copied!'); }} className="btn-secondary">Copy</button>
@@ -337,7 +337,7 @@ export function AppSettingsPage() {
           {/* ── Members ── */}
           {tab === 'members' && (
             <div className="card p-5 space-y-5">
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">Members</h2>
+              <h2 className="text-sm font-semibold text-(--text-primary)">Members</h2>
 
               <form onSubmit={inviteMember} className="flex gap-2">
                 <input type="email" value={inviteEmail} onChange={(e) => setInviteEmail(e.target.value)}
@@ -352,7 +352,7 @@ export function AppSettingsPage() {
               </form>
 
               {members.length > 0 && (
-                <div className="hidden md:grid grid-cols-[1fr_auto_auto_auto_auto_auto] gap-x-4 items-center px-2 text-xs font-medium text-[var(--text-muted)] uppercase tracking-wide">
+                <div className="hidden md:grid grid-cols-[1fr_auto_auto_auto_auto_auto] gap-x-4 items-center px-2 text-xs font-medium text-(--text-muted) uppercase tracking-wide">
                   <span>User</span>
                   <span className="w-10 text-center">Read</span>
                   <span className="w-10 text-center">Write</span>
@@ -375,19 +375,19 @@ export function AppSettingsPage() {
                   };
 
                   return (
-                    <div key={m._id} className="grid md:grid-cols-[1fr_auto_auto_auto_auto_auto] gap-x-4 gap-y-2 items-center py-2.5 border-b border-[var(--border)] last:border-0 px-2">
+                    <div key={m._id} className="grid md:grid-cols-[1fr_auto_auto_auto_auto_auto] gap-x-4 gap-y-2 items-center py-2.5 border-b border-(--border) last:border-0 px-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center text-xs font-bold text-brand-600 dark:text-brand-400 shrink-0">
                           {(u?.name || u?.email || '?').charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-[var(--text-primary)] truncate">{u?.name || u?.email || '—'}</div>
-                          {u?.name && <div className="text-xs text-[var(--text-muted)] truncate">{u.email}</div>}
+                          <div className="text-sm font-medium text-(--text-primary) truncate">{u?.name || u?.email || '—'}</div>
+                          {u?.name && <div className="text-xs text-(--text-muted) truncate">{u.email}</div>}
                         </div>
                         <span className={`ml-1 px-1.5 py-0.5 rounded text-xs font-medium shrink-0 ${
                           isOwner     ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400' :
                           m.role === 'editor' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400' :
-                          'bg-[var(--surface-raised)] text-[var(--text-muted)]'
+                          'bg-(--surface-raised) text-(--text-muted)'
                         }`}>{m.role}</span>
                       </div>
 
@@ -416,7 +416,7 @@ export function AppSettingsPage() {
                 })}
               </div>
 
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-(--text-muted)">
                 Read — view templates &amp; logs · Write — create/edit templates · Delete — remove templates · Manage — SMTP, API key, member management
               </p>
             </div>
@@ -426,22 +426,22 @@ export function AppSettingsPage() {
           {tab === 'ai' && (
             <div className="card p-5 space-y-5">
               <div>
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">AI Features</h2>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
+                <h2 className="text-sm font-semibold text-(--text-primary)">AI Features</h2>
+                <p className="text-xs text-(--text-muted) mt-1">
                   Control whether AI features are available to members of this app. The platform-wide AI config must also be enabled by a superadmin.
                 </p>
               </div>
 
-              <div className="flex items-center justify-between p-4 bg-[var(--surface-raised)] rounded-xl">
+              <div className="flex items-center justify-between p-4 bg-(--surface-raised) rounded-xl">
                 <div>
-                  <div className="text-sm font-medium text-[var(--text-primary)]">Enable AI for this app</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">Allow members to use AI features in templates and schemas</div>
+                  <div className="text-sm font-medium text-(--text-primary)">Enable AI for this app</div>
+                  <div className="text-xs text-(--text-muted) mt-0.5">Allow members to use AI features in templates and schemas</div>
                 </div>
                 <button
                   onClick={() => setLlmEnabled((v) => !v)}
-                  className={`relative w-11 h-6 rounded-full transition-colors ${llmEnabled ? 'bg-brand-600' : 'bg-[var(--border)]'}`}
+                  className={`relative w-11 h-6 rounded-full transition-colors ${llmEnabled ? 'bg-brand-600' : 'bg-(--border)'}`}
                 >
-                  <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${llmEnabled ? 'translate-x-5' : ''}`} />
+                  <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${llmEnabled ? 'translate-x-5' : ''}`} />
                 </button>
               </div>
 
@@ -453,7 +453,7 @@ export function AppSettingsPage() {
                   <option value="editor">Editor and above</option>
                   <option value="owner">Owner only</option>
                 </select>
-                <p className="text-xs text-[var(--text-muted)] mt-1">Members below this role will not see AI controls.</p>
+                <p className="text-xs text-(--text-muted) mt-1">Members below this role will not see AI controls.</p>
               </div>
 
               <button onClick={saveAi} disabled={saving} className="btn-primary disabled:opacity-50">
@@ -466,10 +466,10 @@ export function AppSettingsPage() {
           {tab === 'aliases' && (
             <div className="card p-5 space-y-5">
               <div>
-                <h2 className="text-sm font-semibold text-[var(--text-primary)]">Sender Aliases</h2>
-                <p className="text-xs text-[var(--text-muted)] mt-1">
-                  Aliases let you send as different addresses (e.g. <code className="bg-[var(--surface-raised)] px-1 rounded">billing@</code>, <code className="bg-[var(--surface-raised)] px-1 rounded">support@</code>) using this app's SMTP connection.
-                  Each alias must be verified before it can be used. Pass <code className="bg-[var(--surface-raised)] px-1 rounded">"alias": "name"</code> in your send call.
+                <h2 className="text-sm font-semibold text-(--text-primary)">Sender Aliases</h2>
+                <p className="text-xs text-(--text-muted) mt-1">
+                  Aliases let you send as different addresses (e.g. <code className="bg-(--surface-raised) px-1 rounded-sm">billing@</code>, <code className="bg-(--surface-raised) px-1 rounded-sm">support@</code>) using this app's SMTP connection.
+                  Each alias must be verified before it can be used. Pass <code className="bg-(--surface-raised) px-1 rounded-sm">"alias": "name"</code> in your send call.
                 </p>
               </div>
 
@@ -477,11 +477,11 @@ export function AppSettingsPage() {
               {aliases.length > 0 && (
                 <div className="space-y-2">
                   {aliases.map((a) => (
-                    <div key={a.name} className="flex items-center gap-3 p-3 rounded-xl bg-[var(--surface-raised)] border border-[var(--border)]">
+                    <div key={a.name} className="flex items-center gap-3 p-3 rounded-xl bg-(--surface-raised) border border-(--border)">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <code className="text-sm font-mono font-semibold text-[var(--text-primary)]">{a.name}</code>
-                          <span className="text-xs text-[var(--text-muted)]">→ {a.from_email}{a.from_name ? ` (${a.from_name})` : ''}</span>
+                          <code className="text-sm font-mono font-semibold text-(--text-primary)">{a.name}</code>
+                          <span className="text-xs text-(--text-muted)">→ {a.from_email}{a.from_name ? ` (${a.from_name})` : ''}</span>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -515,16 +515,16 @@ export function AppSettingsPage() {
               )}
 
               {/* Add alias form */}
-              <form onSubmit={addAlias} className="space-y-3 pt-1 border-t border-[var(--border)]">
-                <p className="text-xs font-medium text-[var(--text-secondary)] pt-1">Add a new alias</p>
+              <form onSubmit={addAlias} className="space-y-3 pt-1 border-t border-(--border)">
+                <p className="text-xs font-medium text-(--text-secondary) pt-1">Add a new alias</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="input-label">Alias name <span className="text-[var(--text-muted)] font-normal">(used in API)</span></label>
+                    <label className="input-label">Alias name <span className="text-(--text-muted) font-normal">(used in API)</span></label>
                     <input
                       value={aliasName} onChange={(e) => setAliasName(e.target.value)}
                       required placeholder="billing" className="input"
                     />
-                    <p className="text-xs text-[var(--text-muted)] mt-1">Lowercase slug, e.g. <code>support</code></p>
+                    <p className="text-xs text-(--text-muted) mt-1">Lowercase slug, e.g. <code>support</code></p>
                   </div>
                   <div>
                     <label className="input-label">From email</label>
@@ -534,7 +534,7 @@ export function AppSettingsPage() {
                     />
                   </div>
                   <div className="col-span-2">
-                    <label className="input-label">From name <span className="text-[var(--text-muted)] font-normal">(optional)</span></label>
+                    <label className="input-label">From name <span className="text-(--text-muted) font-normal">(optional)</span></label>
                     <input
                       value={aliasFromName} onChange={(e) => setAliasFromName(e.target.value)}
                       placeholder="Billing Team" className="input"
@@ -592,7 +592,7 @@ function CopyButton({ value }: { value: string }) {
     <button
       type="button"
       onClick={() => { navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
-      className="ml-2 px-2 py-0.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 rounded transition-colors shrink-0"
+      className="ml-2 px-2 py-0.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-sm transition-colors shrink-0"
     >
       {copied ? 'Copied!' : 'Copy'}
     </button>
@@ -625,7 +625,7 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
     <div className="space-y-5">
       <div className="bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-xl p-4 text-sm text-brand-800 dark:text-brand-300">
         <strong>Sending domain detected: </strong>
-        <code className="bg-brand-100 dark:bg-brand-900/40 px-1.5 py-0.5 rounded font-mono">{domain}</code>
+        <code className="bg-brand-100 dark:bg-brand-900/40 px-1.5 py-0.5 rounded-sm font-mono">{domain}</code>
         <span className="text-brand-600 dark:text-brand-400 ml-2">(from SMTP user field)</span>
         <p className="mt-1 text-xs opacity-80">Add the following records to your DNS settings in your domain registrar. Changes can take up to 48 hours to propagate.</p>
       </div>
@@ -636,7 +636,7 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
           title: 'SPF Record',
           sub: 'Sender Policy Framework — declares authorised mail servers',
           content: <DnsRecord type="TXT" name="@" value={spfValue} />,
-          note: <p className="text-xs text-[var(--text-muted)]">Provider detected from SMTP host: <code className="bg-[var(--surface-raised)] px-1 rounded">{smtpHost || 'not set'}</code>. If incorrect, replace <code className="bg-[var(--surface-raised)] px-1 rounded">{spfInclude}</code> with your provider's SPF include.</p>,
+          note: <p className="text-xs text-(--text-muted)">Provider detected from SMTP host: <code className="bg-(--surface-raised) px-1 rounded-sm">{smtpHost || 'not set'}</code>. If incorrect, replace <code className="bg-(--surface-raised) px-1 rounded-sm">{spfInclude}</code> with your provider's SPF include.</p>,
         },
         {
           dot: 'bg-amber-400',
@@ -661,10 +661,10 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
           sub: 'Policy for SPF/DKIM failures — start with p=none to monitor',
           content: <DnsRecord type="TXT" name={`_dmarc.${domain}`} value={dmarcValue} />,
           note: (
-            <div className="text-xs text-[var(--text-muted)] space-y-1">
-              <p>Start with <code className="bg-[var(--surface-raised)] px-1 rounded">p=none</code> for 2–4 weeks to collect reports, then upgrade:</p>
+            <div className="text-xs text-(--text-muted) space-y-1">
+              <p>Start with <code className="bg-(--surface-raised) px-1 rounded-sm">p=none</code> for 2–4 weeks to collect reports, then upgrade:</p>
               <div className="flex items-center gap-2 mt-1">
-                <code className="bg-[var(--surface-raised)] px-2 py-1 rounded text-[var(--text-secondary)] flex-1">v=DMARC1; p=quarantine; adkim=r; aspf=r;</code>
+                <code className="bg-(--surface-raised) px-2 py-1 rounded-sm text-(--text-secondary) flex-1">v=DMARC1; p=quarantine; adkim=r; aspf=r;</code>
                 <CopyButton value="v=DMARC1; p=quarantine; adkim=r; aspf=r;" />
               </div>
             </div>
@@ -674,8 +674,8 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
         <div key={section.title} className="card p-5 space-y-3">
           <div className="flex items-center gap-2">
             <span className={`w-2 h-2 rounded-full ${section.dot} inline-block`} />
-            <h3 className="text-sm font-semibold text-[var(--text-primary)]">{section.title}</h3>
-            <span className="text-xs text-[var(--text-muted)]">{section.sub}</span>
+            <h3 className="text-sm font-semibold text-(--text-primary)">{section.title}</h3>
+            <span className="text-xs text-(--text-muted)">{section.sub}</span>
           </div>
           {section.content}
           {section.note}
@@ -683,8 +683,8 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
       ))}
 
       <div className="card p-5">
-        <h3 className="text-sm font-semibold text-[var(--text-primary)] mb-3">Setup Checklist</h3>
-        <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
+        <h3 className="text-sm font-semibold text-(--text-primary) mb-3">Setup Checklist</h3>
+        <ul className="space-y-2 text-sm text-(--text-secondary)">
           {[
             'SPF TXT record added to DNS',
             'DKIM TXT record generated in provider panel and added to DNS',
@@ -695,7 +695,7 @@ function DnsGuide({ smtpUser, smtpHost }: { smtpUser: string; smtpHost: string }
             'DMARC reports reviewed after 2 weeks — escalate to p=quarantine',
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
-              <span className="mt-0.5 w-4 h-4 border-2 border-[var(--border)] rounded shrink-0 inline-block" />
+              <span className="mt-0.5 w-4 h-4 border-2 border-(--border) rounded-sm shrink-0 inline-block" />
               {item}
             </li>
           ))}

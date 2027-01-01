@@ -58,7 +58,7 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-kor-border">
       <div className="kor-float pointer-events-none absolute inset-0 bg-kor-glow" />
       <div
-        className="kor-grid-drift pointer-events-none absolute inset-0 opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
+        className="kor-grid-drift pointer-events-none absolute inset-0 opacity-[0.35] mask-[radial-gradient(70%_60%_at_50%_0%,black,transparent)]"
         style={{
           backgroundImage:
             'linear-gradient(rgb(var(--kor-border)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--kor-border)) 1px, transparent 1px)',

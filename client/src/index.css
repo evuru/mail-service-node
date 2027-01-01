@@ -1,156 +1,424 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* ── CSS design tokens ─────────────────────────────────────── */
+@custom-variant dark (&:is(.dark *));
+
+/* ── coss ui tokens (src/coss, MIT, from github.com/cosscom/ui) ─────────────
+   coss ui's components read these names. They point at the Kornekt theme's kor-*
+   variables, so coss components follow the theme picker and light/dark mode. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-caret-blink: 1s ease-out infinite caret-blink;
+  @keyframes skeleton { to { background-position: -200% 0; } }
+  @keyframes caret-blink { 0%, 70%, to { opacity: 1; } 20%, 50% { opacity: 0; } }
+}
+
 :root {
-  /* surfaces */
-  --bg:               #f8fafc;
-  --surface:          #ffffff;
-  --surface-raised:   #f1f5f9;
-  --surface-overlay:  #ffffff;
-  /* borders */
-  --border:           #e2e8f0;
-  --border-subtle:    #f1f5f9;
-  /* text */
-  --text-primary:     #0f172a;
-  --text-secondary:   #475569;
-  --text-muted:       #94a3b8;
-  /* sidebar */
-  --sidebar-bg:       #ffffff;
-  --sidebar-border:   #e2e8f0;
-  --nav-active-bg:    #eff6ff;
-  --nav-active-text:  #2563eb;
-  --nav-hover-bg:     #f8fafc;
+  --radius: 0.625rem;
+  --background: rgb(var(--kor-bg));
+  --foreground: rgb(var(--kor-fg));
+  --card: rgb(var(--kor-card));
+  --card-foreground: rgb(var(--kor-fg));
+  --popover: rgb(var(--kor-card));
+  --popover-foreground: rgb(var(--kor-fg));
+  --primary: rgb(var(--kor-fg));
+  --primary-foreground: rgb(var(--kor-bg));
+  --secondary: rgb(var(--kor-fg) / 0.04);
+  --secondary-foreground: rgb(var(--kor-fg));
+  --muted: rgb(var(--kor-fg) / 0.04);
+  --muted-foreground: rgb(var(--kor-muted-fg));
+  --accent: rgb(var(--kor-fg) / 0.04);
+  --accent-foreground: rgb(var(--kor-fg));
+  --destructive: #ef4444;
+  --destructive-foreground: #b91c1c;
+  --info: rgb(var(--kor-primary));
+  --info-foreground: rgb(var(--kor-primary-text));
+  --success: #10b981;
+  --success-foreground: #047857;
+  --warning: #f59e0b;
+  --warning-foreground: #b45309;
+  --border: rgb(var(--kor-fg) / 0.09);
+  --input: rgb(var(--kor-fg) / 0.11);
+  --ring: rgb(var(--kor-ring));
+  --chart-1: rgb(var(--kor-mark-4));
+  --chart-2: rgb(var(--kor-mark-2));
+  --chart-3: rgb(var(--kor-mark-3));
+  --chart-4: rgb(var(--kor-mark-1));
+  --chart-5: #f59e0b;
+  --sidebar: rgb(var(--kor-bg));
+  --sidebar-foreground: rgb(var(--kor-muted-fg));
+  --sidebar-primary: rgb(var(--kor-fg));
+  --sidebar-primary-foreground: rgb(var(--kor-bg));
+  --sidebar-accent: rgb(var(--kor-fg) / 0.05);
+  --sidebar-accent-foreground: rgb(var(--kor-fg));
+  --sidebar-border: rgb(var(--kor-fg) / 0.07);
+  --sidebar-ring: rgb(var(--kor-ring));
 }
-
 .dark {
-  --bg:               #0f172a;
-  --surface:          #1e293b;
-  --surface-raised:   #273548;
-  --surface-overlay:  #1e293b;
-  --border:           #334155;
-  --border-subtle:    #1e293b;
-  --text-primary:     #f1f5f9;
-  --text-secondary:   #94a3b8;
-  --text-muted:       #64748b;
-  --sidebar-bg:       #1e293b;
-  --sidebar-border:   #334155;
-  --nav-active-bg:    rgba(59,130,246,0.15);
-  --nav-active-text:  #60a5fa;
-  --nav-hover-bg:     rgba(255,255,255,0.04);
+  --destructive: color-mix(in srgb, #ef4444 90%, white);
+  --destructive-foreground: #f87171;
+  --success-foreground: #34d399;
+  --warning-foreground: #fbbf24;
+  --border: rgb(var(--kor-fg) / 0.08);
+  --input: rgb(var(--kor-fg) / 0.1);
 }
 
-/* ── Global resets ─────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
+@theme {
+  --color-brand-50: rgb(var(--kor-p-50));
+  --color-brand-100: rgb(var(--kor-p-100));
+  --color-brand-200: rgb(var(--kor-p-200));
+  --color-brand-300: rgb(var(--kor-p-300));
+  --color-brand-400: rgb(var(--kor-p-400));
+  --color-brand-500: rgb(var(--kor-p-500));
+  --color-brand-600: rgb(var(--kor-p-600));
+  --color-brand-700: rgb(var(--kor-p-700));
+  --color-brand-800: rgb(var(--kor-p-800));
+  --color-brand-900: rgb(var(--kor-p-900));
+  --color-brand-950: rgb(var(--kor-p-900));
 
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  --color-blue-50: rgb(var(--kor-p-50));
+  --color-blue-100: rgb(var(--kor-p-100));
+  --color-blue-200: rgb(var(--kor-p-200));
+  --color-blue-300: rgb(var(--kor-p-300));
+  --color-blue-400: rgb(var(--kor-p-400));
+  --color-blue-500: rgb(var(--kor-p-500));
+  --color-blue-600: rgb(var(--kor-p-600));
+  --color-blue-700: rgb(var(--kor-p-700));
+  --color-blue-800: rgb(var(--kor-p-800));
+  --color-blue-900: rgb(var(--kor-p-900));
+  --color-blue-950: rgb(var(--kor-p-900));
+
+  --color-indigo-50: rgb(var(--kor-p-50));
+  --color-indigo-100: rgb(var(--kor-p-100));
+  --color-indigo-200: rgb(var(--kor-p-200));
+  --color-indigo-300: rgb(var(--kor-p-300));
+  --color-indigo-400: rgb(var(--kor-p-400));
+  --color-indigo-500: rgb(var(--kor-p-500));
+  --color-indigo-600: rgb(var(--kor-p-600));
+  --color-indigo-700: rgb(var(--kor-p-700));
+  --color-indigo-800: rgb(var(--kor-p-800));
+  --color-indigo-900: rgb(var(--kor-p-900));
+  --color-indigo-950: rgb(var(--kor-p-900));
+
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+  --color-gray-950: #09090b;
+
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  --color-kor-bg: rgb(var(--kor-bg));
+  --color-kor-fg: rgb(var(--kor-fg));
+  --color-kor-card: rgb(var(--kor-card));
+  --color-kor-subtle: rgb(var(--kor-subtle));
+  --color-kor-muted: rgb(var(--kor-muted));
+  --color-kor-muted-fg: rgb(var(--kor-muted-fg));
+  --color-kor-border: rgb(var(--kor-border));
+  --color-kor-primary: rgb(var(--kor-primary));
+  --color-kor-primary-fg: rgb(var(--kor-primary-fg));
+  --color-kor-primary-text: rgb(var(--kor-primary-text));
+  --color-kor-accent: rgb(var(--kor-accent));
+  --color-kor-accent-fg: rgb(var(--kor-accent-fg));
+  --color-kor-accent-text: rgb(var(--kor-accent-text));
+  --color-kor-ring: rgb(var(--kor-ring));
+  --color-kor-b1: rgb(var(--kor-brand-1));
+  --color-kor-b2: rgb(var(--kor-brand-2));
+  --color-kor-b3: rgb(var(--kor-brand-3));
+  --color-kor-b4: rgb(var(--kor-brand-4));
+
+  --color-ai-50: #f5f3ff;
+  --color-ai-100: #ede9fe;
+  --color-ai-500: #8b5cf6;
+  --color-ai-600: #7c3aed;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, Fira Code, monospace;
+
+  --background-image-kor-gradient: var(--kor-gradient);
+  --background-image-kor-gradient-text: var(--kor-gradient-text);
+  --background-image-kor-glow: var(--kor-glow);
+
+  --radius-kor: 0.5rem;
+
+  --shadow-card:
+    0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 4px 16px 0 rgb(0 0 0 / 0.12);
+  --shadow-modal: 0 20px 60px -10px rgb(0 0 0 / 0.35);
+  --shadow-kor-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-kor-sm:
+    0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+
+  --animate-fade-in: fadeIn 0.15s ease-out;
+  --animate-slide-up: slideUp 0.2s ease-out;
+  --animate-slide-in-left: slideInLeft 0.2s ease-out;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  transition: background-color 0.2s, color 0.2s;
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
 }
 
-/* ── Scrollbars ────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-/* ── Reusable component classes ────────────────────────────── */
-@layer components {
+@utility card {
   /* Card */
-  .card {
-    @apply bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155]
-           rounded-2xl shadow-card;
-  }
-  .card-hover {
-    @apply hover:shadow-card-hover hover:border-brand-300 dark:hover:border-brand-600
-           transition-all duration-200 cursor-pointer;
-  }
+  @apply bg-kor-card border border-kor-border rounded-xl shadow-kor-sm;
+}
 
-  /* Buttons */
-  .btn {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
-           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-  .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800
-           shadow-sm hover:shadow-md;
-  }
-  .btn-secondary {
-    @apply btn bg-white dark:bg-[#273548] text-[#0f172a] dark:text-[#f1f5f9]
-           border border-[#e2e8f0] dark:border-[#334155]
-           hover:bg-[#f8fafc] dark:hover:bg-[#334155];
-  }
-  .btn-ghost {
-    @apply btn text-[#475569] dark:text-[#94a3b8]
-           hover:bg-[#f1f5f9] dark:hover:bg-[#273548]
-           hover:text-[#0f172a] dark:hover:text-[#f1f5f9];
-  }
-  .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700;
-  }
-  .btn-ai {
-    @apply btn bg-ai-600 text-white hover:bg-ai-500 shadow-sm;
-  }
+@utility card-hover {
+  @apply hover:shadow-card-hover hover:border-kor-fg/20 transition-all duration-200 cursor-pointer;
+}
 
+@utility btn {
+  /* Buttons (coss ui style: solid foreground primary, hairline secondary) */
+  @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-kor-ring/40 focus-visible:ring-offset-1 focus-visible:ring-offset-kor-bg;
+}
+
+@utility btn-primary {
+  @apply btn bg-kor-fg text-kor-bg hover:bg-kor-fg/90 active:bg-kor-fg/80 shadow-kor-xs;
+}
+
+@utility btn-secondary {
+  @apply btn bg-kor-card text-kor-fg border border-kor-border shadow-kor-xs hover:bg-kor-muted;
+}
+
+@utility btn-ghost {
+  @apply btn text-kor-muted-fg hover:bg-kor-muted hover:text-kor-fg;
+}
+
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700 shadow-kor-xs;
+}
+
+@utility btn-ai {
+  @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+}
+
+@utility btn-brand {
+  @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+}
+
+@utility input {
   /* Form inputs */
-  .input {
-    @apply w-full px-3 py-2 rounded-xl text-sm
-           bg-white dark:bg-[#273548]
-           border border-[#e2e8f0] dark:border-[#334155]
-           text-[#0f172a] dark:text-[#f1f5f9]
-           placeholder:text-[#94a3b8]
-           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+  @apply w-full h-9 px-3 rounded-lg text-sm bg-kor-bg border border-kor-border text-kor-fg shadow-kor-xs
+           placeholder:text-kor-muted-fg/70
+           focus:outline-hidden focus:ring-2 focus:ring-kor-ring/25 focus:border-kor-ring
            transition-colors;
+  &textarea {
+    @apply h-auto py-2;
   }
-  .input-label {
-    @apply block text-sm font-medium text-[#475569] dark:text-[#94a3b8] mb-1.5;
+  &select {
+    @apply pr-8;
   }
+}
 
+@utility input-label {
+  @apply block text-[13px] font-medium text-kor-fg mb-1.5;
+}
+
+@utility nav-link {
   /* Nav link */
-  .nav-link {
-    @apply flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
-           transition-all duration-150 text-[#475569] dark:text-[#94a3b8]
-           hover:bg-[#f8fafc] dark:hover:bg-[rgba(255,255,255,0.04)]
-           hover:text-[#0f172a] dark:hover:text-[#f1f5f9];
-  }
-  .nav-link-active {
-    @apply bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]
-           text-brand-700 dark:text-brand-400 font-semibold;
-  }
+  @apply flex items-center gap-3 px-2.5 h-9 rounded-lg text-[13.5px] font-medium
+           transition-colors duration-150 text-kor-muted-fg hover:bg-kor-muted/70 hover:text-kor-fg;
+}
 
+@utility nav-link-active {
+  @apply bg-kor-muted text-kor-fg;
+}
+
+@utility page-header {
   /* Page shell */
-  .page-header {
-    @apply flex items-center justify-between h-14 px-5
-           bg-white dark:bg-[#1e293b]
-           border-b border-[#e2e8f0] dark:border-[#334155]
-           shrink-0;
-  }
-  .page-content {
-    @apply flex-1 overflow-y-auto p-6;
-  }
+  @apply flex items-center justify-between h-14 px-6 bg-kor-bg/80 backdrop-blur-sm border-b border-kor-border shrink-0;
+}
 
+@utility page-content {
+  @apply flex-1 overflow-y-auto p-6;
+}
+
+@utility empty-state {
   /* Empty state */
-  .empty-state {
-    @apply flex flex-col items-center justify-center h-48
-           text-[#94a3b8] dark:text-[#64748b] gap-3;
+  @apply flex flex-col items-center justify-center h-48 text-kor-muted-fg gap-3;
+}
+
+@utility section-label {
+  /* Section divider label */
+  @apply px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-kor-muted-fg/80;
+}
+
+@layer utilities {
+  /* ── CSS design tokens ─────────────────────────────────────────
+   The signed-in app uses the Kor Send design system. The kor-* variables are set on
+   <html> by useKorGlobal() for the active theme and mode; these older names point at
+   them so existing screens follow the theme too. */
+  :root,
+  .dark {
+    /* surfaces */
+    --bg: rgb(var(--kor-subtle));
+    --surface: rgb(var(--kor-card));
+    --surface-raised: rgb(var(--kor-muted));
+    --surface-overlay: rgb(var(--kor-card));
+
+    /* borders */
+    --border: rgb(var(--kor-border));
+    --border-subtle: rgb(var(--kor-border) / 0.6);
+
+    /* text */
+    --text-primary: rgb(var(--kor-fg));
+    --text-secondary: rgb(var(--kor-muted-fg));
+    --text-muted: rgb(var(--kor-muted-fg) / 0.8);
+
+    /* sidebar */
+    --sidebar-bg: rgb(var(--kor-bg));
+    --sidebar-border: rgb(var(--kor-border));
+    --nav-active-bg: rgb(var(--kor-muted));
+    --nav-active-text: rgb(var(--kor-fg));
+    --nav-hover-bg: rgb(var(--kor-muted) / 0.6);
   }
 
-  /* Section divider label */
-  .section-label {
-    @apply px-3 py-1 text-xs font-semibold uppercase tracking-widest
-           text-[#94a3b8] dark:text-[#64748b];
+  /* ── Global resets ─────────────────────────────────────────── */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  /* ── Scrollbars ────────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+  }
+
+  /* ── Reusable component classes ────────────────────────────── */
 }
 
 /* ── Monaco editor tweaks ──────────────────────────────────── */

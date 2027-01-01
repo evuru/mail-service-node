@@ -194,6 +194,8 @@ export interface EmailApp {
   smtp_from_name: string;
   smtp_from_email: string;
   aliases?: AppAlias[];
+  /** Designed preset or uploaded logo (50 KB max). Set from the app icon dialog. */
+  icon?: import('../shell/appIcon').AppIconValue | null;
   llm_enabled: boolean;
   llm_min_role: MemberRole;
   my_role?: MemberRole;

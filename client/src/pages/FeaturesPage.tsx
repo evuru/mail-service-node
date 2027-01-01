@@ -11,7 +11,7 @@ export function FeaturesPage() {
     <PublicPage>
       <PageHero
         badge="Features"
-        title={<>Everything you need to<br /><span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">send at scale</span></>}
+        title={<>Everything you need to<br /><span className="bg-linear-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">send at scale</span></>}
         subtitle="Built for developers who need a reliable, self-hosted email layer — not another SaaS subscription with per-email pricing."
       />
       <MultiTenantSection />
@@ -31,12 +31,12 @@ function MultiTenantSection() {
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
         <div className="space-y-6">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+          <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25">
             <Layers className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-black tracking-tight text-slate-900">
             One service,{' '}
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
               many clients
             </span>
           </h2>
@@ -51,7 +51,7 @@ function MultiTenantSection() {
               { icon: Lock, text: 'Global templates shared across all apps' },
             ].map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-lg bg-indigo-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0 mt-0.5">
                   <Icon className="w-3.5 h-3.5 text-indigo-600" />
                 </div>
                 <span className="text-sm text-slate-700 font-medium pt-1">{text}</span>
@@ -77,10 +77,10 @@ function MultiTenantSection() {
               <div key={app.name} className="bg-slate-800/60 border border-slate-700/50 hover:border-indigo-500/30 rounded-xl p-4 transition-colors cursor-default">
                 <div className="flex items-start justify-between gap-3 mb-2">
                   <div className="flex items-center gap-2.5">
-                    <div className={`w-2.5 h-2.5 rounded-full ${app.color} flex-shrink-0`} />
+                    <div className={`w-2.5 h-2.5 rounded-full ${app.color} shrink-0`} />
                     <span className="text-sm font-semibold text-white">{app.name}</span>
                   </div>
-                  <span className="text-[10px] font-semibold text-slate-500 bg-slate-700 rounded px-1.5 py-0.5 flex-shrink-0">{app.role}</span>
+                  <span className="text-[10px] font-semibold text-slate-500 bg-slate-700 rounded-sm px-1.5 py-0.5 shrink-0">{app.role}</span>
                 </div>
                 <div className="flex items-center gap-4 pl-5">
                   <span className="text-[11px] font-mono text-slate-500">{app.key}</span>
@@ -111,12 +111,12 @@ function TemplatesSection() {
     <section className="py-24 bg-slate-50 border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25 mx-auto mb-5">
+          <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/25 mx-auto mb-5">
             <LayoutTemplate className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-black tracking-tight text-slate-900 mb-4">
             Powerful{' '}
-            <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
               template engine
             </span>
           </h2>
@@ -129,7 +129,7 @@ function TemplatesSection() {
           {templateFeatures.map((f) => (
             <div key={f.title} className="bg-white border border-slate-200 hover:border-violet-200 rounded-2xl p-5 transition-all hover:shadow-lg hover:shadow-violet-50">
               <div className="flex items-center gap-2 mb-2">
-                <CheckCircle className="w-4 h-4 text-violet-500 flex-shrink-0" />
+                <CheckCircle className="w-4 h-4 text-violet-500 shrink-0" />
                 <h3 className="text-sm font-bold text-slate-900">{f.title}</h3>
               </div>
               <p className="text-xs text-slate-500 leading-relaxed pl-6">{f.desc}</p>
@@ -157,12 +157,12 @@ function DeliverabilitySection() {
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
         <div className="space-y-6 lg:sticky lg:top-28">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+          <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
             <Shield className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-black tracking-tight text-slate-900">
             Deliverability{' '}
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
               built in
             </span>
           </h2>
@@ -179,7 +179,7 @@ function DeliverabilitySection() {
           {items.map((item, i) => (
             <div key={item.label}
               className="flex items-start gap-4 bg-slate-50 border border-slate-200 hover:border-emerald-200 rounded-xl p-4 transition-all hover:bg-emerald-50/30">
-              <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-black flex-shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-black shrink-0 mt-0.5">
                 {i + 1}
               </div>
               <div>
@@ -217,12 +217,12 @@ function ApiSection() {
     <section className="py-24 bg-slate-950">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-sky-500/25 mx-auto mb-5">
+          <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-sky-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-sky-500/25 mx-auto mb-5">
             <Code2 className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-black tracking-tight text-white mb-4">
             Simple{' '}
-            <span className="bg-gradient-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-sky-400 to-cyan-400 bg-clip-text text-transparent">
               REST API
             </span>
           </h2>
@@ -239,12 +239,12 @@ function ApiSection() {
           <div className="divide-y divide-slate-800">
             {endpoints.map((ep) => (
               <div key={ep.path} className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-800/40 transition-colors">
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded font-mono w-12 text-center flex-shrink-0 ${methodColor[ep.method]}`}>
+                <span className={`text-[11px] font-bold px-2 py-0.5 rounded-sm font-mono w-12 text-center shrink-0 ${methodColor[ep.method]}`}>
                   {ep.method}
                 </span>
                 <span className="text-sm font-mono text-slate-200 flex-1">{ep.path}</span>
                 <span className="text-xs text-slate-500 hidden sm:block">{ep.desc}</span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                   ep.auth === 'Public' ? 'text-slate-400 bg-slate-700' : 'text-indigo-400 bg-indigo-400/10'
                 }`}>{ep.auth}</span>
               </div>
@@ -274,12 +274,12 @@ function TeamsSection() {
     <section className="py-24 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-lg shadow-pink-500/25 mx-auto mb-5">
+          <div className="w-12 h-12 rounded-2xl bg-linear-to-br from-pink-500 to-rose-600 flex items-center justify-center shadow-lg shadow-pink-500/25 mx-auto mb-5">
             <Users className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-3xl lg:text-4xl font-black tracking-tight text-slate-900 mb-4">
             Team{' '}
-            <span className="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
               collaboration
             </span>
           </h2>
@@ -297,7 +297,7 @@ function TeamsSection() {
               <ul className="space-y-2">
                 {r.perms.map((p) => (
                   <li key={p} className="flex items-center gap-2 text-xs text-slate-600">
-                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                    <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                       p.startsWith('No') ? 'bg-slate-300' : 'bg-emerald-400'
                     }`} />
                     <span className={p.startsWith('No') ? 'text-slate-400' : ''}>{p}</span>
