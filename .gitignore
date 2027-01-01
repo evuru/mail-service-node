@@ -156,3 +156,7 @@ app.md
 .claude/settings.local.json
 testpayload.md
 client/dist-preview/
+
+# Python
+__pycache__/
+*.pyc

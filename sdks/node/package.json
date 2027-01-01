@@ -1,0 +1,30 @@
+{
+  "name": "@kornekt/send",
+  "version": "2.0.0-beta.1",
+  "description": "Kor Send SDK for Node.js: email, SMS, WhatsApp and Telegram through the Kor Send API (v2, with the frozen v1 client included).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "src", "README.md", "CHANGELOG.md"],
+  "engines": { "node": ">=18.17" },
+  "sideEffects": false,
+  "keywords": ["kornekt", "kor-send", "email", "sms", "whatsapp", "telegram", "transactional-email", "resend"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "test:e2e": "node test/e2e/run.mjs",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.9.0"
+  }
+}
