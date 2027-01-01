@@ -10,7 +10,7 @@ import type { IEmailApp } from '../models/EmailApp';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function getGlobalVars(app: IEmailApp): Record<string, string> {
+export function getGlobalVars(app: IEmailApp): Record<string, string> {
   return {
     appName: app.app_name || 'Mail Service',
     year: new Date().getFullYear().toString(),
@@ -18,7 +18,7 @@ function getGlobalVars(app: IEmailApp): Record<string, string> {
 }
 
 /** Strip HTML tags and decode common entities to produce a plain-text version. */
-function htmlToPlainText(html: string): string {
+export function htmlToPlainText(html: string): string {
   return html
     .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
     .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
@@ -54,7 +54,7 @@ export function verifyUnsubscribeToken(token: string, appId: string, email: stri
  *  Priority: app.app_url → SERVER_URL env var.
  *  Returns null if neither is set — caller should omit the header entirely.
  */
-function buildUnsubscribeUrl(app: IEmailApp, email: string): string | null {
+export function buildUnsubscribeUrl(app: IEmailApp, email: string): string | null {
   const base = (app.app_url || process.env.SERVER_URL || '').replace(/\/$/, '');
   if (!base) return null;
   const token = generateUnsubscribeToken(app._id, email);
@@ -91,7 +91,7 @@ export interface SendRawEmailOptions {
 }
 
 /** Resolve alias → { fromAddress, fromName, aliasName } or throw if unverified/missing. */
-function resolveAlias(
+export function resolveAlias(
   app: IEmailApp,
   alias: string | undefined,
   fallbackEmail: string | undefined,
@@ -128,7 +128,7 @@ export interface SendResult {
  * Otherwise uses template.active_version; falls back to template.body_html
  * for templates that pre-date versioning.
  */
-async function resolveTemplateContent(
+export async function resolveTemplateContent(
   template: { _id: string; body_html: string; subject: string; active_version: number },
   version?: number,
 ): Promise<{ html: string; subject: string; resolvedVersion: number | null }> {
@@ -306,7 +306,7 @@ export const renderTemplate = async (
 
 // ─── buildBody ────────────────────────────────────────────────────────────────
 
-async function buildBody(
+export async function buildBody(
   bodyHtml: string,
   useLayout: boolean,
   layoutSlug: string | null,
