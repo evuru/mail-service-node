@@ -85,13 +85,13 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-modal flex flex-col" style={{ width: '90vw', height: '90vh' }}>
-        <div className="flex items-center gap-3 px-5 py-3 border-b border-[var(--border)] shrink-0">
+    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+      <div className="bg-(--surface) border border-(--border) rounded-2xl shadow-modal flex flex-col" style={{ width: '90vw', height: '90vh' }}>
+        <div className="flex items-center gap-3 px-5 py-3 border-b border-(--border) shrink-0">
           <div className="flex-1 min-w-0">
-            <p className="text-xs text-[var(--text-muted)] uppercase tracking-wide font-medium">Preview{version ? ` · v${version}` : ''}</p>
+            <p className="text-xs text-(--text-muted) uppercase tracking-wide font-medium">Preview{version ? ` · v${version}` : ''}</p>
             {previewSubject && (
-              <p className="text-sm font-semibold text-[var(--text-primary)] truncate mt-0.5">{previewSubject}</p>
+              <p className="text-sm font-semibold text-(--text-primary) truncate mt-0.5">{previewSubject}</p>
             )}
           </div>
 
@@ -101,11 +101,11 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
             className={`flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
               syncEnabled
                 ? 'bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400'
-                : 'text-[var(--text-muted)] border-[var(--border)] hover:bg-[var(--surface-raised)]'
+                : 'text-(--text-muted) border-(--border) hover:bg-(--surface-raised)'
             }`}
           >
-            <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full border-2 border-transparent transition-colors ${syncEnabled ? 'bg-amber-400' : 'bg-[var(--border)]'}`}>
-              <span className={`inline-block h-3 w-3 rounded-full bg-white shadow transition-transform ${syncEnabled ? 'translate-x-3' : 'translate-x-0'}`} />
+            <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full border-2 border-transparent transition-colors ${syncEnabled ? 'bg-amber-400' : 'bg-(--border)'}`}>
+              <span className={`inline-block h-3 w-3 rounded-full bg-white shadow-sm transition-transform ${syncEnabled ? 'translate-x-3' : 'translate-x-0'}`} />
             </span>
             Sync to send form
           </button>
@@ -114,8 +114,8 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
             onClick={() => setShowDataEditor((v) => !v)}
             className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
               showDataEditor
-                ? 'bg-[var(--text-primary)] text-[var(--bg)] border-[var(--text-primary)]'
-                : 'text-[var(--text-secondary)] border-[var(--border)] hover:bg-[var(--surface-raised)]'
+                ? 'bg-(--text-primary) text-(--bg) border-(--text-primary)'
+                : 'text-(--text-secondary) border-(--border) hover:bg-(--surface-raised)'
             }`}
           >
             Edit Data
@@ -127,13 +127,13 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
           >
             {isPreviewing ? 'Rendering…' : 'Refresh'}
           </button>
-          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors ml-1">
+          <button onClick={onClose} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors ml-1">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {showDataEditor && (
-          <div className="px-5 py-3 border-b border-[var(--border)] bg-[var(--surface-raised)] shrink-0">
+          <div className="px-5 py-3 border-b border-(--border) bg-(--surface-raised) shrink-0">
             <textarea
               value={dataJson}
               onChange={(e) => handleDataChange(e.target.value)}
@@ -142,7 +142,7 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
               className="input text-xs font-mono resize-none"
               spellCheck={false}
             />
-            <p className="text-xs text-[var(--text-muted)] mt-1">
+            <p className="text-xs text-(--text-muted) mt-1">
               {syncEnabled ? 'Sync is on — changes update the send form in real time.' : 'Edit then hit Refresh to re-render.'}
             </p>
           </div>
@@ -154,11 +154,11 @@ function PreviewOverlay({ templateSlug, dataJson: initialJson, version, onDataCh
               {previewError}
             </div>
           ) : isPreviewing ? (
-            <div className="flex items-center justify-center h-full text-sm text-[var(--text-muted)]">Rendering…</div>
+            <div className="flex items-center justify-center h-full text-sm text-(--text-muted)">Rendering…</div>
           ) : previewHtml ? (
             <iframe srcDoc={previewHtml} title="Email preview" className="w-full h-full border-0" sandbox="allow-same-origin" />
           ) : (
-            <div className="flex items-center justify-center h-full text-sm text-[var(--text-muted)]">Loading preview…</div>
+            <div className="flex items-center justify-center h-full text-sm text-(--text-muted)">Loading preview…</div>
           )}
         </div>
       </div>
@@ -219,13 +219,13 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs">
         <div className="card shadow-modal w-full max-w-lg mx-4 animate-slide-up">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-(--border)">
             <div>
-              <h2 className="text-base font-semibold text-[var(--text-primary)]">Send Test Email</h2>
-              <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                Template: <code className="bg-[var(--surface-raised)] px-1 rounded">{templateSlug}</code> — {templateName}
+              <h2 className="text-base font-semibold text-(--text-primary)">Send Test Email</h2>
+              <p className="text-xs text-(--text-muted) mt-0.5">
+                Template: <code className="bg-(--surface-raised) px-1 rounded-sm">{templateSlug}</code> — {templateName}
               </p>
               {payloadSchema && (
                 <p className="text-xs text-brand-600 dark:text-brand-400 mt-0.5">
@@ -233,7 +233,7 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
                 </p>
               )}
             </div>
-            <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+            <button onClick={onClose} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -248,22 +248,22 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
                   <button
                     type="button"
                     onClick={() => setShowVersionPicker((v) => !v)}
-                    className="w-full flex items-center justify-between px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-sm bg-[var(--surface)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full flex items-center justify-between px-2.5 py-1.5 border border-(--border) rounded-lg text-sm bg-(--surface) text-(--text-primary) focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                   >
                     <span>
                       v{selectedVersion}
                       {selectedVersion === activeVersion ? ' (active — production)' : ' (draft)'}
                     </span>
-                    <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />
+                    <ChevronDown className="w-4 h-4 text-(--text-muted)" />
                   </button>
                   {showVersionPicker && (
-                    <div className="absolute z-10 w-full mt-1 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-lg overflow-hidden">
+                    <div className="absolute z-10 w-full mt-1 bg-(--surface) border border-(--border) rounded-xl shadow-lg overflow-hidden">
                       {versions.map((v) => (
                         <button
                           key={v._id}
                           type="button"
                           onClick={() => { setSelectedVersion(v.version); setShowVersionPicker(false); }}
-                          className={`w-full text-left px-3 py-2 text-sm hover:bg-[var(--surface-raised)] transition-colors flex items-center justify-between ${selectedVersion === v.version ? 'text-brand-600 dark:text-brand-400 font-medium' : 'text-[var(--text-primary)]'}`}
+                          className={`w-full text-left px-3 py-2 text-sm hover:bg-(--surface-raised) transition-colors flex items-center justify-between ${selectedVersion === v.version ? 'text-brand-600 dark:text-brand-400 font-medium' : 'text-(--text-primary)'}`}
                         >
                           <span>v{v.version}{v.note ? ` · ${v.note}` : ''}</span>
                           {v.version === activeVersion && (
@@ -319,8 +319,8 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
                 className="input font-mono resize-none"
                 spellCheck={false}
               />
-              <p className="text-xs text-[var(--text-muted)] mt-1">
-                Merged with <code className="bg-[var(--surface-raised)] px-1 rounded">{`{{variables}}`}</code> in your template.
+              <p className="text-xs text-(--text-muted) mt-1">
+                Merged with <code className="bg-(--surface-raised) px-1 rounded-sm">{`{{variables}}`}</code> in your template.
               </p>
             </div>
 
@@ -329,7 +329,7 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
                 <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-1">Required fields</p>
                 <div className="flex flex-wrap gap-1">
                   {payloadSchema.fields.filter((f) => f.required).map((f) => (
-                    <code key={f.key} className="text-xs bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded">
+                    <code key={f.key} className="text-xs bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 px-1.5 py-0.5 rounded-sm">
                       {`{{${f.key}}}`}
                     </code>
                   ))}
@@ -349,7 +349,7 @@ export function TestSendModal({ templateSlug, templateName, activeVersion = 0, p
             )}
           </div>
 
-          <div className="flex gap-3 justify-end px-6 py-4 bg-[var(--surface-raised)] rounded-b-2xl border-t border-[var(--border)]">
+          <div className="flex gap-3 justify-end px-6 py-4 bg-(--surface-raised) rounded-b-2xl border-t border-(--border)">
             <button onClick={onClose} className="btn-secondary">Close</button>
             <button onClick={() => setShowPreview(true)} className="btn-secondary">Preview</button>
             <button

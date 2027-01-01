@@ -75,7 +75,7 @@ export function LoginPage() {
               </button>
             </form>
 
-            <p className="text-center text-sm text-[var(--text-muted)] mt-5">
+            <p className="text-center text-sm text-(--text-muted) mt-5">
               Don't have an account?{' '}
               <Link to="/register" className="text-kor-fg underline underline-offset-4 decoration-kor-border hover:decoration-kor-fg font-medium">
                 Create an account

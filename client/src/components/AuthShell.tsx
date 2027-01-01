@@ -33,7 +33,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
       <KorRoot mode="dark" className="hidden lg:flex lg:w-[46%] xl:w-[42%] flex-col relative overflow-hidden border-r border-kor-border">
         <div className="pointer-events-none absolute inset-0 bg-kor-glow kor-float" />
         <div
-          className="pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(80%_60%_at_30%_20%,black,transparent)]"
+          className="pointer-events-none absolute inset-0 opacity-40 mask-[radial-gradient(80%_60%_at_30%_20%,black,transparent)]"
           style={{
             backgroundImage: 'linear-gradient(rgb(var(--kor-border)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--kor-border)) 1px, transparent 1px)',
             backgroundSize: '44px 44px',

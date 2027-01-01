@@ -76,7 +76,7 @@ function LivePlansSection({ yearly }: { yearly: boolean }) {
                     ...plan.features,
                   ].filter(Boolean).map((f) => (
                     <li key={String(f)} className="flex items-start gap-2 text-xs text-slate-700">
-                      <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                       {f}
                     </li>
                   ))}
@@ -109,7 +109,7 @@ export function PricingPage() {
     <PublicPage>
       <PageHero
         badge="Pricing"
-        title={<>Simple, honest<br /><span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">pricing</span></>}
+        title={<>Simple, honest<br /><span className="bg-linear-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">pricing</span></>}
         subtitle="From fully self-hosted and free to fully managed with enterprise support — pick the plan that fits how you work."
       />
       <LivePlansSection yearly={yearly} />
@@ -253,7 +253,7 @@ function PricingCards({ yearly, setYearly }: { yearly: boolean; setYearly: (v: b
             onClick={() => setYearly(!yearly)}
             className={`relative w-12 h-6 rounded-full transition-colors ${yearly ? 'bg-indigo-600' : 'bg-slate-200'}`}
           >
-            <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${yearly ? 'translate-x-6' : 'translate-x-0'}`} />
+            <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${yearly ? 'translate-x-6' : 'translate-x-0'}`} />
           </button>
           <span className={`text-sm font-semibold ${yearly ? 'text-slate-900' : 'text-slate-400'}`}>
             Yearly
@@ -292,7 +292,7 @@ function PricingCards({ yearly, setYearly }: { yearly: boolean; setYearly: (v: b
                 <div className="p-6 flex flex-col flex-1">
                   {/* Header */}
                   <div className="mb-5">
-                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${plan.iconColor} flex items-center justify-center shadow-md mb-4`}>
+                    <div className={`w-10 h-10 rounded-xl bg-linear-to-br ${plan.iconColor} flex items-center justify-center shadow-md mb-4`}>
                       <Icon className="w-5 h-5 text-white" />
                     </div>
                     <div className="text-base font-black text-slate-900">{plan.name}</div>
@@ -325,13 +325,13 @@ function PricingCards({ yearly, setYearly }: { yearly: boolean; setYearly: (v: b
                   <ul className="space-y-2 flex-1 mb-6">
                     {plan.highlights.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                         {f}
                       </li>
                     ))}
                     {plan.limitations.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-xs text-slate-400">
-                        <X className="w-3.5 h-3.5 text-slate-300 flex-shrink-0 mt-0.5" />
+                        <X className="w-3.5 h-3.5 text-slate-300 shrink-0 mt-0.5" />
                         {f}
                       </li>
                     ))}
@@ -421,7 +421,7 @@ function ComparisonTable() {
           <p className="text-sm text-slate-500">Everything side by side so you can pick with confidence.</p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
           <table className="w-full min-w-[640px]">
             <thead>
               <tr className="border-b border-slate-200">
@@ -518,7 +518,7 @@ function FaqSection() {
                 onClick={() => setOpen(open === i ? null : i)}
                 className="w-full flex items-center justify-between px-5 py-4 text-left gap-4">
                 <span className="text-sm font-semibold text-slate-900">{faq.q}</span>
-                <span className={`text-slate-400 text-xl leading-none flex-shrink-0 transition-transform ${open === i ? 'rotate-45' : ''}`}>+</span>
+                <span className={`text-slate-400 text-xl leading-none shrink-0 transition-transform ${open === i ? 'rotate-45' : ''}`}>+</span>
               </button>
               {open === i && (
                 <div className="px-5 pb-4 text-sm text-slate-500 leading-relaxed border-t border-slate-100 pt-3">

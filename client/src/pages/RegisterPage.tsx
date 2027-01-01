@@ -78,9 +78,9 @@ export function RegisterPage() {
             {/* Step dots */}
             <div className="flex items-center gap-2 mt-4">
               <div className="w-2 h-2 rounded-full bg-kor-fg" />
-              <div className={`w-8 h-0.5 transition-colors ${isOrg ? 'bg-kor-fg' : 'bg-[var(--border)]'}`} />
-              <div className={`w-2 h-2 rounded-full transition-colors ${isOrg ? 'bg-kor-fg' : 'bg-[var(--border)]'}`} />
-              <span className="text-xs text-[var(--text-muted)] ml-1">Step {isOrg ? '2' : '1'} of 2</span>
+              <div className={`w-8 h-0.5 transition-colors ${isOrg ? 'bg-kor-fg' : 'bg-(--border)'}`} />
+              <div className={`w-2 h-2 rounded-full transition-colors ${isOrg ? 'bg-kor-fg' : 'bg-(--border)'}`} />
+              <span className="text-xs text-(--text-muted) ml-1">Step {isOrg ? '2' : '1'} of 2</span>
             </div>
           </div>
 
@@ -91,8 +91,8 @@ export function RegisterPage() {
                   <Mail className="w-5 h-5 text-kor-primary-text" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-[var(--text-primary)]">Check your inbox</h3>
-                  <p className="text-sm text-[var(--text-muted)] mt-1">
+                  <h3 className="text-base font-semibold text-(--text-primary)">Check your inbox</h3>
+                  <p className="text-sm text-(--text-muted) mt-1">
                     We sent a verification link to <strong>{email}</strong>.<br />
                     Click the link to verify your email, then continue.
                   </p>
@@ -103,7 +103,7 @@ export function RegisterPage() {
                 >
                   Continue to dashboard <ArrowRight className="w-4 h-4" />
                 </button>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-(--text-muted)">
                   Didn't receive it?{' '}
                   <button
                     onClick={async () => {
@@ -136,7 +136,7 @@ export function RegisterPage() {
                 </div>
                 <div>
                   <label className="input-label">
-                    Phone <span className="text-[var(--text-muted)] font-normal">(optional)</span>
+                    Phone <span className="text-(--text-muted) font-normal">(optional)</span>
                   </label>
                   <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 555 000 0000" className="input" />
@@ -148,7 +148,7 @@ export function RegisterPage() {
             ) : (
               <form onSubmit={handleOrgSubmit} className="space-y-4">
                 {error && <ErrorAlert>{error}</ErrorAlert>}
-                <p className="text-sm text-[var(--text-secondary)]">
+                <p className="text-sm text-(--text-secondary)">
                   Organisations let you collaborate with teammates. You can always rename it later.
                 </p>
                 <div>
@@ -161,14 +161,14 @@ export function RegisterPage() {
                   {loading ? 'Creating…' : <>Create organisation <ArrowRight className="w-4 h-4" /></>}
                 </button>
                 <button type="button" onClick={() => navigate('/apps')}
-                  className="btn-ghost w-full justify-center text-[var(--text-muted)]">
+                  className="btn-ghost w-full justify-center text-(--text-muted)">
                   Skip for now
                 </button>
               </form>
             )}
 
             {!isOrg && !needsVerification && (
-              <p className="text-center text-sm text-[var(--text-muted)] mt-5">
+              <p className="text-center text-sm text-(--text-muted) mt-5">
                 Already have an account?{' '}
                 <Link to="/login" className="text-kor-fg underline underline-offset-4 decoration-kor-border hover:decoration-kor-fg font-medium">
                   Sign in

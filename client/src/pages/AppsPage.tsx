@@ -88,16 +88,16 @@ export function AppsPage() {
           {loading ? (
             <div className="space-y-2">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="card h-20 animate-pulse bg-[var(--surface-raised)]" />
+                <div key={i} className="card h-20 animate-pulse bg-(--surface-raised)" />
               ))}
             </div>
           ) : apps.length === 0 ? (
             <div className="empty-state card p-12">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--surface-raised)] flex items-center justify-center mb-4">
-                <Layers className="w-6 h-6 text-[var(--text-muted)]" />
+              <div className="w-14 h-14 rounded-2xl bg-(--surface-raised) flex items-center justify-center mb-4">
+                <Layers className="w-6 h-6 text-(--text-muted)" />
               </div>
-              <p className="text-sm font-medium text-[var(--text-secondary)]">No apps yet</p>
-              <p className="text-xs text-[var(--text-muted)]">Create your first app to get started</p>
+              <p className="text-sm font-medium text-(--text-secondary)">No apps yet</p>
+              <p className="text-xs text-(--text-muted)">Create your first app to get started</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -107,9 +107,9 @@ export function AppsPage() {
                     {app.app_name.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-medium text-[var(--text-primary)]">{app.app_name}</div>
-                    <div className="text-xs text-[var(--text-muted)] font-mono truncate mt-0.5">
-                      {app.smtp_host || <span className="text-[var(--text-muted)]">SMTP not configured</span>}
+                    <div className="font-medium text-(--text-primary)">{app.app_name}</div>
+                    <div className="text-xs text-(--text-muted) font-mono truncate mt-0.5">
+                      {app.smtp_host || <span className="text-(--text-muted)">SMTP not configured</span>}
                     </div>
                   </div>
                   <div className="flex gap-2 shrink-0">

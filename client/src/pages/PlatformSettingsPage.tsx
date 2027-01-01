@@ -23,8 +23,8 @@ type Tab = 'llm' | 'mailers' | 'verification';
 function Toggle({ on, onChange }: { on: boolean; onChange: () => void }) {
   return (
     <button type="button" onClick={onChange}
-      className={`relative w-11 h-6 rounded-full transition-colors ${on ? 'bg-brand-600' : 'bg-[var(--border)]'}`}>
-      <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${on ? 'translate-x-5' : ''}`} />
+      className={`relative w-11 h-6 rounded-full transition-colors ${on ? 'bg-brand-600' : 'bg-(--border)'}`}>
+      <span className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform ${on ? 'translate-x-5' : ''}`} />
     </button>
   );
 }
@@ -95,13 +95,13 @@ function EmailVerificationPreflightModal({
   const current = stepNum(step);
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xl w-full max-w-md">
+    <div className="fixed inset-0 z-200 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+      <div className="bg-(--surface) border border-(--border) rounded-2xl shadow-2xl w-full max-w-md">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-brand-600 dark:text-brand-400" />
-            <h2 className="text-sm font-semibold text-[var(--text-primary)]">Enable email verification</h2>
+            <h2 className="text-sm font-semibold text-(--text-primary)">Enable email verification</h2>
           </div>
           <button onClick={onClose} className="btn-ghost p-1"><X className="w-4 h-4" /></button>
         </div>
@@ -113,14 +113,14 @@ function EmailVerificationPreflightModal({
               <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
                 n < current  ? 'bg-emerald-500 text-white' :
                 n === current ? 'bg-brand-600 text-white' :
-                                'bg-[var(--border)] text-[var(--text-muted)]'
+                                'bg-(--border) text-(--text-muted)'
               }`}>
                 {n < current ? <CheckCircle className="w-3.5 h-3.5" /> : n}
               </div>
-              <span className={`text-xs hidden sm:block ${n === current ? 'text-[var(--text-primary)] font-medium' : 'text-[var(--text-muted)]'}`}>
+              <span className={`text-xs hidden sm:block ${n === current ? 'text-(--text-primary) font-medium' : 'text-(--text-muted)'}`}>
                 {STEP_LABELS[n]}
               </span>
-              {n < 3 && <div className="flex-1 h-px bg-[var(--border)] mx-2" />}
+              {n < 3 && <div className="flex-1 h-px bg-(--border) mx-2" />}
             </div>
           ))}
         </div>
@@ -129,7 +129,7 @@ function EmailVerificationPreflightModal({
 
           {/* Step 1: checking */}
           {step === 'checking' && (
-            <div className="flex items-center gap-3 py-4 text-sm text-[var(--text-secondary)]">
+            <div className="flex items-center gap-3 py-4 text-sm text-(--text-secondary)">
               <Loader2 className="w-4 h-4 animate-spin shrink-0 text-brand-500" />
               Checking mail configuration…
             </div>
@@ -147,10 +147,10 @@ function EmailVerificationPreflightModal({
               </div>
 
               <div>
-                <p className="text-xs font-medium text-[var(--text-secondary)] mb-2 flex items-center gap-1">
+                <p className="text-xs font-medium text-(--text-secondary) mb-2 flex items-center gap-1">
                   <Server className="w-3 h-3" /> Recommended — add to your <code className="font-mono">.env</code> file:
                 </p>
-                <pre className="text-xs font-mono bg-[var(--surface-raised)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto leading-relaxed text-[var(--text-primary)]">{`SMTP_HOST=smtp.example.com
+                <pre className="text-xs font-mono bg-(--surface-raised) border border-(--border) rounded-xl p-3 overflow-x-auto leading-relaxed text-(--text-primary)">{`SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=noreply@example.com
@@ -159,7 +159,7 @@ SMTP_FROM_NAME=Kor Send
 SMTP_FROM_EMAIL=noreply@example.com`}</pre>
               </div>
 
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-(--text-muted)">
                 Or add a mailer via the UI:{' '}
                 <Link to="/platform-settings" onClick={onClose}
                   className="text-brand-600 dark:text-brand-400 font-medium hover:underline">
@@ -192,7 +192,7 @@ SMTP_FROM_EMAIL=noreply@example.com`}</pre>
               </div>
 
               <div>
-                <p className="text-xs text-[var(--text-muted)] mb-3">
+                <p className="text-xs text-(--text-muted) mb-3">
                   Send a test email to confirm your mailer can actually deliver. Enter the 6-digit code you receive to proceed.
                 </p>
                 <label className="input-label">Send test code to</label>
@@ -214,8 +214,8 @@ SMTP_FROM_EMAIL=noreply@example.com`}</pre>
           {/* Step 3: verify code */}
           {step === 'verify-code' && (
             <div className="space-y-4">
-              <p className="text-sm text-[var(--text-secondary)]">
-                Check <span className="font-medium text-[var(--text-primary)]">{testEmail}</span> for a 6-digit code and enter it below.
+              <p className="text-sm text-(--text-secondary)">
+                Check <span className="font-medium text-(--text-primary)">{testEmail}</span> for a 6-digit code and enter it below.
               </p>
               <div>
                 <label className="input-label">6-digit code</label>
@@ -229,7 +229,7 @@ SMTP_FROM_EMAIL=noreply@example.com`}</pre>
                   placeholder="· · · · · ·"
                   autoFocus
                 />
-                <p className="text-xs text-[var(--text-muted)] mt-1.5">Code expires in 10 minutes.</p>
+                <p className="text-xs text-(--text-muted) mt-1.5">Code expires in 10 minutes.</p>
               </div>
               {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
               <div className="flex items-center gap-3">
@@ -328,10 +328,10 @@ function MailerFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
       <div className="card shadow-modal w-full max-w-lg max-h-[90vh] overflow-y-auto animate-slide-up">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)] sticky top-0 bg-[var(--surface)] z-10">
-          <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-(--border) sticky top-0 bg-(--surface) z-10">
+          <h2 className="text-sm font-semibold text-(--text-primary)">
             {editing ? 'Edit mailer' : 'Add mailer'}
           </h2>
           <button onClick={onClose} className="btn-ghost p-1"><X className="w-4 h-4" /></button>
@@ -360,13 +360,13 @@ function MailerFormModal({
               <input className="input" value={form.user} onChange={(e) => set('user', e.target.value)} autoComplete="off" />
             </div>
             <div>
-              <label className="input-label">Password {editing && <span className="font-normal text-[var(--text-muted)]">(leave blank to keep)</span>}</label>
+              <label className="input-label">Password {editing && <span className="font-normal text-(--text-muted)">(leave blank to keep)</span>}</label>
               <div className="relative">
                 <input className="input font-mono pr-9" type={showPass ? 'text' : 'password'}
                   value={form.pass} onChange={(e) => set('pass', e.target.value)}
                   placeholder={editing ? '••••••••' : ''} autoComplete="new-password" />
                 <button type="button" onClick={() => setShowPass((v) => !v)}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-(--text-muted)">
                   {showPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
               </div>
@@ -386,22 +386,22 @@ function MailerFormModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="input-label">Priority <span className="font-normal text-[var(--text-muted)]">(lower = tried first)</span></label>
+              <label className="input-label">Priority <span className="font-normal text-(--text-muted)">(lower = tried first)</span></label>
               <input className="input" type="number" min={1} value={form.priority} onChange={(e) => set('priority', Number(e.target.value))} />
             </div>
             <div className="flex items-center gap-3 pt-5">
               <Toggle on={form.secure} onChange={() => set('secure', !form.secure)} />
-              <span className="text-sm text-[var(--text-secondary)]">SSL/TLS (port 465)</span>
+              <span className="text-sm text-(--text-secondary)">SSL/TLS (port 465)</span>
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-3 bg-[var(--surface-raised)] rounded-xl">
-            <span className="text-sm text-[var(--text-primary)]">Active</span>
+          <div className="flex items-center justify-between p-3 bg-(--surface-raised) rounded-xl">
+            <span className="text-sm text-(--text-primary)">Active</span>
             <Toggle on={form.is_active} onChange={() => set('is_active', !form.is_active)} />
           </div>
 
           {/* Test */}
-          <div className="space-y-2 pt-1 border-t border-[var(--border)]">
+          <div className="space-y-2 pt-1 border-t border-(--border)">
             <div className="flex items-center gap-2">
               <input className="input flex-1" value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="test@example.com" />
               <button onClick={handleTest} disabled={testing || !form.host || !form.user || (!editing && !form.pass)}
@@ -425,7 +425,7 @@ function MailerFormModal({
           {err && <p className="text-sm text-red-600 dark:text-red-400">{err}</p>}
         </div>
 
-        <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-[var(--border)]">
+        <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-(--border)">
           <button onClick={onClose} className="btn-secondary">Cancel</button>
           <button onClick={handleSave} disabled={saving} className="btn-primary disabled:opacity-50">
             {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
@@ -471,8 +471,8 @@ function MailersTab() {
     <div className="p-6 space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-[var(--text-primary)] font-medium">Platform Mailers</p>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+          <p className="text-sm text-(--text-primary) font-medium">Platform Mailers</p>
+          <p className="text-xs text-(--text-muted) mt-0.5">
             System emails (verification, notifications) are sent via these SMTP configs in priority order.
             Falls back to env SMTP if none are configured.
           </p>
@@ -483,45 +483,45 @@ function MailersTab() {
       </div>
 
       {mailersLoading ? (
-        <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+        <div className="flex items-center gap-2 text-sm text-(--text-muted)">
           <Loader2 className="w-4 h-4 animate-spin" /> Loading…
         </div>
       ) : mailers.length === 0 ? (
         <div className="empty-state py-10">
-          <Mail className="w-8 h-8 mx-auto text-[var(--text-muted)] mb-3" />
-          <p className="text-sm text-[var(--text-secondary)]">No mailers configured</p>
-          <p className="text-xs text-[var(--text-muted)] mt-1">System emails fall back to env SMTP settings</p>
+          <Mail className="w-8 h-8 mx-auto text-(--text-muted) mb-3" />
+          <p className="text-sm text-(--text-secondary)">No mailers configured</p>
+          <p className="text-xs text-(--text-muted) mt-1">System emails fall back to env SMTP settings</p>
         </div>
       ) : (
         <div className="space-y-2">
           {mailers.map((m, idx) => (
             <div key={m._id} className={`flex items-center gap-3 p-4 rounded-xl border transition-colors
               ${m.is_active
-                ? 'bg-[var(--surface-raised)] border-[var(--border)]'
-                : 'bg-[var(--surface)] border-dashed border-[var(--border)] opacity-60'}`}>
+                ? 'bg-(--surface-raised) border-(--border)'
+                : 'bg-(--surface) border-dashed border-(--border) opacity-60'}`}>
               {/* Priority controls */}
               <div className="flex flex-col gap-0.5">
                 <button onClick={() => void movePriority(m, 'up')} disabled={idx === 0}
-                  className="p-0.5 text-[var(--text-muted)] hover:text-[var(--text-secondary)] disabled:opacity-30">
+                  className="p-0.5 text-(--text-muted) hover:text-(--text-secondary) disabled:opacity-30">
                   <ChevronUp className="w-3.5 h-3.5" />
                 </button>
                 <button onClick={() => void movePriority(m, 'down')} disabled={idx === mailers.length - 1}
-                  className="p-0.5 text-[var(--text-muted)] hover:text-[var(--text-secondary)] disabled:opacity-30">
+                  className="p-0.5 text-(--text-muted) hover:text-(--text-secondary) disabled:opacity-30">
                   <ChevronDown className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-[var(--text-primary)] truncate">{m.name}</span>
+                  <span className="text-sm font-medium text-(--text-primary) truncate">{m.name}</span>
                   {!m.is_active && (
-                    <span className="px-1.5 py-0.5 text-[10px] rounded bg-[var(--border)] text-[var(--text-muted)]">Disabled</span>
+                    <span className="px-1.5 py-0.5 text-[10px] rounded-sm bg-(--border) text-(--text-muted)">Disabled</span>
                   )}
                   {idx === 0 && m.is_active && (
-                    <span className="px-1.5 py-0.5 text-[10px] rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400">Primary</span>
+                    <span className="px-1.5 py-0.5 text-[10px] rounded-sm bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400">Primary</span>
                   )}
                 </div>
-                <div className="text-xs text-[var(--text-muted)] mt-0.5 font-mono truncate">
+                <div className="text-xs text-(--text-muted) mt-0.5 font-mono truncate">
                   {m.user}@{m.host}:{m.port}
                   {m.from_email && ` · from: ${m.from_email}`}
                 </div>
@@ -545,10 +545,10 @@ function MailersTab() {
       )}
 
       {/* Test active mailer */}
-      <div className="border-t border-[var(--border)] pt-5 space-y-3">
+      <div className="border-t border-(--border) pt-5 space-y-3">
         <div>
-          <p className="text-sm font-medium text-[var(--text-primary)]">Test active mailer</p>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+          <p className="text-sm font-medium text-(--text-primary)">Test active mailer</p>
+          <p className="text-xs text-(--text-muted) mt-0.5">
             Sends a real email through the same path system emails use — DB mailers in priority order, falling back to env SMTP.
           </p>
         </div>
@@ -694,20 +694,20 @@ export function PlatformSettingsPage() {
   return (
     <>
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
-      <div className="px-6 py-4 border-b border-[var(--border)] shrink-0">
-        <h1 className="text-base font-semibold text-[var(--text-primary)]">Platform Settings</h1>
-        <p className="text-xs text-[var(--text-muted)] mt-0.5">Configure platform-wide AI, mailers, and verification settings</p>
+      <div className="px-6 py-4 border-b border-(--border) shrink-0">
+        <h1 className="text-base font-semibold text-(--text-primary)">Platform Settings</h1>
+        <p className="text-xs text-(--text-muted) mt-0.5">Configure platform-wide AI, mailers, and verification settings</p>
       </div>
 
       <div className="flex-1 p-6 max-w-2xl">
         {isLoading ? (
-          <div className="flex items-center gap-2 text-[var(--text-muted)] text-sm">
+          <div className="flex items-center gap-2 text-(--text-muted) text-sm">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading…
           </div>
         ) : (
           <div className="card overflow-hidden">
             {/* Tab header */}
-            <div className="flex border-b border-[var(--border)]">
+            <div className="flex border-b border-(--border)">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -715,7 +715,7 @@ export function PlatformSettingsPage() {
                   className={`flex items-center gap-2 px-5 py-3.5 text-sm font-medium border-b-2 transition-colors ${
                     activeTab === t.id
                       ? 'border-brand-600 text-brand-600 dark:text-brand-400'
-                      : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                      : 'border-transparent text-(--text-muted) hover:text-(--text-secondary)'
                   }`}
                 >
                   {t.icon}
@@ -730,16 +730,16 @@ export function PlatformSettingsPage() {
             {/* Verification */}
             {activeTab === 'verification' && (
               <div className="p-6 space-y-6">
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-xs text-(--text-muted)">
                   Platform-wide verification requirements. Enabling email verification requires a working mailer — you'll be guided through a quick test.
                 </p>
 
                 <div className="space-y-3">
                   {/* Email verification — intercepts toggle-on with preflight */}
-                  <div className="flex items-center justify-between p-4 bg-[var(--surface-raised)] rounded-xl">
+                  <div className="flex items-center justify-between p-4 bg-(--surface-raised) rounded-xl">
                     <div>
-                      <div className="text-sm font-medium text-[var(--text-primary)]">Require email verification</div>
-                      <div className="text-xs text-[var(--text-muted)] mt-0.5">New users receive a verification link after registering</div>
+                      <div className="text-sm font-medium text-(--text-primary)">Require email verification</div>
+                      <div className="text-xs text-(--text-muted) mt-0.5">New users receive a verification link after registering</div>
                     </div>
                     <Toggle
                       on={requireEmail}
@@ -754,10 +754,10 @@ export function PlatformSettingsPage() {
                   </div>
 
                   {/* Phone */}
-                  <div className="flex items-center justify-between p-4 bg-[var(--surface-raised)] rounded-xl">
+                  <div className="flex items-center justify-between p-4 bg-(--surface-raised) rounded-xl">
                     <div>
-                      <div className="text-sm font-medium text-[var(--text-primary)]">Require phone for non-org users</div>
-                      <div className="text-xs text-[var(--text-muted)] mt-0.5">Users not in any organisation must add a phone number</div>
+                      <div className="text-sm font-medium text-(--text-primary)">Require phone for non-org users</div>
+                      <div className="text-xs text-(--text-muted) mt-0.5">Users not in any organisation must add a phone number</div>
                     </div>
                     <Toggle on={requirePhoneNonOrg} onChange={() => setRequirePhoneNonOrg((v) => !v)} />
                   </div>
@@ -776,10 +776,10 @@ export function PlatformSettingsPage() {
             {/* AI / LLM */}
             {activeTab === 'llm' && (
               <div className="p-6 space-y-6">
-                <div className="flex items-center justify-between p-4 bg-[var(--surface-raised)] rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-(--surface-raised) rounded-xl">
                   <div>
-                    <div className="text-sm font-medium text-[var(--text-primary)]">Enable AI features platform-wide</div>
-                    <div className="text-xs text-[var(--text-muted)] mt-0.5">Master switch — off disables AI everywhere</div>
+                    <div className="text-sm font-medium text-(--text-primary)">Enable AI features platform-wide</div>
+                    <div className="text-xs text-(--text-muted) mt-0.5">Master switch — off disables AI everywhere</div>
                   </div>
                   <Toggle on={enabled} onChange={() => setEnabled((v) => !v)} />
                 </div>
@@ -795,7 +795,7 @@ export function PlatformSettingsPage() {
                   <label className="input-label">Model</label>
                   <input type="text" value={model} onChange={(e) => setModel(e.target.value)}
                     placeholder={selectedProvider.defaultModel} className="input font-mono" />
-                  <p className="text-xs text-[var(--text-muted)] mt-1">Enter the exact model name as the provider expects it.</p>
+                  <p className="text-xs text-(--text-muted) mt-1">Enter the exact model name as the provider expects it.</p>
                 </div>
 
                 {selectedProvider.needsKey && (
@@ -810,11 +810,11 @@ export function PlatformSettingsPage() {
                         className="input font-mono pr-10"
                       />
                       <button type="button" onClick={() => setShowKey((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-(--text-muted) hover:text-(--text-secondary) transition-colors">
                         {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
-                    <p className="text-xs text-[var(--text-muted)] mt-1">Stored server-side only — never exposed to the browser after saving.</p>
+                    <p className="text-xs text-(--text-muted) mt-1">Stored server-side only — never exposed to the browser after saving.</p>
                   </div>
                 )}
 

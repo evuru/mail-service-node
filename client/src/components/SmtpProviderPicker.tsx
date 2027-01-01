@@ -23,21 +23,21 @@ export function SmtpProviderPicker({ onSelect }: Props) {
         className="btn-secondary flex items-center gap-1.5"
       >
         <span>Provider presets</span>
-        <ChevronDown className="w-4 h-4 text-[var(--text-muted)]" />
+        <ChevronDown className="w-4 h-4 text-(--text-muted)" />
       </button>
 
       {open && (
         <>
-          <div className="absolute z-20 top-full mt-1 left-0 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-modal min-w-[220px] py-1">
+          <div className="absolute z-20 top-full mt-1 left-0 bg-(--surface) border border-(--border) rounded-xl shadow-modal min-w-[220px] py-1">
             {providers.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => { onSelect(p); setOpen(false); }}
-                className="w-full text-left px-4 py-2.5 text-sm hover:bg-[var(--surface-raised)] transition-colors"
+                className="w-full text-left px-4 py-2.5 text-sm hover:bg-(--surface-raised) transition-colors"
               >
-                <div className="font-medium text-[var(--text-primary)]">{p.name}</div>
-                <div className="text-xs text-[var(--text-muted)]">{p.host} : {p.port}</div>
+                <div className="font-medium text-(--text-primary)">{p.name}</div>
+                <div className="text-xs text-(--text-muted)">{p.host} : {p.port}</div>
               </button>
             ))}
           </div>

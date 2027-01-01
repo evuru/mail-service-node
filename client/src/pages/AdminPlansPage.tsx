@@ -23,8 +23,8 @@ type FormState = typeof EMPTY_FORM;
 function Toggle({ on, onChange }: { on: boolean; onChange: () => void }) {
   return (
     <button type="button" onClick={onChange}
-      className={`relative w-10 h-5 rounded-full transition-colors ${on ? 'bg-brand-600' : 'bg-[var(--border)]'}`}>
-      <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${on ? 'translate-x-5' : ''}`} />
+      className={`relative w-10 h-5 rounded-full transition-colors ${on ? 'bg-brand-600' : 'bg-(--border)'}`}>
+      <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-sm transition-transform ${on ? 'translate-x-5' : ''}`} />
     </button>
   );
 }
@@ -50,7 +50,7 @@ function LimitField({
       </div>
       <div className="mt-5 flex items-center gap-1.5">
         <Toggle on={unlimited} onChange={() => onChange(field, unlimited ? 10 : -1)} />
-        <span className="text-xs text-[var(--text-muted)]">∞</span>
+        <span className="text-xs text-(--text-muted)">∞</span>
       </div>
     </div>
   );
@@ -102,10 +102,10 @@ function PlanModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
       <div className="card shadow-modal w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-slide-up">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)] sticky top-0 bg-[var(--surface)] z-10">
-          <h2 className="text-sm font-semibold text-[var(--text-primary)]">{editing ? 'Edit plan' : 'New plan'}</h2>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-(--border) sticky top-0 bg-(--surface) z-10">
+          <h2 className="text-sm font-semibold text-(--text-primary)">{editing ? 'Edit plan' : 'New plan'}</h2>
           <button onClick={onClose} className="btn-ghost p-1"><X className="w-4 h-4" /></button>
         </div>
 
@@ -148,8 +148,8 @@ function PlanModal({
           </div>
 
           {/* Limits */}
-          <div className="p-4 bg-[var(--surface-raised)] rounded-xl space-y-3">
-            <div className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">Limits</div>
+          <div className="p-4 bg-(--surface-raised) rounded-xl space-y-3">
+            <div className="text-xs font-semibold text-(--text-secondary) uppercase tracking-wider">Limits</div>
             <div className="grid grid-cols-2 gap-4">
               <LimitField label="Max apps"               field="max_apps"                   limits={form.limits} onChange={setL} />
               <LimitField label="Max emails / month"     field="max_emails_per_month"       limits={form.limits} onChange={setL} />
@@ -163,8 +163,8 @@ function PlanModal({
                 { k: 'custom_domain' as const,     label: 'Custom domain' },
                 { k: 'priority_support' as const,  label: 'Priority support' },
               ]).map(({ k, label }) => (
-                <div key={k} className="flex items-center justify-between p-2.5 bg-[var(--surface)] rounded-lg">
-                  <span className="text-xs text-[var(--text-primary)]">{label}</span>
+                <div key={k} className="flex items-center justify-between p-2.5 bg-(--surface) rounded-lg">
+                  <span className="text-xs text-(--text-primary)">{label}</span>
                   <Toggle on={form.limits[k] as boolean} onChange={() => setL(k, !form.limits[k])} />
                 </div>
               ))}
@@ -173,7 +173,7 @@ function PlanModal({
 
           {/* Features */}
           <div>
-            <label className="input-label">Features <span className="font-normal text-[var(--text-muted)]">(one per line)</span></label>
+            <label className="input-label">Features <span className="font-normal text-(--text-muted)">(one per line)</span></label>
             <textarea className="input resize-none" rows={5} value={form.features}
               onChange={(e) => setF('features', e.target.value)}
               placeholder="Unlimited templates&#10;24/7 support&#10;99.9% uptime SLA" />
@@ -182,7 +182,7 @@ function PlanModal({
           {/* Badge + toggles */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="input-label">Badge label <span className="font-normal text-[var(--text-muted)]">(optional)</span></label>
+              <label className="input-label">Badge label <span className="font-normal text-(--text-muted)">(optional)</span></label>
               <input className="input" value={form.badge} onChange={(e) => setF('badge', e.target.value)}
                 placeholder="Most Popular" />
             </div>
@@ -191,8 +191,8 @@ function PlanModal({
                 { k: 'is_active' as const, label: 'Active' },
                 { k: 'is_public' as const, label: 'Shown on /pricing' },
               ]).map(({ k, label }) => (
-                <div key={k} className="flex items-center justify-between p-2.5 bg-[var(--surface-raised)] rounded-lg">
-                  <span className="text-sm text-[var(--text-primary)]">{label}</span>
+                <div key={k} className="flex items-center justify-between p-2.5 bg-(--surface-raised) rounded-lg">
+                  <span className="text-sm text-(--text-primary)">{label}</span>
                   <Toggle on={form[k] as boolean} onChange={() => setF(k, !form[k])} />
                 </div>
               ))}
@@ -202,7 +202,7 @@ function PlanModal({
           {err && <p className="text-sm text-red-600 dark:text-red-400">{err}</p>}
         </div>
 
-        <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-[var(--border)]">
+        <div className="flex items-center justify-end gap-3 px-5 py-4 border-t border-(--border)">
           <button onClick={onClose} className="btn-secondary">Cancel</button>
           <button onClick={handleSave} disabled={saving} className="btn-primary disabled:opacity-50">
             {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
@@ -236,18 +236,18 @@ function PlanCard({ plan, onEdit, onDelete }: { plan: Plan; onEdit: () => void; 
       <div className="flex items-start justify-between">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-bold text-[var(--text-primary)]">{plan.name}</span>
+            <span className="text-sm font-bold text-(--text-primary)">{plan.name}</span>
             {plan.badge && (
               <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400">
                 {plan.badge}
               </span>
             )}
-            {!plan.is_active && <span className="px-1.5 py-0.5 text-[10px] rounded bg-[var(--border)] text-[var(--text-muted)]">Inactive</span>}
+            {!plan.is_active && <span className="px-1.5 py-0.5 text-[10px] rounded-sm bg-(--border) text-(--text-muted)">Inactive</span>}
             {!plan.is_public && (
-              <span title="Hidden from pricing page" className="text-[var(--text-muted)]"><EyeOff className="w-3.5 h-3.5" /></span>
+              <span title="Hidden from pricing page" className="text-(--text-muted)"><EyeOff className="w-3.5 h-3.5" /></span>
             )}
           </div>
-          <div className="text-[10px] text-[var(--text-muted)] font-mono mt-0.5">{plan.slug}</div>
+          <div className="text-[10px] text-(--text-muted) font-mono mt-0.5">{plan.slug}</div>
         </div>
         <div className="flex items-center gap-1">
           <button onClick={onEdit} className="btn-ghost p-1.5" title="Edit"><Pencil className="w-3.5 h-3.5" /></button>
@@ -262,12 +262,12 @@ function PlanCard({ plan, onEdit, onDelete }: { plan: Plan; onEdit: () => void; 
 
       {/* Price */}
       <div className="flex items-baseline gap-1">
-        <span className="text-2xl font-bold text-[var(--text-primary)]">
+        <span className="text-2xl font-bold text-(--text-primary)">
           {free ? 'Free' : `$${plan.price_monthly}`}
         </span>
-        {!free && <span className="text-xs text-[var(--text-muted)]">/mo</span>}
+        {!free && <span className="text-xs text-(--text-muted)">/mo</span>}
         {!free && plan.price_yearly > 0 && (
-          <span className="text-xs text-[var(--text-muted)] ml-1">· ${plan.price_yearly}/mo yearly</span>
+          <span className="text-xs text-(--text-muted) ml-1">· ${plan.price_yearly}/mo yearly</span>
         )}
       </div>
 
@@ -281,7 +281,7 @@ function PlanCard({ plan, onEdit, onDelete }: { plan: Plan; onEdit: () => void; 
             ? 'No versioning'
             : `${fmt(plan.limits.max_versions_per_template)} versions/template`,
         ].map((l) => (
-          <span key={l} className="px-2 py-0.5 text-[10px] rounded-full bg-[var(--surface-raised)] text-[var(--text-secondary)]">{l}</span>
+          <span key={l} className="px-2 py-0.5 text-[10px] rounded-full bg-(--surface-raised) text-(--text-secondary)">{l}</span>
         ))}
         {plan.limits.ai_enabled      && <span className="px-2 py-0.5 text-[10px] rounded-full bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-400">AI</span>}
         {plan.limits.priority_support && <span className="px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400">Priority support</span>}
@@ -289,7 +289,7 @@ function PlanCard({ plan, onEdit, onDelete }: { plan: Plan; onEdit: () => void; 
       </div>
 
       {/* Subscribers */}
-      <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+      <div className="flex items-center gap-1.5 text-xs text-(--text-muted)">
         <Users className="w-3.5 h-3.5" />
         {(plan.subscriber_count ?? 0).toLocaleString()} subscriber{plan.subscriber_count !== 1 ? 's' : ''}
       </div>
@@ -320,10 +320,10 @@ export function AdminPlansPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
-      <div className="px-6 py-4 border-b border-[var(--border)] shrink-0 flex items-center justify-between">
+      <div className="px-6 py-4 border-b border-(--border) shrink-0 flex items-center justify-between">
         <div>
-          <h1 className="text-base font-semibold text-[var(--text-primary)]">Plans</h1>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+          <h1 className="text-base font-semibold text-(--text-primary)">Plans</h1>
+          <p className="text-xs text-(--text-muted) mt-0.5">
             Manage pricing tiers · Est. MRR{' '}
             <span className="font-semibold text-emerald-600 dark:text-emerald-400">
               ${mrr.toLocaleString('en-US', { minimumFractionDigits: 0 })}
@@ -337,14 +337,14 @@ export function AdminPlansPage() {
 
       <div className="flex-1 p-6">
         {loading ? (
-          <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <div className="flex items-center gap-2 text-sm text-(--text-muted)">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading…
           </div>
         ) : plans.length === 0 ? (
           <div className="empty-state py-20">
-            <DollarSign className="w-10 h-10 mx-auto text-[var(--text-muted)] mb-3" />
-            <p className="text-sm font-medium text-[var(--text-secondary)]">No plans yet</p>
-            <p className="text-xs text-[var(--text-muted)] mt-1 mb-4">Create your first pricing tier</p>
+            <DollarSign className="w-10 h-10 mx-auto text-(--text-muted) mb-3" />
+            <p className="text-sm font-medium text-(--text-secondary)">No plans yet</p>
+            <p className="text-xs text-(--text-muted) mt-1 mb-4">Create your first pricing tier</p>
             <button onClick={() => { setEditing(null); setShowModal(true); }} className="btn-primary">
               <Plus className="w-3.5 h-3.5" /> Create plan
             </button>
@@ -359,11 +359,11 @@ export function AdminPlansPage() {
 
             {/* Summary card */}
             <div className="card p-5 border-dashed flex flex-col items-center justify-center gap-2 text-center min-h-[200px]">
-              <div className="flex items-center gap-2 text-lg font-bold text-[var(--text-primary)]">
+              <div className="flex items-center gap-2 text-lg font-bold text-(--text-primary)">
                 <DollarSign className="w-5 h-5 text-emerald-500" />
                 ${mrr.toLocaleString()}
               </div>
-              <div className="text-xs text-[var(--text-muted)]">Est. MRR across {plans.reduce((s, p) => s + (p.subscriber_count ?? 0), 0)} subscribers</div>
+              <div className="text-xs text-(--text-muted)">Est. MRR across {plans.reduce((s, p) => s + (p.subscriber_count ?? 0), 0)} subscribers</div>
               <div className="flex items-center gap-1.5 mt-2">
                 {plans.map((p) => (
                   <div key={p._id} title={`${p.name}: ${p.subscriber_count ?? 0}`}
@@ -373,7 +373,7 @@ export function AdminPlansPage() {
               </div>
               <div className="flex items-center gap-1 mt-1 flex-wrap justify-center">
                 {plans.filter((p) => (p.subscriber_count ?? 0) > 0).map((p) => (
-                  <span key={p._id} className="text-[10px] text-[var(--text-muted)]">
+                  <span key={p._id} className="text-[10px] text-(--text-muted)">
                     {p.name} {p.subscriber_count}
                   </span>
                 ))}

@@ -38,7 +38,7 @@ const TYPE_COLORS: Record<string, string> = {
   object:  'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400',
 };
 
-const inputCls = 'w-full px-2.5 py-1.5 border border-[var(--border)] rounded-lg text-sm bg-[var(--surface)] text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent';
+const inputCls = 'w-full px-2.5 py-1.5 border border-(--border) rounded-lg text-sm bg-(--surface) text-(--text-primary) focus:outline-hidden focus:ring-2 focus:ring-brand-500 focus:border-transparent';
 
 export function TemplateEditor() {
   const { slug } = useParams<{ slug: string }>();
@@ -323,7 +323,7 @@ export function TemplateEditor() {
           )}
         </span>
       ) : (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-[var(--text-muted)] border border-dashed border-[var(--border)]">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium text-(--text-muted) border border-dashed border-(--border)">
           <History className="w-3 h-3" />
           unversioned
         </span>
@@ -365,9 +365,9 @@ export function TemplateEditor() {
           Commit version
         </button>
         {showCommitPanel && (
-          <div className="absolute right-0 top-full mt-2 w-72 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-modal z-50 p-4 space-y-3">
-            <p className="text-xs font-semibold text-[var(--text-primary)]">Commit a new version</p>
-            <p className="text-xs text-[var(--text-muted)]">Snapshots the current editor content. The active version stays unchanged until you explicitly activate.</p>
+          <div className="absolute right-0 top-full mt-2 w-72 bg-(--surface) border border-(--border) rounded-xl shadow-modal z-50 p-4 space-y-3">
+            <p className="text-xs font-semibold text-(--text-primary)">Commit a new version</p>
+            <p className="text-xs text-(--text-muted)">Snapshots the current editor content. The active version stays unchanged until you explicitly activate.</p>
             <input
               value={commitNote}
               onChange={(e) => setCommitNote(e.target.value)}
@@ -392,7 +392,7 @@ export function TemplateEditor() {
     return (
       <>
         <Header />
-        <main className="flex-1 flex items-center justify-center text-[var(--text-muted)]">
+        <main className="flex-1 flex items-center justify-center text-(--text-muted)">
           <div className="text-center">
             <p className="text-sm">Template not found.{' '}
               <button onClick={() => navigate('/templates')} className="text-brand-600 dark:text-brand-400 hover:underline">
@@ -414,29 +414,29 @@ export function TemplateEditor() {
         <div className="card p-4 shrink-0">
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-3">
             <div>
-              <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Template Name</label>
+              <label className="block text-xs font-medium text-(--text-muted) mb-1">Template Name</label>
               <input value={form.name} onChange={(e) => setField('name', e.target.value)} className={inputCls} />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Slug</label>
+              <label className="block text-xs font-medium text-(--text-muted) mb-1">Slug</label>
               <input value={form.slug} readOnly
-                className="w-full px-2.5 py-1.5 border border-[var(--border)] bg-[var(--surface-raised)] rounded-lg text-sm text-[var(--text-muted)] font-mono cursor-not-allowed" />
+                className="w-full px-2.5 py-1.5 border border-(--border) bg-(--surface-raised) rounded-lg text-sm text-(--text-muted) font-mono cursor-not-allowed" />
             </div>
             {!form.is_layout && (
               <div>
-                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Subject Line</label>
+                <label className="block text-xs font-medium text-(--text-muted) mb-1">Subject Line</label>
                 <input value={form.subject} onChange={(e) => setField('subject', e.target.value)}
                   placeholder="Welcome, {{user_name}}!" className={inputCls} />
               </div>
             )}
             <div>
-              <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Sender Name</label>
+              <label className="block text-xs font-medium text-(--text-muted) mb-1">Sender Name</label>
               <input value={form.sender_name} onChange={(e) => setField('sender_name', e.target.value)} className={inputCls} />
             </div>
 
             {!form.is_layout && (
               <div>
-                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Payload Schema</label>
+                <label className="block text-xs font-medium text-(--text-muted) mb-1">Payload Schema</label>
                 <select
                   value={form.payload_schema_id ?? ''}
                   onChange={(e) => setField('payload_schema_id', e.target.value || null)}
@@ -451,9 +451,9 @@ export function TemplateEditor() {
 
           <div className="flex items-start gap-6">
             <div className="flex items-center gap-4 shrink-0 pt-0.5">
-              <label className="flex items-center gap-2 text-sm text-[var(--text-secondary)] cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-(--text-secondary) cursor-pointer">
                 <input type="checkbox" checked={form.use_layout} onChange={(e) => setField('use_layout', e.target.checked)}
-                  disabled={form.is_layout} className="rounded border-[var(--border)] accent-brand-600" />
+                  disabled={form.is_layout} className="rounded-sm border-(--border) accent-brand-600" />
                 Wrap in base layout
               </label>
               {form.is_layout && <Badge variant="info">Base Layout</Badge>}
@@ -464,7 +464,7 @@ export function TemplateEditor() {
                 <select
                   value={form.layout_slug ?? ''}
                   onChange={(e) => setField('layout_slug', e.target.value || null)}
-                  className="px-2.5 py-1 border border-[var(--border)] rounded-lg text-xs bg-[var(--surface)] text-[var(--text-secondary)] focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="px-2.5 py-1 border border-(--border) rounded-lg text-xs bg-(--surface) text-(--text-secondary) focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                 >
                   <option value="">Default layout</option>
                   {layouts.map((l) => <option key={l.slug} value={l.slug}>{l.name}</option>)}
@@ -474,15 +474,15 @@ export function TemplateEditor() {
 
             {activeSchema && activeSchema.fields.length > 0 && (
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-[var(--text-muted)] mb-1">
-                  Variables from <strong className="text-[var(--text-secondary)]">{activeSchema.name}</strong>:
+                <p className="text-xs text-(--text-muted) mb-1">
+                  Variables from <strong className="text-(--text-secondary)">{activeSchema.name}</strong>:
                 </p>
                 <div className="flex flex-wrap gap-1">
                   {activeSchema.fields.map((f) => (
                     <span
                       key={f.key}
                       title={`${f.type}${f.required ? ' · required' : ''}${f.description ? ' · ' + f.description : ''}`}
-                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-mono font-medium cursor-default ${TYPE_COLORS[f.type] ?? 'bg-[var(--surface-raised)] text-[var(--text-secondary)]'}`}
+                      className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm text-xs font-mono font-medium cursor-default ${TYPE_COLORS[f.type] ?? 'bg-(--surface-raised) text-(--text-secondary)'}`}
                     >
                       {f.required && <span className="text-red-400 font-bold text-[10px] leading-none">*</span>}
                       {`{{${f.key}}}`}
@@ -528,7 +528,7 @@ export function TemplateEditor() {
         <div className="flex-1 grid grid-cols-2 gap-4 min-h-0">
           <div className="min-h-0">
             <div className="flex items-center justify-between mb-1.5 px-1">
-              <p className="text-xs font-medium text-[var(--text-muted)]">HTML / Handlebars</p>
+              <p className="text-xs font-medium text-(--text-muted)">HTML / Handlebars</p>
               {aiEnabled && (
                 <button
                   onClick={() => { setShowImprovePanel((v) => !v); setShowAiPanel(false); }}
@@ -544,7 +544,7 @@ export function TemplateEditor() {
             </div>
           </div>
           <div className="min-h-0">
-            <p className="text-xs font-medium text-[var(--text-muted)] mb-1.5 px-1">Live Preview</p>
+            <p className="text-xs font-medium text-(--text-muted) mb-1.5 px-1">Live Preview</p>
             <div className="h-[calc(100%-24px)]">
               <EmailPreview html={previewHtml} isLoading={previewLoading} error={previewError} />
             </div>
@@ -576,62 +576,62 @@ export function TemplateEditor() {
 
       {/* ── Version History Drawer ─────────────────────────────────────────── */}
       {showVersionHistory && (
-        <div className="fixed inset-y-0 right-0 w-96 bg-[var(--surface)] border-l border-[var(--border)] shadow-modal z-40 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div className="fixed inset-y-0 right-0 w-96 bg-(--surface) border-l border-(--border) shadow-modal z-40 flex flex-col">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
             <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-[var(--text-secondary)]" />
-              <span className="text-sm font-semibold text-[var(--text-primary)]">Version History</span>
+              <History className="w-4 h-4 text-(--text-secondary)" />
+              <span className="text-sm font-semibold text-(--text-primary)">Version History</span>
             </div>
-            <button onClick={() => setShowVersionHistory(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+            <button onClick={() => setShowVersionHistory(false)} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto">
             {versionsLoading ? (
-              <div className="flex items-center justify-center h-32 text-[var(--text-muted)] text-sm">
+              <div className="flex items-center justify-center h-32 text-(--text-muted) text-sm">
                 <Loader2 className="w-4 h-4 animate-spin mr-2" /> Loading…
               </div>
             ) : versions.length === 0 ? (
               <div className="p-5 text-center space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-raised)] flex items-center justify-center mx-auto">
-                  <History className="w-5 h-5 text-[var(--text-muted)]" />
+                <div className="w-10 h-10 rounded-xl bg-(--surface-raised) flex items-center justify-center mx-auto">
+                  <History className="w-5 h-5 text-(--text-muted)" />
                 </div>
-                <p className="text-sm font-medium text-[var(--text-secondary)]">No versions yet</p>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="text-sm font-medium text-(--text-secondary)">No versions yet</p>
+                <p className="text-xs text-(--text-muted)">
                   Click <strong>"Commit version"</strong> in the header to create your first snapshot.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-[var(--border)]">
+              <div className="divide-y divide-(--border)">
                 {versions.map((v) => {
                   const isActive = v.version === activeVersion;
                   const confirmingDelete = deleteVersionConfirm === v.version;
                   return (
-                    <div key={v._id} className={`p-4 ${isActive ? 'bg-brand-50 dark:bg-brand-900/20' : 'hover:bg-[var(--surface-raised)]'} transition-colors`}>
+                    <div key={v._id} className={`p-4 ${isActive ? 'bg-brand-50 dark:bg-brand-900/20' : 'hover:bg-(--surface-raised)'} transition-colors`}>
                       <div className="flex items-start justify-between gap-2 mb-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-semibold text-[var(--text-primary)] font-mono">v{v.version}</span>
+                          <span className="text-sm font-semibold text-(--text-primary) font-mono">v{v.version}</span>
                           {isActive && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-brand-100 dark:bg-brand-800/50 text-brand-700 dark:text-brand-300">
                               <CheckCircle2 className="w-2.5 h-2.5" /> Active
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] text-[var(--text-muted)] whitespace-nowrap shrink-0">
+                        <span className="text-[11px] text-(--text-muted) whitespace-nowrap shrink-0">
                           {formatDistanceToNow(new Date(v.created_at), { addSuffix: true })}
                         </span>
                       </div>
 
                       {v.note && (
-                        <p className="text-xs text-[var(--text-secondary)] mb-2 italic">"{v.note}"</p>
+                        <p className="text-xs text-(--text-secondary) mb-2 italic">"{v.note}"</p>
                       )}
 
                       <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                         {/* Load into editor */}
                         <button
                           onClick={() => handleLoadVersion(v.version)}
-                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] transition-colors"
+                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-secondary) hover:bg-(--surface-raised) transition-colors"
                         >
                           <Download className="w-3 h-3" />
                           Load
@@ -653,7 +653,7 @@ export function TemplateEditor() {
                         <button
                           onClick={() => handleRestoreVersion(v.version)}
                           disabled={restoringVersion === v.version}
-                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--surface-raised)] disabled:opacity-50 transition-colors"
+                          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-secondary) hover:bg-(--surface-raised) disabled:opacity-50 transition-colors"
                         >
                           {restoringVersion === v.version ? <Loader2 className="w-3 h-3 animate-spin" /> : <RotateCcw className="w-3 h-3" />}
                           Restore
@@ -669,7 +669,7 @@ export function TemplateEditor() {
                             >
                               {deletingVersion === v.version ? <Loader2 className="w-3 h-3 animate-spin" /> : 'Confirm delete'}
                             </button>
-                            <button onClick={() => setDeleteVersionConfirm(null)} className="text-xs text-[var(--text-muted)] hover:underline">
+                            <button onClick={() => setDeleteVersionConfirm(null)} className="text-xs text-(--text-muted) hover:underline">
                               Cancel
                             </button>
                           </>
@@ -681,7 +681,7 @@ export function TemplateEditor() {
                             }}
                             disabled={isActive}
                             title={isActive ? 'Cannot delete the active version — activate another first' : `Delete v${v.version}`}
-                            className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-red-600 hover:border-red-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors ml-auto"
+                            className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-lg border border-(--border) text-(--text-muted) hover:text-red-600 hover:border-red-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors ml-auto"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -694,8 +694,8 @@ export function TemplateEditor() {
             )}
           </div>
 
-          <div className="px-5 py-4 border-t border-[var(--border)] bg-[var(--surface-raised)] space-y-1">
-            <p className="text-xs text-[var(--text-muted)]">
+          <div className="px-5 py-4 border-t border-(--border) bg-(--surface-raised) space-y-1">
+            <p className="text-xs text-(--text-muted)">
               <strong>Save</strong> updates the working draft. <strong>Commit version</strong> creates a named snapshot. <strong>Activate</strong> sets what production sends.
             </p>
           </div>
@@ -704,13 +704,13 @@ export function TemplateEditor() {
 
       {/* ── AI Generate Panel ──────────────────────────────────────────────── */}
       {showAiPanel && (
-        <div className="fixed inset-y-0 right-0 w-96 bg-[var(--surface)] border-l border-[var(--border)] shadow-modal z-40 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div className="fixed inset-y-0 right-0 w-96 bg-(--surface) border-l border-(--border) shadow-modal z-40 flex flex-col">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-              <span className="text-sm font-semibold text-[var(--text-primary)]">Generate with AI</span>
+              <span className="text-sm font-semibold text-(--text-primary)">Generate with AI</span>
             </div>
-            <button onClick={() => setShowAiPanel(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+            <button onClick={() => setShowAiPanel(false)} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -725,7 +725,7 @@ export function TemplateEditor() {
                     className={`flex-1 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                       aiType === t
                         ? 'bg-violet-600 text-white border-violet-600'
-                        : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--text-muted)]'
+                        : 'border-(--border) text-(--text-secondary) hover:border-(--text-muted)'
                     }`}
                   >
                     {t === 'template' ? 'Full template' : 'Subject line'}
@@ -746,13 +746,13 @@ export function TemplateEditor() {
               />
             </div>
             {aiError && <p className="text-xs text-red-600 dark:text-red-400">{aiError}</p>}
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-(--text-muted)">
               {aiType === 'template'
                 ? 'Generated HTML replaces the current editor content.'
                 : 'Generated subject line replaces the Subject field.'}
             </p>
           </div>
-          <div className="px-5 py-4 border-t border-[var(--border)]">
+          <div className="px-5 py-4 border-t border-(--border)">
             <button
               onClick={handleAiGenerate}
               disabled={aiGenerating || !aiPrompt.trim()}
@@ -767,13 +767,13 @@ export function TemplateEditor() {
 
       {/* ── AI Improve Panel ───────────────────────────────────────────────── */}
       {showImprovePanel && (
-        <div className="fixed inset-y-0 right-0 w-96 bg-[var(--surface)] border-l border-[var(--border)] shadow-modal z-40 flex flex-col">
-          <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+        <div className="fixed inset-y-0 right-0 w-96 bg-(--surface) border-l border-(--border) shadow-modal z-40 flex flex-col">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
             <div className="flex items-center gap-2">
               <Wand2 className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-              <span className="text-sm font-semibold text-[var(--text-primary)]">Improve with AI</span>
+              <span className="text-sm font-semibold text-(--text-primary)">Improve with AI</span>
             </div>
-            <button onClick={() => setShowImprovePanel(false)} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+            <button onClick={() => setShowImprovePanel(false)} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -789,9 +789,9 @@ export function TemplateEditor() {
               />
             </div>
             {aiError && <p className="text-xs text-red-600 dark:text-red-400">{aiError}</p>}
-            <p className="text-xs text-[var(--text-muted)]">The AI rewrites the full template HTML based on your instruction.</p>
+            <p className="text-xs text-(--text-muted)">The AI rewrites the full template HTML based on your instruction.</p>
           </div>
-          <div className="px-5 py-4 border-t border-[var(--border)]">
+          <div className="px-5 py-4 border-t border-(--border)">
             <button
               onClick={handleImprove}
               disabled={improving || !improveInstruction.trim()}

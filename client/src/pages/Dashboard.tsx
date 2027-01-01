@@ -107,8 +107,8 @@ export function Dashboard() {
                 onClick={() => setFilter(f)}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                   filter === f
-                    ? 'bg-brand-600 text-white shadow-sm'
-                    : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-secondary)] hover:border-brand-300'
+                    ? 'bg-brand-600 text-white shadow-xs'
+                    : 'bg-(--surface) border border-(--border) text-(--text-secondary) hover:border-brand-300'
                 }`}
               >
                 {FILTER_LABELS[f]}
@@ -121,7 +121,7 @@ export function Dashboard() {
 
           {/* Search */}
           <div className="relative flex-1 min-w-[180px] max-w-xs">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[var(--text-muted)] pointer-events-none" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--text-muted) pointer-events-none" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -134,14 +134,14 @@ export function Dashboard() {
           <div className="flex-1" />
 
           {/* View toggle */}
-          <div className="flex items-center gap-0.5 p-1 rounded-lg bg-[var(--surface-raised)] border border-[var(--border)]">
+          <div className="flex items-center gap-0.5 p-1 rounded-lg bg-(--surface-raised) border border-(--border)">
             <button
               onClick={() => setView('grid')}
               title="Grid view"
               className={`p-1.5 rounded-md transition-colors ${
                 view === 'grid'
-                  ? 'bg-[var(--surface)] text-[var(--text-primary)] shadow-sm'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                  ? 'bg-(--surface) text-(--text-primary) shadow-xs'
+                  : 'text-(--text-muted) hover:text-(--text-secondary)'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -151,8 +151,8 @@ export function Dashboard() {
               title="Table view"
               className={`p-1.5 rounded-md transition-colors ${
                 view === 'table'
-                  ? 'bg-[var(--surface)] text-[var(--text-primary)] shadow-sm'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                  ? 'bg-(--surface) text-(--text-primary) shadow-xs'
+                  : 'text-(--text-muted) hover:text-(--text-secondary)'
               }`}
             >
               <List className="w-4 h-4" />
@@ -172,21 +172,21 @@ export function Dashboard() {
         {isLoading && view === 'grid' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <div key={i} className="card h-36 animate-pulse bg-[var(--surface-raised)]" />
+              <div key={i} className="card h-36 animate-pulse bg-(--surface-raised)" />
             ))}
           </div>
         )}
         {isLoading && view === 'table' && (
           <div className="card overflow-hidden">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-[var(--border)] last:border-0">
-                <div className="w-8 h-8 rounded-lg bg-[var(--surface-raised)] animate-pulse shrink-0" />
+              <div key={i} className="flex items-center gap-4 px-4 py-3 border-b border-(--border) last:border-0">
+                <div className="w-8 h-8 rounded-lg bg-(--surface-raised) animate-pulse shrink-0" />
                 <div className="flex-1 space-y-1.5">
-                  <div className="h-3 w-40 rounded bg-[var(--surface-raised)] animate-pulse" />
-                  <div className="h-2.5 w-24 rounded bg-[var(--surface-raised)] animate-pulse" />
+                  <div className="h-3 w-40 rounded-sm bg-(--surface-raised) animate-pulse" />
+                  <div className="h-2.5 w-24 rounded-sm bg-(--surface-raised) animate-pulse" />
                 </div>
-                <div className="h-2.5 w-28 rounded bg-[var(--surface-raised)] animate-pulse" />
-                <div className="h-2.5 w-20 rounded bg-[var(--surface-raised)] animate-pulse" />
+                <div className="h-2.5 w-28 rounded-sm bg-(--surface-raised) animate-pulse" />
+                <div className="h-2.5 w-20 rounded-sm bg-(--surface-raised) animate-pulse" />
               </div>
             ))}
           </div>
@@ -195,17 +195,17 @@ export function Dashboard() {
         {/* ── Empty state ───────────────────────────────────────────────── */}
         {isEmpty && (
           <div className="empty-state">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--surface-raised)] flex items-center justify-center mb-1">
+            <div className="w-14 h-14 rounded-2xl bg-(--surface-raised) flex items-center justify-center mb-1">
               {query ? (
-                <Search className="w-6 h-6 text-[var(--text-muted)]" />
+                <Search className="w-6 h-6 text-(--text-muted)" />
               ) : (
-                <ClipboardList className="w-6 h-6 text-[var(--text-muted)]" />
+                <ClipboardList className="w-6 h-6 text-(--text-muted)" />
               )}
             </div>
-            <p className="text-sm font-medium text-[var(--text-secondary)]">
+            <p className="text-sm font-medium text-(--text-secondary)">
               {query ? 'No results found' : 'No templates yet'}
             </p>
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-(--text-muted)">
               {query ? `Nothing matched "${query}"` : 'Click "New Template" to get started'}
             </p>
           </div>
@@ -262,24 +262,24 @@ function TemplateCard({ template: t, onClick }: { template: Template; onClick: (
         </div>
       </div>
 
-      <h3 className="font-semibold text-sm text-[var(--text-primary)]
+      <h3 className="font-semibold text-sm text-(--text-primary)
                      group-hover:text-brand-600 dark:group-hover:text-brand-400
                      transition-colors truncate mb-1">
         {t.name}
       </h3>
 
-      <code className="text-[11px] text-[var(--text-muted)] bg-[var(--surface-raised)]
+      <code className="text-[11px] text-(--text-muted) bg-(--surface-raised)
                        px-1.5 py-0.5 rounded-md font-mono block truncate mb-2">
         {t.slug}
       </code>
 
       {!t.is_layout && (
-        <p className="text-xs text-[var(--text-secondary)] truncate mb-3 leading-relaxed">
+        <p className="text-xs text-(--text-secondary) truncate mb-3 leading-relaxed">
           {t.subject || <span className="italic opacity-60">No subject line</span>}
         </p>
       )}
 
-      <p className="text-[11px] text-[var(--text-muted)] mt-auto">
+      <p className="text-[11px] text-(--text-muted) mt-auto">
         Updated {format(new Date(t.updated_at), 'MMM d, yyyy')}
       </p>
     </div>
@@ -301,25 +301,25 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
     <div className="card overflow-hidden animate-fade-in">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-[var(--border)] bg-[var(--surface-raised)]">
+          <tr className="border-b border-(--border) bg-(--surface-raised)">
             <th className="w-10 px-4 py-2.5" />
             <SortTh label="Name"    col="name"       active={sortKey} dir={sortDir} onSort={onSort} />
             <SortTh label="Slug"    col="slug"       active={sortKey} dir={sortDir} onSort={onSort} className="hidden sm:table-cell" />
-            <th className="px-4 py-2.5 text-left font-medium text-[var(--text-muted)] text-xs hidden md:table-cell">
+            <th className="px-4 py-2.5 text-left font-medium text-(--text-muted) text-xs hidden md:table-cell">
               Subject
             </th>
-            <th className="px-4 py-2.5 text-left font-medium text-[var(--text-muted)] text-xs">
+            <th className="px-4 py-2.5 text-left font-medium text-(--text-muted) text-xs">
               Tags
             </th>
             <SortTh label="Updated" col="updated_at" active={sortKey} dir={sortDir} onSort={onSort} align="right" className="hidden lg:table-cell" />
           </tr>
         </thead>
-        <tbody className="divide-y divide-[var(--border)]">
+        <tbody className="divide-y divide-(--border)">
           {templates.map((t) => (
             <tr
               key={t._id}
               onClick={() => onRowClick(t)}
-              className="group cursor-pointer hover:bg-[var(--surface-raised)] transition-colors"
+              className="group cursor-pointer hover:bg-(--surface-raised) transition-colors"
             >
               {/* Type icon */}
               <td className="px-4 py-3">
@@ -337,7 +337,7 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
 
               {/* Name */}
               <td className="px-4 py-3 max-w-[180px]">
-                <div className="font-medium text-[var(--text-primary)] truncate
+                <div className="font-medium text-(--text-primary) truncate
                                 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                   {t.name}
                 </div>
@@ -345,7 +345,7 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
 
               {/* Slug */}
               <td className="px-4 py-3 hidden sm:table-cell max-w-[160px]">
-                <code className="text-[11px] text-[var(--text-muted)] bg-[var(--surface-raised)]
+                <code className="text-[11px] text-(--text-muted) bg-(--surface-raised)
                                  px-1.5 py-0.5 rounded-md font-mono truncate block">
                   {t.slug}
                 </code>
@@ -354,10 +354,10 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
               {/* Subject */}
               <td className="px-4 py-3 hidden md:table-cell max-w-[200px]">
                 {t.is_layout ? (
-                  <span className="text-[var(--text-muted)] text-xs italic">—</span>
+                  <span className="text-(--text-muted) text-xs italic">—</span>
                 ) : (
-                  <span className="text-xs text-[var(--text-secondary)] truncate block">
-                    {t.subject || <span className="italic text-[var(--text-muted)]">No subject</span>}
+                  <span className="text-xs text-(--text-secondary) truncate block">
+                    {t.subject || <span className="italic text-(--text-muted)">No subject</span>}
                   </span>
                 )}
               </td>
@@ -373,7 +373,7 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
 
               {/* Updated */}
               <td className="px-4 py-3 text-right hidden lg:table-cell whitespace-nowrap">
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="text-xs text-(--text-muted)">
                   {format(new Date(t.updated_at), 'MMM d, yyyy')}
                 </span>
               </td>
@@ -383,9 +383,9 @@ function TemplateTable({ templates, sortKey, sortDir, onSort, onRowClick }: Tabl
       </table>
 
       {/* Row count footer */}
-      <div className="px-4 py-2.5 border-t border-[var(--border)] bg-[var(--surface-raised)]
+      <div className="px-4 py-2.5 border-t border-(--border) bg-(--surface-raised)
                       flex items-center justify-between">
-        <span className="text-xs text-[var(--text-muted)]">
+        <span className="text-xs text-(--text-muted)">
           {templates.length} {templates.length === 1 ? 'template' : 'templates'}
         </span>
       </div>
@@ -411,7 +411,7 @@ function SortTh({ label, col, active, dir, onSort, align = 'left', className = '
   return (
     <th
       className={`px-4 py-2.5 font-medium text-xs cursor-pointer select-none
-                  text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors
+                  text-(--text-muted) hover:text-(--text-secondary) transition-colors
                   ${align === 'right' ? 'text-right' : 'text-left'} ${className}`}
       onClick={() => onSort(col)}
     >

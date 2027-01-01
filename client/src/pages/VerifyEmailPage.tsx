@@ -56,12 +56,12 @@ export function VerifyEmailPage() {
         </div>
 
         <div>
-          <h1 className="text-lg font-semibold text-[var(--text-primary)]">
+          <h1 className="text-lg font-semibold text-(--text-primary)">
             {status === 'loading' ? 'Verifying your email…'
               : status === 'success' ? 'Email verified!'
               : 'Verification failed'}
           </h1>
-          <p className="text-sm text-[var(--text-muted)] mt-2">{message}</p>
+          <p className="text-sm text-(--text-muted) mt-2">{message}</p>
         </div>
 
         {status === 'success' && (

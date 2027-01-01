@@ -48,11 +48,11 @@ export function NewTemplateModal({ onClose, onCreate }: NewTemplateModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs">
       <div className="card shadow-modal w-full max-w-md mx-4 animate-slide-up">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">New Template</h2>
-          <button onClick={onClose} className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-(--border)">
+          <h2 className="text-base font-semibold text-(--text-primary)">New Template</h2>
+          <button onClick={onClose} className="text-(--text-muted) hover:text-(--text-secondary) transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -71,11 +71,11 @@ export function NewTemplateModal({ onClose, onCreate }: NewTemplateModalProps) {
                   className={`flex-1 cursor-pointer border rounded-xl p-3 transition-colors ${
                     isLayout === value
                       ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20'
-                      : 'border-[var(--border)] hover:border-[var(--text-muted)]'
+                      : 'border-(--border) hover:border-(--text-muted)'
                   }`}
                 >
-                  <div className={`text-sm font-medium ${isLayout === value ? 'text-brand-700 dark:text-brand-300' : 'text-[var(--text-primary)]'}`}>{label}</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">{desc}</div>
+                  <div className={`text-sm font-medium ${isLayout === value ? 'text-brand-700 dark:text-brand-300' : 'text-(--text-primary)'}`}>{label}</div>
+                  <div className="text-xs text-(--text-muted) mt-0.5">{desc}</div>
                 </div>
               ))}
             </div>
@@ -103,8 +103,8 @@ export function NewTemplateModal({ onClose, onCreate }: NewTemplateModalProps) {
               className="input font-mono"
               required
             />
-            <p className="text-xs text-[var(--text-muted)] mt-1">
-              Used in API calls: <code className="bg-[var(--surface-raised)] px-1 rounded">template_slug: "{slug || '…'}"</code>
+            <p className="text-xs text-(--text-muted) mt-1">
+              Used in API calls: <code className="bg-(--surface-raised) px-1 rounded-sm">template_slug: "{slug || '…'}"</code>
             </p>
           </div>
 

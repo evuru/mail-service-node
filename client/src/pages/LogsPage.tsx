@@ -42,15 +42,15 @@ export function LogsPage() {
       <main className="page-content">
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-3 mb-5">
-          <div className="flex gap-1 bg-[var(--surface-raised)] rounded-lg p-1">
+          <div className="flex gap-1 bg-(--surface-raised) rounded-lg p-1">
             {(['all', 'success', 'failed'] as StatusFilter[]).map((s) => (
               <button
                 key={s}
                 onClick={() => { setStatusFilter(s); setPage(1); }}
                 className={`px-3 py-1 text-sm rounded-md font-medium transition-colors ${
                   statusFilter === s
-                    ? 'bg-[var(--surface)] shadow-sm text-[var(--text-primary)]'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+                    ? 'bg-(--surface) shadow-xs text-(--text-primary)'
+                    : 'text-(--text-muted) hover:text-(--text-secondary)'
                 }`}
               >
                 {s.charAt(0).toUpperCase() + s.slice(1)}
@@ -64,7 +64,7 @@ export function LogsPage() {
             className="input w-56"
           />
           {data && (
-            <span className="text-sm text-[var(--text-muted)] ml-auto">
+            <span className="text-sm text-(--text-muted) ml-auto">
               {data.total} result{data.total !== 1 ? 's' : ''}
             </span>
           )}
@@ -75,7 +75,7 @@ export function LogsPage() {
           <LogsTable logs={data?.logs ?? []} isLoading={isLoading} />
 
           {data && data.pages > 1 && (
-            <div className="flex items-center justify-between px-4 py-3 border-t border-[var(--border)]">
+            <div className="flex items-center justify-between px-4 py-3 border-t border-(--border)">
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={page === 1}
@@ -83,7 +83,7 @@ export function LogsPage() {
               >
                 Previous
               </button>
-              <span className="text-sm text-[var(--text-secondary)]">
+              <span className="text-sm text-(--text-secondary)">
                 Page {data.page} of {data.pages}
               </span>
               <button

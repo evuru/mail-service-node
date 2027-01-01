@@ -9,8 +9,8 @@ interface EmailPreviewProps {
 export function EmailPreview({ html, isLoading, error }: EmailPreviewProps) {
   if (isLoading) {
     return (
-      <div className="h-full flex items-center justify-center bg-[var(--surface-raised)] rounded-xl border border-[var(--border)]">
-        <div className="text-center text-[var(--text-muted)]">
+      <div className="h-full flex items-center justify-center bg-(--surface-raised) rounded-xl border border-(--border)">
+        <div className="text-center text-(--text-muted)">
           <div className="animate-spin text-3xl mb-2">⟳</div>
           <p className="text-sm">Rendering preview…</p>
         </div>
@@ -31,8 +31,8 @@ export function EmailPreview({ html, isLoading, error }: EmailPreviewProps) {
 
   if (!html) {
     return (
-      <div className="h-full flex items-center justify-center bg-[var(--surface-raised)] rounded-xl border border-[var(--border)]">
-        <div className="text-center text-[var(--text-muted)]">
+      <div className="h-full flex items-center justify-center bg-(--surface-raised) rounded-xl border border-(--border)">
+        <div className="text-center text-(--text-muted)">
           <Mail className="w-8 h-8 mb-2 mx-auto opacity-40" />
           <p className="text-sm">Start typing to see a preview</p>
         </div>
@@ -41,7 +41,7 @@ export function EmailPreview({ html, isLoading, error }: EmailPreviewProps) {
   }
 
   return (
-    <div className="h-full rounded-xl border border-[var(--border)] overflow-hidden bg-gray-100 dark:bg-gray-900">
+    <div className="h-full rounded-xl border border-(--border) overflow-hidden bg-gray-100 dark:bg-gray-900">
       <iframe
         srcDoc={html}
         title="Email Preview"

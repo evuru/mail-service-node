@@ -24,7 +24,7 @@ export function DesignPage() {
         <h1 className="mt-4 text-4xl font-semibold tracking-tight">Kor Send design system</h1>
         <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-kor-muted-fg">
           Neutral surfaces, hairline borders and small radii in the coss ui style, with Kornekt colour for accents. Tokens live in
-          <code className="mx-1 rounded bg-kor-muted px-1 font-mono text-[13px]">client/src/kor</code>and every component reads them, so all 15 themes work in light and dark.
+          <code className="mx-1 rounded-sm bg-kor-muted px-1 font-mono text-[13px]">client/src/kor</code>and every component reads them, so all 15 themes work in light and dark.
         </p>
 
         <LogoSection />
@@ -160,7 +160,7 @@ function Components() {
       <H2 lead="Built with Tailwind on the tokens below. Shapes follow coss ui so its Base UI components can replace these later without restyling.">
         Components
       </H2>
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 *:min-w-0">
         <Card>
           <CardHeader><CardTitle>Buttons</CardTitle><CardDescription>Primary is the neutral foreground; brand uses the theme colour.</CardDescription></CardHeader>
           <CardContent className="flex flex-wrap gap-2">
@@ -229,7 +229,7 @@ const TOKENS: Array<[string, string]> = [
   ['--kor-primary-text', 'Theme colour 1 as readable text'],
   ['--kor-accent', 'Theme colour 2 fill'],
   ['--kor-accent-text', 'Theme colour 2 as readable text'],
-  ['--kor-ring', 'Focus ring'],
+  ['--kor-ring', 'Focus ring-3'],
 ];
 
 function Tokens() {

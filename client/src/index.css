@@ -1,133 +1,322 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* ── CSS design tokens ─────────────────────────────────────────
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-50: rgb(var(--kor-p-50));
+  --color-brand-100: rgb(var(--kor-p-100));
+  --color-brand-200: rgb(var(--kor-p-200));
+  --color-brand-300: rgb(var(--kor-p-300));
+  --color-brand-400: rgb(var(--kor-p-400));
+  --color-brand-500: rgb(var(--kor-p-500));
+  --color-brand-600: rgb(var(--kor-p-600));
+  --color-brand-700: rgb(var(--kor-p-700));
+  --color-brand-800: rgb(var(--kor-p-800));
+  --color-brand-900: rgb(var(--kor-p-900));
+  --color-brand-950: rgb(var(--kor-p-900));
+
+  --color-blue-50: rgb(var(--kor-p-50));
+  --color-blue-100: rgb(var(--kor-p-100));
+  --color-blue-200: rgb(var(--kor-p-200));
+  --color-blue-300: rgb(var(--kor-p-300));
+  --color-blue-400: rgb(var(--kor-p-400));
+  --color-blue-500: rgb(var(--kor-p-500));
+  --color-blue-600: rgb(var(--kor-p-600));
+  --color-blue-700: rgb(var(--kor-p-700));
+  --color-blue-800: rgb(var(--kor-p-800));
+  --color-blue-900: rgb(var(--kor-p-900));
+  --color-blue-950: rgb(var(--kor-p-900));
+
+  --color-indigo-50: rgb(var(--kor-p-50));
+  --color-indigo-100: rgb(var(--kor-p-100));
+  --color-indigo-200: rgb(var(--kor-p-200));
+  --color-indigo-300: rgb(var(--kor-p-300));
+  --color-indigo-400: rgb(var(--kor-p-400));
+  --color-indigo-500: rgb(var(--kor-p-500));
+  --color-indigo-600: rgb(var(--kor-p-600));
+  --color-indigo-700: rgb(var(--kor-p-700));
+  --color-indigo-800: rgb(var(--kor-p-800));
+  --color-indigo-900: rgb(var(--kor-p-900));
+  --color-indigo-950: rgb(var(--kor-p-900));
+
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
+  --color-gray-300: #d4d4d8;
+  --color-gray-400: #a1a1aa;
+  --color-gray-500: #71717a;
+  --color-gray-600: #52525b;
+  --color-gray-700: #3f3f46;
+  --color-gray-800: #27272a;
+  --color-gray-900: #18181b;
+  --color-gray-950: #09090b;
+
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  --color-kor-bg: rgb(var(--kor-bg));
+  --color-kor-fg: rgb(var(--kor-fg));
+  --color-kor-card: rgb(var(--kor-card));
+  --color-kor-subtle: rgb(var(--kor-subtle));
+  --color-kor-muted: rgb(var(--kor-muted));
+  --color-kor-muted-fg: rgb(var(--kor-muted-fg));
+  --color-kor-border: rgb(var(--kor-border));
+  --color-kor-primary: rgb(var(--kor-primary));
+  --color-kor-primary-fg: rgb(var(--kor-primary-fg));
+  --color-kor-primary-text: rgb(var(--kor-primary-text));
+  --color-kor-accent: rgb(var(--kor-accent));
+  --color-kor-accent-fg: rgb(var(--kor-accent-fg));
+  --color-kor-accent-text: rgb(var(--kor-accent-text));
+  --color-kor-ring: rgb(var(--kor-ring));
+  --color-kor-b1: rgb(var(--kor-brand-1));
+  --color-kor-b2: rgb(var(--kor-brand-2));
+  --color-kor-b3: rgb(var(--kor-brand-3));
+  --color-kor-b4: rgb(var(--kor-brand-4));
+
+  --color-ai-50: #f5f3ff;
+  --color-ai-100: #ede9fe;
+  --color-ai-500: #8b5cf6;
+  --color-ai-600: #7c3aed;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, Fira Code, monospace;
+
+  --background-image-kor-gradient: var(--kor-gradient);
+  --background-image-kor-gradient-text: var(--kor-gradient-text);
+  --background-image-kor-glow: var(--kor-glow);
+
+  --radius-kor: 0.5rem;
+
+  --shadow-card:
+    0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-card-hover: 0 4px 16px 0 rgb(0 0 0 / 0.12);
+  --shadow-modal: 0 20px 60px -10px rgb(0 0 0 / 0.35);
+  --shadow-kor-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-kor-sm:
+    0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+
+  --animate-fade-in: fadeIn 0.15s ease-out;
+  --animate-slide-up: slideUp 0.2s ease-out;
+  --animate-slide-in-left: slideInLeft 0.2s ease-out;
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slideUp {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility card {
+  /* Card */
+  @apply bg-kor-card border border-kor-border rounded-xl shadow-kor-sm;
+}
+
+@utility card-hover {
+  @apply hover:shadow-card-hover hover:border-kor-fg/20 transition-all duration-200 cursor-pointer;
+}
+
+@utility btn {
+  /* Buttons (coss ui style: solid foreground primary, hairline secondary) */
+  @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-kor-ring/40 focus-visible:ring-offset-1 focus-visible:ring-offset-kor-bg;
+}
+
+@utility btn-primary {
+  @apply btn bg-kor-fg text-kor-bg hover:bg-kor-fg/90 active:bg-kor-fg/80 shadow-kor-xs;
+}
+
+@utility btn-secondary {
+  @apply btn bg-kor-card text-kor-fg border border-kor-border shadow-kor-xs hover:bg-kor-muted;
+}
+
+@utility btn-ghost {
+  @apply btn text-kor-muted-fg hover:bg-kor-muted hover:text-kor-fg;
+}
+
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700 shadow-kor-xs;
+}
+
+@utility btn-ai {
+  @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+}
+
+@utility btn-brand {
+  @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+}
+
+@utility input {
+  /* Form inputs */
+  @apply w-full h-9 px-3 rounded-lg text-sm bg-kor-bg border border-kor-border text-kor-fg shadow-kor-xs
+           placeholder:text-kor-muted-fg/70
+           focus:outline-hidden focus:ring-2 focus:ring-kor-ring/25 focus:border-kor-ring
+           transition-colors;
+  &textarea {
+    @apply h-auto py-2;
+  }
+  &select {
+    @apply pr-8;
+  }
+}
+
+@utility input-label {
+  @apply block text-[13px] font-medium text-kor-fg mb-1.5;
+}
+
+@utility nav-link {
+  /* Nav link */
+  @apply flex items-center gap-3 px-2.5 h-9 rounded-lg text-[13.5px] font-medium
+           transition-colors duration-150 text-kor-muted-fg hover:bg-kor-muted/70 hover:text-kor-fg;
+}
+
+@utility nav-link-active {
+  @apply bg-kor-muted text-kor-fg;
+}
+
+@utility page-header {
+  /* Page shell */
+  @apply flex items-center justify-between h-14 px-6 bg-kor-bg/80 backdrop-blur-sm border-b border-kor-border shrink-0;
+}
+
+@utility page-content {
+  @apply flex-1 overflow-y-auto p-6;
+}
+
+@utility empty-state {
+  /* Empty state */
+  @apply flex flex-col items-center justify-center h-48 text-kor-muted-fg gap-3;
+}
+
+@utility section-label {
+  /* Section divider label */
+  @apply px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-kor-muted-fg/80;
+}
+
+@layer utilities {
+  /* ── CSS design tokens ─────────────────────────────────────────
    The signed-in app uses the Kor Send design system. The kor-* variables are set on
    <html> by useKorGlobal() for the active theme and mode; these older names point at
    them so existing screens follow the theme too. */
-:root, .dark {
-  /* surfaces */
-  --bg:               rgb(var(--kor-subtle));
-  --surface:          rgb(var(--kor-card));
-  --surface-raised:   rgb(var(--kor-muted));
-  --surface-overlay:  rgb(var(--kor-card));
+  :root,
+  .dark {
+    /* surfaces */
+    --bg: rgb(var(--kor-subtle));
+    --surface: rgb(var(--kor-card));
+    --surface-raised: rgb(var(--kor-muted));
+    --surface-overlay: rgb(var(--kor-card));
 
-  /* borders */
-  --border:           rgb(var(--kor-border));
-  --border-subtle:    rgb(var(--kor-border) / 0.6);
+    /* borders */
+    --border: rgb(var(--kor-border));
+    --border-subtle: rgb(var(--kor-border) / 0.6);
 
-  /* text */
-  --text-primary:     rgb(var(--kor-fg));
-  --text-secondary:   rgb(var(--kor-muted-fg));
-  --text-muted:       rgb(var(--kor-muted-fg) / 0.8);
+    /* text */
+    --text-primary: rgb(var(--kor-fg));
+    --text-secondary: rgb(var(--kor-muted-fg));
+    --text-muted: rgb(var(--kor-muted-fg) / 0.8);
 
-  /* sidebar */
-  --sidebar-bg:       rgb(var(--kor-bg));
-  --sidebar-border:   rgb(var(--kor-border));
-  --nav-active-bg:    rgb(var(--kor-muted));
-  --nav-active-text:  rgb(var(--kor-fg));
-  --nav-hover-bg:     rgb(var(--kor-muted) / 0.6);
-}
-
-/* ── Global resets ─────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
-
-html, body, #root {
-  height: 100%;
-  margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  transition: background-color 0.2s, color 0.2s;
-}
-
-/* ── Scrollbars ────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-/* ── Reusable component classes ────────────────────────────── */
-@layer components {
-  /* Card */
-  .card {
-    @apply bg-kor-card border border-kor-border rounded-xl shadow-kor-sm;
-  }
-  .card-hover {
-    @apply hover:shadow-card-hover hover:border-kor-fg/20 transition-all duration-200 cursor-pointer;
+    /* sidebar */
+    --sidebar-bg: rgb(var(--kor-bg));
+    --sidebar-border: rgb(var(--kor-border));
+    --nav-active-bg: rgb(var(--kor-muted));
+    --nav-active-text: rgb(var(--kor-fg));
+    --nav-hover-bg: rgb(var(--kor-muted) / 0.6);
   }
 
-  /* Buttons (coss ui style: solid foreground primary, hairline secondary) */
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap
-           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kor-ring/40 focus-visible:ring-offset-1 focus-visible:ring-offset-kor-bg;
-  }
-  .btn-primary {
-    @apply btn bg-kor-fg text-kor-bg hover:bg-kor-fg/90 active:bg-kor-fg/80 shadow-kor-xs;
-  }
-  .btn-secondary {
-    @apply btn bg-kor-card text-kor-fg border border-kor-border shadow-kor-xs hover:bg-kor-muted;
-  }
-  .btn-ghost {
-    @apply btn text-kor-muted-fg hover:bg-kor-muted hover:text-kor-fg;
-  }
-  .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700 shadow-kor-xs;
-  }
-  .btn-ai {
-    @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
-  }
-  .btn-brand {
-    @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+  /* ── Global resets ─────────────────────────────────────────── */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
   }
 
-  /* Form inputs */
-  .input {
-    @apply w-full h-9 px-3 rounded-lg text-sm bg-kor-bg border border-kor-border text-kor-fg shadow-kor-xs
-           placeholder:text-kor-muted-fg/70
-           focus:outline-none focus:ring-2 focus:ring-kor-ring/25 focus:border-kor-ring
-           transition-colors;
-  }
-  textarea.input { @apply h-auto py-2; }
-  select.input { @apply pr-8; }
-  .input-label {
-    @apply block text-[13px] font-medium text-kor-fg mb-1.5;
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Nav link */
-  .nav-link {
-    @apply flex items-center gap-3 px-2.5 h-9 rounded-lg text-[13.5px] font-medium
-           transition-colors duration-150 text-kor-muted-fg hover:bg-kor-muted/70 hover:text-kor-fg;
-  }
-  .nav-link-active {
-    @apply bg-kor-muted text-kor-fg;
-  }
-
-  /* Page shell */
-  .page-header {
-    @apply flex items-center justify-between h-14 px-6 bg-kor-bg/80 backdrop-blur border-b border-kor-border shrink-0;
-  }
-  .page-content {
-    @apply flex-1 overflow-y-auto p-6;
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
 
-  /* Empty state */
-  .empty-state {
-    @apply flex flex-col items-center justify-center h-48 text-kor-muted-fg gap-3;
+  /* ── Scrollbars ────────────────────────────────────────────── */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
   }
 
-  /* Section divider label */
-  .section-label {
-    @apply px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-kor-muted-fg/80;
-  }
+  /* ── Reusable component classes ────────────────────────────── */
 }
 
 /* ── Monaco editor tweaks ──────────────────────────────────── */

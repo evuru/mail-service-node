@@ -104,8 +104,8 @@ function AppChart({ data }: { data: AppStats['chart'] }) {
       </svg>
       {tip && (
         <div className="absolute top-2 left-1/2 -translate-x-1/2 pointer-events-none
-          bg-[var(--surface)] border border-[var(--border)] rounded-lg px-3 py-1.5 shadow-lg text-xs z-10">
-          <div className="font-semibold text-[var(--text-primary)]">{tip.d.date}</div>
+          bg-(--surface) border border-(--border) rounded-lg px-3 py-1.5 shadow-lg text-xs z-10">
+          <div className="font-semibold text-(--text-primary)">{tip.d.date}</div>
           <div className="flex items-center gap-3 mt-0.5">
             <span className="text-kor-primary-text">{tip.d.total} total</span>
             <span className="text-emerald-500">{tip.d.success} ok</span>
@@ -200,7 +200,7 @@ export function UserDashboardPage() {
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
       {/* Header */}
-      <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-kor-border bg-kor-bg/80 backdrop-blur shrink-0 flex items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-kor-border bg-kor-bg/80 backdrop-blur-sm shrink-0 flex items-center justify-between gap-3">
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="btn-ghost w-9 px-0 lg:hidden shrink-0" aria-label="Toggle sidebar">
           <Menu className="w-4 h-4" />
         </button>
@@ -208,7 +208,7 @@ export function UserDashboardPage() {
           <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-kor-fg truncate">
             {greeting}{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
           </h1>
-          <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
+          <p className="text-xs text-(--text-muted) mt-0.5 truncate">
             {selectedApp ? `Viewing ${selectedApp.app_name}` : 'Select an app to see your stats'} · {today}
           </p>
         </div>
@@ -232,9 +232,9 @@ export function UserDashboardPage() {
       <div className="flex-1 p-6 space-y-6">
         {!selectedApp ? (
           <div className="empty-state py-20">
-            <LayoutGrid className="w-10 h-10 mx-auto text-[var(--text-muted)] mb-3" />
-            <p className="text-sm font-medium text-[var(--text-secondary)]">No app selected</p>
-            <p className="text-xs text-[var(--text-muted)] mt-1 mb-4">Choose an app from the switcher in the sidebar</p>
+            <LayoutGrid className="w-10 h-10 mx-auto text-(--text-muted) mb-3" />
+            <p className="text-sm font-medium text-(--text-secondary)">No app selected</p>
+            <p className="text-xs text-(--text-muted) mt-1 mb-4">Choose an app from the switcher in the sidebar</p>
             <Link to="/apps" className="btn-primary text-sm">Manage apps</Link>
           </div>
         ) : (
@@ -248,7 +248,7 @@ export function UserDashboardPage() {
             {/* KPI row */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {loading && !stats
-                ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-28 animate-pulse bg-[var(--surface-raised)]" />)
+                ? [...Array(4)].map((_, i) => <div key={i} className="card p-5 h-28 animate-pulse bg-(--surface-raised)" />)
                 : stats && (
                   <>
                     <KpiCard label="Templates" value={stats.total_templates} icon={FileText} />
@@ -270,12 +270,12 @@ export function UserDashboardPage() {
                 <div className="flex items-center justify-between mb-3">
                   <div>
                     <div className="text-[15px] font-semibold tracking-tight text-kor-fg">Send volume</div>
-                    <div className="text-xs text-[var(--text-muted)] mt-0.5">Last 30 days · hover for details</div>
+                    <div className="text-xs text-(--text-muted) mt-0.5">Last 30 days · hover for details</div>
                   </div>
                 </div>
                 {stats && stats.chart.length > 0
                   ? <AppChart data={stats.chart} />
-                  : <div className="h-36 flex items-center justify-center text-sm text-[var(--text-muted)]">
+                  : <div className="h-36 flex items-center justify-center text-sm text-(--text-muted)">
                       {loading ? 'Loading…' : 'No sends yet'}
                     </div>
                 }
@@ -283,39 +283,39 @@ export function UserDashboardPage() {
 
               {/* Recent sends */}
               <div className="card">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-(--border)">
                   <div className="text-[15px] font-semibold tracking-tight text-kor-fg">Recent sends</div>
                   <Link to="/logs" className="text-xs font-medium text-kor-muted-fg hover:text-kor-fg flex items-center gap-1">
                     All <ArrowRight className="w-3 h-3" />
                   </Link>
                 </div>
-                <div className="divide-y divide-[var(--border)]">
+                <div className="divide-y divide-(--border)">
                   {loading && !stats
                     ? [...Array(4)].map((_, i) => (
                         <div key={i} className="px-4 py-3 flex items-center gap-2">
-                          <div className="w-3 h-3 rounded-full bg-[var(--surface-raised)] animate-pulse shrink-0" />
-                          <div className="flex-1 h-2.5 rounded bg-[var(--surface-raised)] animate-pulse" />
+                          <div className="w-3 h-3 rounded-full bg-(--surface-raised) animate-pulse shrink-0" />
+                          <div className="flex-1 h-2.5 rounded-sm bg-(--surface-raised) animate-pulse" />
                         </div>
                       ))
                     : stats?.recent_logs.length
                     ? stats.recent_logs.map((log) => {
                         const d = new Date(log.sent_at);
                         return (
-                          <div key={log._id} className="px-4 py-3 flex items-center gap-2.5 hover:bg-[var(--surface-raised)] transition-colors">
+                          <div key={log._id} className="px-4 py-3 flex items-center gap-2.5 hover:bg-(--surface-raised) transition-colors">
                             {log.status === 'success'
                               ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                               : <XCircle      className="w-3.5 h-3.5 text-red-500 shrink-0" />}
                             <div className="flex-1 min-w-0">
-                              <div className="text-xs font-medium text-[var(--text-primary)] truncate">{log.recipient}</div>
-                              <div className="text-[10px] text-[var(--text-muted)]">{log.template_slug}</div>
+                              <div className="text-xs font-medium text-(--text-primary) truncate">{log.recipient}</div>
+                              <div className="text-[10px] text-(--text-muted)">{log.template_slug}</div>
                             </div>
-                            <div className="text-[10px] text-[var(--text-muted)] shrink-0">
+                            <div className="text-[10px] text-(--text-muted) shrink-0">
                               {isValid(d) ? format(d, 'MMM d') : '—'}
                             </div>
                           </div>
                         );
                       })
-                    : <div className="px-4 py-6 text-center text-xs text-[var(--text-muted)]">No sends yet</div>
+                    : <div className="px-4 py-6 text-center text-xs text-(--text-muted)">No sends yet</div>
                   }
                 </div>
               </div>
@@ -333,8 +333,8 @@ export function UserDashboardPage() {
                   className="card kor-spotlight kor-lift p-4 flex flex-col gap-2 group cursor-pointer" {...spotlightHandlers()}>
                   <Icon className="kor-icon w-4 h-4 text-kor-muted-fg group-hover:text-kor-primary-text transition-colors" />
                   <div>
-                    <div className="text-xs font-semibold text-[var(--text-primary)]">{label}</div>
-                    <div className="text-[10px] text-[var(--text-muted)]">{desc}</div>
+                    <div className="text-xs font-semibold text-(--text-primary)">{label}</div>
+                    <div className="text-[10px] text-(--text-muted)">{desc}</div>
                   </div>
                 </Link>
               ))}
@@ -348,8 +348,8 @@ export function UserDashboardPage() {
                   <CreditCard className="w-5 h-5 text-kor-primary-fg" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-[var(--text-primary)]">Upgrade your plan</div>
-                  <div className="text-xs text-[var(--text-muted)] mt-0.5">Get more emails, AI features, and priority support</div>
+                  <div className="text-sm font-semibold text-(--text-primary)">Upgrade your plan</div>
+                  <div className="text-xs text-(--text-muted) mt-0.5">Get more emails, AI features, and priority support</div>
                 </div>
                 <Link to="/pricing" className="btn-brand shrink-0">View plans</Link>
               </div>

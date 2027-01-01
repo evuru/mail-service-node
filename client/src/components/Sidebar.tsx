@@ -71,7 +71,7 @@ export function Sidebar() {
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-20 lg:hidden"
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-20 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -79,14 +79,14 @@ export function Sidebar() {
       <aside
         className={`
           fixed lg:static inset-y-0 left-0 z-30 flex flex-col
-          bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)]
+          bg-(--sidebar-bg) border-r border-(--sidebar-border)
           transition-all duration-200 ease-in-out shrink-0
           ${collapsed ? 'w-[60px]' : 'w-[232px]'}
           ${sidebarOpen || !collapsed ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
         {/* Logo + collapse toggle */}
-        <div className={`flex items-center h-14 border-b border-[var(--sidebar-border)] shrink-0
+        <div className={`flex items-center h-14 border-b border-(--sidebar-border) shrink-0
           ${collapsed ? 'justify-center px-2' : 'px-4 gap-3'}`}>
           <div className="flex items-center gap-2.5 flex-1 min-w-0">
             {collapsed ? <KornektMorph cycle={LOGO_CYCLE} duration={LOGO_MORPH_MS} className="size-6" /> : <Logo animated withByline />}
@@ -94,8 +94,8 @@ export function Sidebar() {
           {/* Desktop collapse toggle */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex p-1 rounded-lg text-[var(--text-muted)]
-                       hover:bg-[var(--surface-raised)] hover:text-[var(--text-primary)]
+            className="hidden lg:flex p-1 rounded-lg text-(--text-muted)
+                       hover:bg-(--surface-raised) hover:text-(--text-primary)
                        transition-colors shrink-0"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -105,7 +105,7 @@ export function Sidebar() {
 
         {/* App Switcher */}
         {!collapsed && (
-          <div className="px-3 py-2 border-b border-[var(--sidebar-border)]">
+          <div className="px-3 py-2 border-b border-(--sidebar-border)">
             <AppSwitcher />
           </div>
         )}
@@ -121,7 +121,7 @@ export function Sidebar() {
               <div className={`pt-4 pb-1 ${collapsed ? 'flex justify-center' : ''}`}>
                 {!collapsed
                   ? <p className="section-label">Admin</p>
-                  : <div className="w-6 border-t border-[var(--border)]" />
+                  : <div className="w-6 border-t border-(--border)" />
                 }
               </div>
               {adminLinks.map((item) => (
@@ -132,7 +132,7 @@ export function Sidebar() {
         </nav>
 
         {/* Footer — account links + user identity */}
-        <div className="border-t border-[var(--sidebar-border)] px-2 pt-2 pb-3 shrink-0 space-y-0.5">
+        <div className="border-t border-(--sidebar-border) px-2 pt-2 pb-3 shrink-0 space-y-0.5">
           {/* Account links */}
           {accountLinks.map((item) => (
             <NavItem key={item.to} {...item} collapsed={collapsed} />
@@ -142,11 +142,11 @@ export function Sidebar() {
           {org && !collapsed && (
             <div className="flex items-center gap-1.5 px-2 pt-2 pb-0.5">
               {org.logo_base64 ? (
-                <img src={org.logo_base64} alt={org.name} className="w-3.5 h-3.5 rounded object-cover shrink-0" />
+                <img src={org.logo_base64} alt={org.name} className="w-3.5 h-3.5 rounded-sm object-cover shrink-0" />
               ) : (
-                <Building2 className="w-3 h-3 text-[var(--text-muted)] shrink-0" />
+                <Building2 className="w-3 h-3 text-(--text-muted) shrink-0" />
               )}
-              <span className="text-[10px] text-[var(--text-muted)] truncate">{org.name}</span>
+              <span className="text-[10px] text-(--text-muted) truncate">{org.name}</span>
             </div>
           )}
 
@@ -156,12 +156,12 @@ export function Sidebar() {
               to="/profile"
               title={collapsed ? (user?.name || user?.email) : undefined}
               className={`flex items-center gap-2 flex-1 min-w-0 p-2 rounded-lg
-                         hover:bg-[var(--surface-raised)] transition-colors
+                         hover:bg-(--surface-raised) transition-colors
                          ${collapsed ? 'justify-center flex-none' : ''}`}
             >
               {user?.profile_image_base64 ? (
                 <img src={user.profile_image_base64} alt={user.name || user.email}
-                  className="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-[var(--border)]" />
+                  className="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-(--border)" />
               ) : (
                 <div className="w-6 h-6 rounded-full bg-kor-gradient
                                 flex items-center justify-center text-[11px] font-semibold
@@ -171,11 +171,11 @@ export function Sidebar() {
               )}
               {!collapsed && (
                 <div className="min-w-0">
-                  <div className="text-[11px] font-medium text-[var(--text-primary)] truncate leading-tight">
+                  <div className="text-[11px] font-medium text-(--text-primary) truncate leading-tight">
                     {user?.name || user?.email}
                   </div>
                   {user?.name && (
-                    <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{user?.email}</div>
+                    <div className="text-[10px] text-(--text-muted) truncate leading-tight">{user?.email}</div>
                   )}
                 </div>
               )}
@@ -186,7 +186,7 @@ export function Sidebar() {
               <button
                 onClick={() => setShowLogoutConfirm(true)}
                 title="Sign out"
-                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-red-500
+                className="p-1.5 rounded-lg text-(--text-muted) hover:text-red-500
                            hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors shrink-0"
               >
                 <LogOut className="w-3.5 h-3.5" />
