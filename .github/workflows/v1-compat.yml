@@ -35,3 +35,47 @@ jobs:
         working-directory: server
         env:
           MONGO_URL: mongodb://127.0.0.1:27017/korsend_v2
+
+  sdks:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: curl
+      - name: Check generated SDK code is up to date
+        run: python3 sdks/tools/generate.py && git diff --exit-code sdks
+      - name: Node SDK unit tests
+        run: npm test
+        working-directory: sdks/node
+      - name: Install server packages (for the SDK end-to-end tests)
+        run: npm ci
+        working-directory: server
+      - name: Node SDK end-to-end tests against the server
+        run: npm run test:e2e
+        working-directory: sdks/node
+        env:
+          MONGO_URL: mongodb://127.0.0.1:27017/korsend_sdk_e2e
+      - name: Python SDK tests
+        run: python3 -m unittest discover -s sdks/python/tests
+      - name: Go SDK tests
+        run: go vet ./... && go test ./...
+        working-directory: sdks/go
+      - name: PHP SDK tests
+        run: php sdks/php/tests/run.php

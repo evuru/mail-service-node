@@ -1,0 +1,1115 @@
+{
+ "info": {
+  "title": "Kor Send API",
+  "sdk_version": "2.0.0-beta.1",
+  "note": "One list of every call the SDKs make. The Python, Go and PHP clients are generated from this file by tools/generate.py; the Node client is written by hand and tested against it."
+ },
+ "clients": {
+  "v2": {
+   "class": "KorSend",
+   "prefix": "/v2",
+   "auth": "bearer",
+   "doc": "API v2 with an API key (ks_live_ v2 key or the app's v1 key).",
+   "resources": [
+    {
+     "name": "emails",
+     "doc": "Send and track email. Sending works with a sending_access key; the rest needs full_access.",
+     "methods": [
+      {
+       "name": "send",
+       "http": "POST",
+       "path": "/emails",
+       "body": "object",
+       "idempotent": true,
+       "scope": "sending"
+      },
+      {
+       "name": "batch",
+       "http": "POST",
+       "path": "/emails/batch",
+       "body": "list",
+       "idempotent": true,
+       "scope": "sending",
+       "header_options": {
+        "validation": "x-batch-validation"
+       }
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/emails",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/emails",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/emails/{id}"
+      },
+      {
+       "name": "events",
+       "http": "GET",
+       "path": "/emails/{id}/events"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/emails/{id}",
+       "body": "object",
+       "doc": "Reschedule: { scheduled_at }"
+      },
+      {
+       "name": "cancel",
+       "http": "POST",
+       "path": "/emails/{id}/cancel"
+      }
+     ]
+    },
+    {
+     "name": "apiKeys",
+     "path_name": "api-keys",
+     "doc": "App access controls: full_access and sending_access keys.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/api-keys",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/api-keys",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/api-keys",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/api-keys/{id}"
+      }
+     ]
+    },
+    {
+     "name": "domains",
+     "doc": "Sending domains with DKIM, verification and tracking switches.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/domains",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/domains",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/domains",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/domains/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/domains/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/domains/{id}"
+      },
+      {
+       "name": "verify",
+       "http": "POST",
+       "path": "/domains/{id}/verify"
+      }
+     ]
+    },
+    {
+     "name": "bimi",
+     "doc": "Brand logo in inboxes (BIMI).",
+     "methods": [
+      {
+       "name": "check",
+       "http": "POST",
+       "path": "/bimi/check",
+       "body": "object",
+       "doc": "{ domain }"
+      },
+      {
+       "name": "uploadLogo",
+       "http": "PUT",
+       "path": "/bimi/logo",
+       "body": "object"
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/bimi/{domain}"
+      },
+      {
+       "name": "verify",
+       "http": "POST",
+       "path": "/bimi/{domain}/verify"
+      }
+     ]
+    },
+    {
+     "name": "webhooks",
+     "doc": "Signed event deliveries with a log and replay.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/webhooks",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/webhooks",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/webhooks",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/webhooks/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/webhooks/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/webhooks/{id}"
+      },
+      {
+       "name": "events",
+       "http": "GET",
+       "path": "/webhooks/{id}/events",
+       "query": true
+      },
+      {
+       "name": "replay",
+       "http": "POST",
+       "path": "/webhooks/{id}/events/{eventId}/replay"
+      },
+      {
+       "name": "rotateSecret",
+       "http": "POST",
+       "path": "/webhooks/{id}/signing-secret/rotate"
+      },
+      {
+       "name": "getSecret",
+       "http": "GET",
+       "path": "/webhooks/{id}/signing-secret"
+      }
+     ]
+    },
+    {
+     "name": "suppressions",
+     "doc": "Addresses that are not sent to, per channel.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/suppressions",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/suppressions",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/suppressions",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/suppressions/{id}"
+      }
+     ]
+    },
+    {
+     "name": "metrics",
+     "doc": "Counts and rates.",
+     "methods": [
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/metrics",
+       "query": true
+      }
+     ]
+    },
+    {
+     "name": "feedback",
+     "doc": "Delivery results from your own SMTP provider.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/feedback",
+       "body": "object"
+      }
+     ]
+    },
+    {
+     "name": "templates",
+     "doc": "Templates by id or slug. update edits the draft; publish makes a new live version.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/templates",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/templates",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/templates",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/templates/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/templates/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/templates/{id}"
+      },
+      {
+       "name": "publish",
+       "http": "POST",
+       "path": "/templates/{id}/publish",
+       "body": "optional"
+      },
+      {
+       "name": "duplicate",
+       "http": "POST",
+       "path": "/templates/{id}/duplicate"
+      },
+      {
+       "name": "versions",
+       "http": "GET",
+       "path": "/templates/{id}/versions"
+      },
+      {
+       "name": "render",
+       "http": "POST",
+       "path": "/templates/{id}/render",
+       "body": "optional"
+      }
+     ]
+    },
+    {
+     "name": "aliases",
+     "doc": "Verified sender aliases.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/aliases",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/aliases"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/aliases/{name}"
+      },
+      {
+       "name": "resendVerification",
+       "http": "POST",
+       "path": "/aliases/{name}/verify"
+      }
+     ]
+    },
+    {
+     "name": "messages",
+     "doc": "SMS, WhatsApp and Telegram.",
+     "methods": [
+      {
+       "name": "send",
+       "http": "POST",
+       "path": "/messages",
+       "body": "object",
+       "idempotent": true,
+       "scope": "sending"
+      },
+      {
+       "name": "batch",
+       "http": "POST",
+       "path": "/messages/batch",
+       "body": "list",
+       "idempotent": true,
+       "scope": "sending"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/messages",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/messages",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/messages/{id}"
+      }
+     ]
+    },
+    {
+     "name": "channels",
+     "doc": "Connect a provider per channel.",
+     "methods": [
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/channels"
+      },
+      {
+       "name": "connect",
+       "http": "POST",
+       "path": "/channels",
+       "body": "object"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/channels/{channel}",
+       "body": "object",
+       "doc": "{ enabled }"
+      },
+      {
+       "name": "disconnect",
+       "http": "DELETE",
+       "path": "/channels/{channel}"
+      }
+     ]
+    },
+    {
+     "name": "devices",
+     "doc": "Phones that send SMS for the app.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/devices",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/devices"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/devices/{id}",
+       "body": "object",
+       "doc": "{ enabled }"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/devices/{id}"
+      }
+     ]
+    },
+    {
+     "name": "contacts",
+     "doc": "Contacts (id or email).",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/contacts",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/contacts",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/contacts",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/contacts/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/contacts/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/contacts/{id}"
+      },
+      {
+       "name": "import",
+       "http": "POST",
+       "path": "/contacts/imports",
+       "body": "object",
+       "doc": "{ csv, segment_id? }"
+      },
+      {
+       "name": "addToSegment",
+       "http": "POST",
+       "path": "/contacts/{id}/segments/{segmentId}"
+      },
+      {
+       "name": "removeFromSegment",
+       "http": "DELETE",
+       "path": "/contacts/{id}/segments/{segmentId}"
+      }
+     ]
+    },
+    {
+     "name": "segments",
+     "doc": "Groups of contacts.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/segments",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/segments",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/segments",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/segments/{id}"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/segments/{id}"
+      }
+     ]
+    },
+    {
+     "name": "topics",
+     "doc": "What contacts opt in to or out of.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/topics",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/topics",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/topics",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/topics/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/topics/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/topics/{id}"
+      }
+     ]
+    },
+    {
+     "name": "contactProperties",
+     "doc": "Custom contact fields.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/contact-properties",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/contact-properties",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/contact-properties",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/contact-properties/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/contact-properties/{id}"
+      }
+     ]
+    },
+    {
+     "name": "broadcasts",
+     "doc": "One email to every subscribed contact in a segment.",
+     "methods": [
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/broadcasts",
+       "body": "object"
+      },
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/broadcasts",
+       "query": true
+      },
+      {
+       "name": "listAll",
+       "http": "GET",
+       "path": "/broadcasts",
+       "query": true,
+       "paginate": true
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/broadcasts/{id}"
+      },
+      {
+       "name": "update",
+       "http": "PATCH",
+       "path": "/broadcasts/{id}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/broadcasts/{id}"
+      },
+      {
+       "name": "send",
+       "http": "POST",
+       "path": "/broadcasts/{id}/send",
+       "body": "optional"
+      },
+      {
+       "name": "cancel",
+       "http": "POST",
+       "path": "/broadcasts/{id}/cancel"
+      },
+      {
+       "name": "recipients",
+       "http": "GET",
+       "path": "/broadcasts/{id}/recipients",
+       "query": true
+      },
+      {
+       "name": "listAllRecipients",
+       "http": "GET",
+       "path": "/broadcasts/{id}/recipients",
+       "query": true,
+       "paginate": true,
+       "cursor": "email_id"
+      }
+     ]
+    }
+   ]
+  },
+  "device": {
+   "class": "KorSendDevice",
+   "prefix": "/v2/device",
+   "auth": "device",
+   "doc": "The phone side of the SMS gateway (device token).",
+   "resources": [
+    {
+     "name": "",
+     "methods": [
+      {
+       "name": "heartbeat",
+       "http": "POST",
+       "path": "/heartbeat"
+      },
+      {
+       "name": "claim",
+       "http": "POST",
+       "path": "/messages/claim",
+       "body": "optional"
+      },
+      {
+       "name": "reportStatus",
+       "http": "POST",
+       "path": "/messages/{id}/status",
+       "body": "object"
+      },
+      {
+       "name": "inbound",
+       "http": "POST",
+       "path": "/inbound",
+       "body": "object"
+      }
+     ]
+    }
+   ]
+  },
+  "v1": {
+   "class": "KorSendV1",
+   "prefix": "/v1",
+   "auth": "x-api-key",
+   "doc": "API v1, frozen. App v1 key in X-API-KEY.",
+   "resources": [
+    {
+     "name": "",
+     "methods": [
+      {
+       "name": "send",
+       "http": "POST",
+       "path": "/send",
+       "body": "object"
+      },
+      {
+       "name": "sendRaw",
+       "http": "POST",
+       "path": "/send/raw",
+       "body": "object"
+      },
+      {
+       "name": "preview",
+       "http": "POST",
+       "path": "/preview",
+       "body": "object"
+      },
+      {
+       "name": "previewRaw",
+       "http": "POST",
+       "path": "/preview/raw",
+       "body": "object"
+      }
+     ]
+    },
+    {
+     "name": "templates",
+     "methods": [
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/templates"
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/templates/{key}"
+      },
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/templates",
+       "body": "object"
+      },
+      {
+       "name": "update",
+       "http": "PUT",
+       "path": "/templates/{key}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/templates/{key}"
+      },
+      {
+       "name": "versions",
+       "http": "GET",
+       "path": "/templates/{key}/versions"
+      },
+      {
+       "name": "getVersion",
+       "http": "GET",
+       "path": "/templates/{key}/versions/{version}"
+      },
+      {
+       "name": "createVersion",
+       "http": "POST",
+       "path": "/templates/{key}/versions",
+       "body": "optional"
+      },
+      {
+       "name": "updateVersion",
+       "http": "PUT",
+       "path": "/templates/{key}/versions/{version}",
+       "body": "object"
+      },
+      {
+       "name": "removeVersion",
+       "http": "DELETE",
+       "path": "/templates/{key}/versions/{version}"
+      },
+      {
+       "name": "activate",
+       "http": "PUT",
+       "path": "/templates/{key}/activate/{version}"
+      },
+      {
+       "name": "restore",
+       "http": "POST",
+       "path": "/templates/{key}/restore/{version}",
+       "body": "optional"
+      }
+     ]
+    },
+    {
+     "name": "payloadSchemas",
+     "methods": [
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/payload-schemas"
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/payload-schemas/{key}"
+      },
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/payload-schemas",
+       "body": "object"
+      },
+      {
+       "name": "update",
+       "http": "PUT",
+       "path": "/payload-schemas/{key}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/payload-schemas/{key}"
+      },
+      {
+       "name": "versions",
+       "http": "GET",
+       "path": "/payload-schemas/{key}/versions"
+      },
+      {
+       "name": "getVersion",
+       "http": "GET",
+       "path": "/payload-schemas/{key}/versions/{version}"
+      },
+      {
+       "name": "createVersion",
+       "http": "POST",
+       "path": "/payload-schemas/{key}/versions",
+       "body": "optional"
+      },
+      {
+       "name": "updateVersion",
+       "http": "PUT",
+       "path": "/payload-schemas/{key}/versions/{version}",
+       "body": "object"
+      },
+      {
+       "name": "removeVersion",
+       "http": "DELETE",
+       "path": "/payload-schemas/{key}/versions/{version}"
+      },
+      {
+       "name": "activate",
+       "http": "PUT",
+       "path": "/payload-schemas/{key}/activate/{version}"
+      },
+      {
+       "name": "restore",
+       "http": "POST",
+       "path": "/payload-schemas/{key}/restore/{version}",
+       "body": "optional"
+      }
+     ]
+    },
+    {
+     "name": "logs",
+     "methods": [
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/logs",
+       "query": true
+      },
+      {
+       "name": "stats",
+       "http": "GET",
+       "path": "/logs/stats"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/logs/{id}"
+      }
+     ]
+    }
+   ]
+  },
+  "account": {
+   "class": "KorSendAccount",
+   "prefix": "/v1",
+   "auth": "bearer",
+   "doc": "The dashboard side with a session token: apps, members, aliases, organisation, switching apps.",
+   "resources": [
+    {
+     "name": "",
+     "methods": [
+      {
+       "name": "me",
+       "http": "GET",
+       "path": "/auth/me"
+      },
+      {
+       "name": "updateMe",
+       "http": "PUT",
+       "path": "/auth/me",
+       "body": "object"
+      },
+      {
+       "name": "plans",
+       "http": "GET",
+       "path": "/plans"
+      }
+     ]
+    },
+    {
+     "name": "apps",
+     "methods": [
+      {
+       "name": "list",
+       "http": "GET",
+       "path": "/apps"
+      },
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/apps",
+       "body": "object"
+      },
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/apps/{appId}"
+      },
+      {
+       "name": "update",
+       "http": "PUT",
+       "path": "/apps/{appId}",
+       "body": "object"
+      },
+      {
+       "name": "remove",
+       "http": "DELETE",
+       "path": "/apps/{appId}"
+      },
+      {
+       "name": "regenerateKey",
+       "http": "POST",
+       "path": "/apps/{appId}/regenerate-key"
+      },
+      {
+       "name": "listMembers",
+       "http": "GET",
+       "path": "/apps/{appId}/members"
+      },
+      {
+       "name": "addMember",
+       "http": "POST",
+       "path": "/apps/{appId}/members",
+       "body": "object"
+      },
+      {
+       "name": "updateMember",
+       "http": "PUT",
+       "path": "/apps/{appId}/members/{userId}",
+       "body": "object"
+      },
+      {
+       "name": "removeMember",
+       "http": "DELETE",
+       "path": "/apps/{appId}/members/{userId}"
+      },
+      {
+       "name": "listAliases",
+       "http": "GET",
+       "path": "/apps/{appId}/aliases"
+      },
+      {
+       "name": "createAlias",
+       "http": "POST",
+       "path": "/apps/{appId}/aliases",
+       "body": "object"
+      },
+      {
+       "name": "removeAlias",
+       "http": "DELETE",
+       "path": "/apps/{appId}/aliases/{name}"
+      },
+      {
+       "name": "resendAliasVerification",
+       "http": "POST",
+       "path": "/apps/{appId}/aliases/{name}/resend"
+      }
+     ]
+    },
+    {
+     "name": "org",
+     "methods": [
+      {
+       "name": "get",
+       "http": "GET",
+       "path": "/orgs/me"
+      },
+      {
+       "name": "create",
+       "http": "POST",
+       "path": "/orgs",
+       "body": "object"
+      },
+      {
+       "name": "update",
+       "http": "PUT",
+       "path": "/orgs/me",
+       "body": "object"
+      },
+      {
+       "name": "plan",
+       "http": "GET",
+       "path": "/orgs/me/plan"
+      },
+      {
+       "name": "listMembers",
+       "http": "GET",
+       "path": "/orgs/me/members"
+      },
+      {
+       "name": "addMember",
+       "http": "POST",
+       "path": "/orgs/me/members",
+       "body": "object"
+      },
+      {
+       "name": "updateMember",
+       "http": "PUT",
+       "path": "/orgs/me/members/{userId}",
+       "body": "object"
+      },
+      {
+       "name": "removeMember",
+       "http": "DELETE",
+       "path": "/orgs/me/members/{userId}"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
