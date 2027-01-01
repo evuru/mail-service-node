@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { publicBase } from './http';
+import { buildV2Spec } from './openapi';
 
 export const API_VERSIONS = [
   { version: 'v1', status: 'stable', released: '2025', note: 'Frozen: routes, fields and errors do not change. Supported with no end date; any end date is announced 12 months ahead.', openapi: '/v1/openapi.json' },
@@ -20,5 +21,6 @@ export function metaRouter(): Router {
       },
     });
   });
+  r.get('/openapi.json', (req, res) => res.json(buildV2Spec(publicBase(req))));
   return r;
 }
