@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Header } from '../components/Header';
 import { Link } from 'react-router-dom';
 import { usePlatformStore } from '../store/platformStore';
 import type { MailerStatus } from '../store/platformStore';
@@ -693,6 +694,7 @@ export function PlatformSettingsPage() {
 
   return (
     <>
+      <Header />
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
       <div className="px-6 py-4 border-b border-(--border) shrink-0">
         <h1 className="text-base font-semibold text-(--text-primary)">Platform Settings</h1>

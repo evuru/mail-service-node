@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { User } from '../types';
 import client from '../api/client';
+import { useAccountStore } from './accountStore';
 
 export interface PlatformRequirements {
   require_email_verification: boolean;
@@ -25,7 +26,10 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       platformRequirements: null,
 
-      setAuth: (token, user) => set({ token, user }),
+      setAuth: (token, user) => {
+        set({ token, user });
+        useAccountStore.getState().remember(token, user);
+      },
       clearAuth: () => set({ token: null, user: null, platformRequirements: null }),
 
       fetchMe: async () => {
@@ -33,6 +37,7 @@ export const useAuthStore = create<AuthState>()(
         try {
           const { data } = await client.get<User>('/auth/me');
           set({ user: data });
+          useAccountStore.getState().remember(get().token!, data);
         } catch { /* expired token — ProtectedRoute will redirect */ }
       },
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from 'react';
+import { Header } from '../components/Header';
 import { Link } from 'react-router-dom';
 import {
   Users, Building2, LayoutGrid, Send, TrendingUp, TrendingDown,
@@ -201,6 +202,7 @@ export function AdminDashboardPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
+      <Header />
       {/* Header */}
       <div className="px-6 py-4 border-b border-(--border) shrink-0 flex items-center justify-between">
         <div>

@@ -26,7 +26,6 @@ import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
 
 const SIDEBAR_COOKIE_NAME: string = "sidebar_state";
-const SIDEBAR_COOKIE_MAX_AGE: number = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH: string = "16rem";
 const SIDEBAR_WIDTH_MOBILE: string = "18rem";
 const SIDEBAR_WIDTH_ICON: string = "3rem";
@@ -105,13 +104,9 @@ export function SidebarProvider({
         _setOpen(openState);
       }
 
-      // This sets the cookie to keep the sidebar state.
-      await cookieStore.set({
-        expires: Date.now() + SIDEBAR_COOKIE_MAX_AGE * 1000,
-        name: SIDEBAR_COOKIE_NAME,
-        path: "/",
-        value: String(openState),
-      });
+      // Kor Send: keeps the sidebar state in localStorage (coss ui uses cookieStore,
+      // which Firefox and Safari do not have).
+      try { localStorage.setItem(SIDEBAR_COOKIE_NAME, String(openState)); } catch { /* private mode */ }
     },
     [setOpenProp, open],
   );

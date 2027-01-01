@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Header } from '../components/Header';
 import {
   Plus, Pencil, Trash2, X, Loader2,
   Users, DollarSign, EyeOff,
@@ -320,6 +321,7 @@ export function AdminPlansPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
+      <Header />
       <div className="px-6 py-4 border-b border-(--border) shrink-0 flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold text-(--text-primary)">Plans</h1>

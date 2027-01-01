@@ -3,15 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   FileText, Send, CheckCircle2, XCircle, ArrowRight,
   TrendingUp, TrendingDown, Minus, RefreshCw, LayoutGrid,
-  CreditCard, Menu,
+  CreditCard,
 } from 'lucide-react';
 import { format, isValid } from 'date-fns';
 import client from '../api/client';
+import { Header } from '../components/Header';
+import { Button } from '@/coss/components/button';
 import { useAuthStore } from '../store/authStore';
 import { useAppStore } from '../store/appStore';
-import { useUIStore } from '../store/uiStore';
 import type { Plan } from '../types';
-import { ModeToggle, ThemePicker } from '../kor/ui';
 import { spotlightHandlers } from '../kor/motion';
 
 interface AppStats {
@@ -159,7 +159,6 @@ function KpiCard({
 export function UserDashboardPage() {
   const { user }        = useAuthStore();
   const { selectedApp } = useAppStore();
-  const { sidebarOpen, setSidebarOpen } = useUIStore();
 
   const [stats, setStats]     = useState<AppStats | null>(null);
   const [plan, setPlan]       = useState<Plan | null>(null);
@@ -199,37 +198,30 @@ export function UserDashboardPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 overflow-auto">
-      {/* Header */}
-      <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-kor-border bg-kor-bg/80 backdrop-blur-sm shrink-0 flex items-center justify-between gap-3">
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="btn-ghost w-9 px-0 lg:hidden shrink-0" aria-label="Toggle sidebar">
-          <Menu className="w-4 h-4" />
-        </button>
-        <div className="min-w-0 flex-1">
-          <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-kor-fg truncate">
-            {greeting}{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
-          </h1>
-          <p className="text-xs text-(--text-muted) mt-0.5 truncate">
-            {selectedApp ? `Viewing ${selectedApp.app_name}` : 'Select an app to see your stats'} · {today}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
+      <Header actions={
+        <>
           {plan && (
-            <span className="hidden sm:flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-medium
-              bg-kor-muted text-kor-fg border border-kor-border">
+            <span className="hidden sm:flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-medium bg-kor-muted text-kor-fg border border-kor-border">
               <CreditCard className="w-3.5 h-3.5" /> {plan.name}
             </span>
           )}
-          <button onClick={() => void fetchStats()} disabled={loading || !selectedApp}
-            className="btn-secondary gap-1.5 disabled:opacity-40 max-sm:w-9 max-sm:px-0" aria-label="Refresh">
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <Button variant="outline" size="sm" onClick={() => void fetchStats()} disabled={loading || !selectedApp} aria-label="Refresh">
+            <RefreshCw className={loading ? 'animate-spin' : ''} />
             <span className="max-sm:hidden">Refresh</span>
-          </button>
-          <span className="max-sm:hidden"><ThemePicker /></span>
-          <ModeToggle />
-        </div>
+          </Button>
+        </>
+      } />
+
+      <div className="px-4 sm:px-6 pt-6">
+        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-kor-fg truncate">
+          {greeting}{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1 truncate">
+          {selectedApp ? `Viewing ${selectedApp.app_name}` : 'Select an app to see your stats'} · {today}
+        </p>
       </div>
 
-      <div className="flex-1 p-6 space-y-6">
+      <div className="flex-1 p-4 sm:p-6 space-y-6">
         {!selectedApp ? (
           <div className="empty-state py-20">
             <LayoutGrid className="w-10 h-10 mx-auto text-(--text-muted) mb-3" />

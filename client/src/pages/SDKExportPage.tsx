@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { Header } from '../components/Header';
 import JSZip from 'jszip';
 import axios from 'axios';
 import {
@@ -261,6 +262,7 @@ export default function SDKExportPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-8">
+      <Header />
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-1">

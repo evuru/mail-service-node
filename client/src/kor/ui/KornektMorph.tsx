@@ -100,7 +100,7 @@ export const KornektMorph = forwardRef<MorphHandle, {
   const svgRef = useRef<SVGSVGElement>(null);
   const lines = useRef<Array<SVGRectElement | null>>([]);
   const clip = useRef<SVGPolygonElement>(null);
-  const raf = useRef<number>();
+  const raf = useRef<number | undefined>(undefined);
   const rest = useRef(state === 'k' ? 0 : 1);
   const runToken = useRef(0);
   const clipId = `kor-pink-clip-${useId().replace(/:/g, '')}`;
