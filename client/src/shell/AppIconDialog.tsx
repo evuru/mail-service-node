@@ -95,7 +95,7 @@ function IconEditor({ app, onDone }: { app: EmailApp; onDone: () => void }) {
               <span className="inline-flex size-20 items-center justify-center rounded-3xl border border-dashed text-muted-foreground"><ImageUp className="size-6" /></span>
             )}
             <div className="flex items-center gap-1.5">
-              {value && (['lg', 'md', 'sm', 'xs'] as const).map((s) => <AppIcon key={s} name={app.app_name} icon={value} size={s} />)}
+              {value && (['md', 'sm', 'xs'] as const).map((s) => <AppIcon key={s} name={app.app_name} icon={value} size={s} />)}
             </div>
             <div className="max-w-full truncate font-medium text-sm">{app.app_name}</div>
           </div>

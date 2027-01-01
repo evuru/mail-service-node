@@ -9,6 +9,7 @@ import { AppSidebar } from '../shell/AppSidebar';
 import { CommandMenu } from '../shell/CommandMenu';
 import { AppIconDialog } from '../shell/AppIconDialog';
 import { useWorkspace } from '../shell/workspace';
+import { ConfirmHost } from '../shell/kit';
 
 /** The signed-in app: coss ui sidebar, page area, command menu, toasts and the app icon dialog. */
 export function Layout() {
@@ -34,6 +35,7 @@ export function Layout() {
         </div>
         <CommandMenu />
         <AppIconDialog />
+        <ConfirmHost />
       </SidebarProvider>
     </ToastProvider>
   );
