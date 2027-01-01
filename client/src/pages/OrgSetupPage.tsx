@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Building2 } from 'lucide-react';
 import { useAuthStore } from '../store/authStore';
 import { ConfirmModal } from '../components/ConfirmModal';
+import { AuthShell } from '../components/AuthShell';
 import client from '../api/client';
 import type { User, Organization } from '../types';
 
@@ -36,54 +37,50 @@ export function OrgSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <Building2 className="w-10 h-10 mx-auto text-blue-600" />
-          <h1 className="mt-3 text-2xl font-bold text-gray-900">Create your organisation</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            You need an organisation to use Mail Service.
+    <AuthShell>
+        <div className="mb-6">
+          <span className="inline-flex size-10 items-center justify-center rounded-xl border border-kor-border bg-kor-card">
+            <Building2 className="size-5 text-kor-primary-text" />
+          </span>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight">Create your organisation</h1>
+          <p className="text-sm text-kor-muted-fg mt-1">
+            Your apps, templates and team live in an organisation.
           </p>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+        <div className="card p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-sm text-red-600">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg px-3 py-2 text-sm text-red-600 dark:text-red-400">
                 {error}
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Organisation name</label>
+              <label className="input-label">Organisation name</label>
               <input
                 type="text"
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 autoFocus
                 required
-                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input"
                 placeholder="Acme Inc."
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={loading || !orgName.trim()}
-              className="w-full py-2.5 px-4 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 disabled:opacity-50"
-            >
+            <button type="submit" disabled={loading || !orgName.trim()} className="btn-primary w-full">
               {loading ? 'Creating...' : 'Create organisation'}
             </button>
           </form>
 
-          <p className="text-center text-sm text-gray-500 mt-4">
+          <p className="text-center text-sm text-kor-muted-fg mt-4">
             Wrong account?{' '}
-            <button onClick={() => setShowLogoutConfirm(true)} className="text-blue-600 hover:underline font-medium">
+            <button onClick={() => setShowLogoutConfirm(true)} className="text-kor-fg underline underline-offset-4 decoration-kor-border hover:decoration-kor-fg font-medium">
               Sign out
             </button>
           </p>
         </div>
-      </div>
       {showLogoutConfirm && (
         <ConfirmModal
           title="Sign out"
@@ -94,6 +91,6 @@ export function OrgSetupPage() {
           onCancel={() => setShowLogoutConfirm(false)}
         />
       )}
-    </div>
+    </AuthShell>
   );
 }

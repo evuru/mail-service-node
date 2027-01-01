@@ -6,6 +6,7 @@ import {
   DollarSign, CreditCard,
 } from 'lucide-react';
 import { format, isValid } from 'date-fns';
+import { spotlightHandlers } from '../kor/motion';
 import client from '../api/client';
 import type { DashboardData, DashboardChartPoint, FinanceData } from '../types';
 
@@ -58,8 +59,8 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
         onMouseMove={handleMouseMove} onMouseLeave={() => setTooltip(null)}>
         <defs>
           <linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#6366f1" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#6366f1" stopOpacity="0" />
+            <stop offset="0%" stopColor="rgb(var(--kor-primary))" stopOpacity="0.15" />
+            <stop offset="100%" stopColor="rgb(var(--kor-primary))" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -74,7 +75,7 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
         {data.length >= 2 && (
           <>
             <path d={areaD} fill="url(#agrad)" />
-            <path d={bezierPath(totalPts)} fill="none" stroke="#6366f1" strokeWidth={2.5} strokeLinecap="round" />
+            <path d={bezierPath(totalPts)} fill="none" stroke="rgb(var(--kor-primary-text))" strokeWidth={2} strokeLinecap="round" />
             <path d={bezierPath(successPts)} fill="none" stroke="#10b981" strokeWidth={1.5} strokeDasharray="5 3" strokeLinecap="round" />
           </>
         )}
@@ -89,7 +90,7 @@ function LineChart({ data }: { data: DashboardChartPoint[] }) {
           <>
             <line x1={tooltip.x} y1={PAD.top} x2={tooltip.x} y2={PAD.top + innerH}
               stroke="var(--border)" strokeWidth={1} strokeDasharray="3 2" />
-            <circle cx={tooltip.x} cy={tooltip.y} r={4} fill="#6366f1" stroke="white" strokeWidth={2} />
+            <circle cx={tooltip.x} cy={tooltip.y} r={4} fill="rgb(var(--kor-primary-text))" stroke="rgb(var(--kor-card))" strokeWidth={2} />
           </>
         )}
       </svg>
@@ -119,11 +120,11 @@ function KpiCard({
   icon: React.ElementType; gradient: string;
 }) {
   return (
-    <div className="card p-5 flex flex-col gap-3">
+    <div className="card kor-spotlight p-5 flex flex-col gap-3" data-tone={gradient ? 'kor' : undefined} {...spotlightHandlers()}>
       <div className="flex items-start justify-between">
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-gradient-to-br ${gradient}`}>
-          <Icon className="w-5 h-5 text-white" />
-        </div>
+        <span className="kor-icon inline-flex size-9 items-center justify-center rounded-lg border border-kor-border bg-kor-subtle">
+          <Icon className="size-4 text-kor-primary-text" />
+        </span>
         {delta && trend && (
           <span className={`flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full ${
             trend === 'up'   ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400' :
@@ -138,8 +139,8 @@ function KpiCard({
         )}
       </div>
       <div>
-        <div className="text-2xl font-bold text-[var(--text-primary)] tabular-nums">{value}</div>
-        <div className="text-xs text-[var(--text-muted)] mt-0.5">{label}</div>
+        <div className="text-[1.75rem] leading-none font-semibold tracking-tight text-kor-fg tabular-nums">{value}</div>
+        <div className="text-[13px] text-kor-muted-fg mt-1.5">{label}</div>
       </div>
     </div>
   );

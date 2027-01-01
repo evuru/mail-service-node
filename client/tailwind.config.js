@@ -1,3 +1,10 @@
+const zinc = {
+  50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a',
+  600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b', 950: '#09090b',
+};
+
+const korRamp = Object.fromEntries([50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((k) => [k, `rgb(var(--kor-p-${Math.min(k, 900)}) / <alpha-value>)`]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './preview/**/*.{html,tsx}'],
@@ -5,18 +12,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        },
+        // The signed-in app's accent: a ramp built from the active Kor theme's primary
+        // colour (see kor/themes.ts), so brand-* follows the theme in light and dark.
+        brand: korRamp,
+        // The old screens used Tailwind blue and indigo as accents: they follow the theme too.
+        blue: korRamp,
+        indigo: korRamp,
+        // Neutral greys in the coss ui spirit (zinc) instead of blue-tinted slate.
+        gray: zinc,
+        slate: zinc,
         // Kor Send public site tokens (coss ui style). Values come from CSS variables
         // set by <KorRoot>, so every theme and mode works with alpha modifiers.
         kor: {

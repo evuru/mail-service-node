@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  Mail, FileText, FolderOpen, BarChart2, Settings, Users,
+  FileText, FolderOpen, BarChart2, Settings, Users,
   Cpu, Package, Building2, UserCircle, ChevronLeft, ChevronRight,
   LayoutDashboard, ShieldCheck, CreditCard, LogOut,
 } from 'lucide-react';
@@ -9,6 +9,7 @@ import { useUIStore } from '../store/uiStore';
 import { useAuthStore } from '../store/authStore';
 import { useOrgStore } from '../store/orgStore';
 import { AppSwitcher } from './AppSwitcher';
+import { KornektMorph, LOGO_CYCLE, LOGO_MORPH_MS, Logo } from '../kor/ui';
 import { ConfirmModal } from './ConfirmModal';
 import type { LucideIcon } from 'lucide-react';
 
@@ -80,7 +81,7 @@ export function Sidebar() {
           fixed lg:static inset-y-0 left-0 z-30 flex flex-col
           bg-[var(--sidebar-bg)] border-r border-[var(--sidebar-border)]
           transition-all duration-200 ease-in-out shrink-0
-          ${collapsed ? 'w-[60px]' : 'w-[220px]'}
+          ${collapsed ? 'w-[60px]' : 'w-[232px]'}
           ${sidebarOpen || !collapsed ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
@@ -88,17 +89,7 @@ export function Sidebar() {
         <div className={`flex items-center h-14 border-b border-[var(--sidebar-border)] shrink-0
           ${collapsed ? 'justify-center px-2' : 'px-4 gap-3'}`}>
           <div className="flex items-center gap-2.5 flex-1 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center shrink-0">
-              <Mail className="w-4 h-4 text-white" />
-            </div>
-            {!collapsed && (
-              <div className="min-w-0">
-                <div className="font-bold text-[var(--text-primary)] text-sm leading-tight truncate">
-                  Mail Service
-                </div>
-                <div className="text-[10px] text-[var(--text-muted)] truncate">Template Engine</div>
-              </div>
-            )}
+            {collapsed ? <KornektMorph cycle={LOGO_CYCLE} duration={LOGO_MORPH_MS} className="size-6" /> : <Logo animated withByline />}
           </div>
           {/* Desktop collapse toggle */}
           <button
@@ -164,7 +155,7 @@ export function Sidebar() {
             <NavLink
               to="/profile"
               title={collapsed ? (user?.name || user?.email) : undefined}
-              className={`flex items-center gap-2 flex-1 min-w-0 p-2 rounded-xl
+              className={`flex items-center gap-2 flex-1 min-w-0 p-2 rounded-lg
                          hover:bg-[var(--surface-raised)] transition-colors
                          ${collapsed ? 'justify-center flex-none' : ''}`}
             >
@@ -172,9 +163,9 @@ export function Sidebar() {
                 <img src={user.profile_image_base64} alt={user.name || user.email}
                   className="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-[var(--border)]" />
               ) : (
-                <div className="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/40
-                                flex items-center justify-center text-[11px] font-bold
-                                text-brand-700 dark:text-brand-300 shrink-0">
+                <div className="w-6 h-6 rounded-full bg-kor-gradient
+                                flex items-center justify-center text-[11px] font-semibold
+                                text-kor-primary-fg shrink-0">
                   {initials}
                 </div>
               )}

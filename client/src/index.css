@@ -4,43 +4,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── CSS design tokens ─────────────────────────────────────── */
-:root {
+/* ── CSS design tokens ─────────────────────────────────────────
+   The signed-in app uses the Kor Send design system. The kor-* variables are set on
+   <html> by useKorGlobal() for the active theme and mode; these older names point at
+   them so existing screens follow the theme too. */
+:root, .dark {
   /* surfaces */
-  --bg:               #f8fafc;
-  --surface:          #ffffff;
-  --surface-raised:   #f1f5f9;
-  --surface-overlay:  #ffffff;
-  /* borders */
-  --border:           #e2e8f0;
-  --border-subtle:    #f1f5f9;
-  /* text */
-  --text-primary:     #0f172a;
-  --text-secondary:   #475569;
-  --text-muted:       #94a3b8;
-  /* sidebar */
-  --sidebar-bg:       #ffffff;
-  --sidebar-border:   #e2e8f0;
-  --nav-active-bg:    #eff6ff;
-  --nav-active-text:  #2563eb;
-  --nav-hover-bg:     #f8fafc;
-}
+  --bg:               rgb(var(--kor-subtle));
+  --surface:          rgb(var(--kor-card));
+  --surface-raised:   rgb(var(--kor-muted));
+  --surface-overlay:  rgb(var(--kor-card));
 
-.dark {
-  --bg:               #0f172a;
-  --surface:          #1e293b;
-  --surface-raised:   #273548;
-  --surface-overlay:  #1e293b;
-  --border:           #334155;
-  --border-subtle:    #1e293b;
-  --text-primary:     #f1f5f9;
-  --text-secondary:   #94a3b8;
-  --text-muted:       #64748b;
-  --sidebar-bg:       #1e293b;
-  --sidebar-border:   #334155;
-  --nav-active-bg:    rgba(59,130,246,0.15);
-  --nav-active-text:  #60a5fa;
-  --nav-hover-bg:     rgba(255,255,255,0.04);
+  /* borders */
+  --border:           rgb(var(--kor-border));
+  --border-subtle:    rgb(var(--kor-border) / 0.6);
+
+  /* text */
+  --text-primary:     rgb(var(--kor-fg));
+  --text-secondary:   rgb(var(--kor-muted-fg));
+  --text-muted:       rgb(var(--kor-muted-fg) / 0.8);
+
+  /* sidebar */
+  --sidebar-bg:       rgb(var(--kor-bg));
+  --sidebar-border:   rgb(var(--kor-border));
+  --nav-active-bg:    rgb(var(--kor-muted));
+  --nav-active-text:  rgb(var(--kor-fg));
+  --nav-hover-bg:     rgb(var(--kor-muted) / 0.6);
 }
 
 /* ── Global resets ─────────────────────────────────────────── */
@@ -69,72 +58,62 @@ body {
 @layer components {
   /* Card */
   .card {
-    @apply bg-white dark:bg-[#1e293b] border border-[#e2e8f0] dark:border-[#334155]
-           rounded-2xl shadow-card;
+    @apply bg-kor-card border border-kor-border rounded-xl shadow-kor-sm;
   }
   .card-hover {
-    @apply hover:shadow-card-hover hover:border-brand-300 dark:hover:border-brand-600
-           transition-all duration-200 cursor-pointer;
+    @apply hover:shadow-card-hover hover:border-kor-fg/20 transition-all duration-200 cursor-pointer;
   }
 
-  /* Buttons */
+  /* Buttons (coss ui style: solid foreground primary, hairline secondary) */
   .btn {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium
-           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap
+           transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kor-ring/40 focus-visible:ring-offset-1 focus-visible:ring-offset-kor-bg;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800
-           shadow-sm hover:shadow-md;
+    @apply btn bg-kor-fg text-kor-bg hover:bg-kor-fg/90 active:bg-kor-fg/80 shadow-kor-xs;
   }
   .btn-secondary {
-    @apply btn bg-white dark:bg-[#273548] text-[#0f172a] dark:text-[#f1f5f9]
-           border border-[#e2e8f0] dark:border-[#334155]
-           hover:bg-[#f8fafc] dark:hover:bg-[#334155];
+    @apply btn bg-kor-card text-kor-fg border border-kor-border shadow-kor-xs hover:bg-kor-muted;
   }
   .btn-ghost {
-    @apply btn text-[#475569] dark:text-[#94a3b8]
-           hover:bg-[#f1f5f9] dark:hover:bg-[#273548]
-           hover:text-[#0f172a] dark:hover:text-[#f1f5f9];
+    @apply btn text-kor-muted-fg hover:bg-kor-muted hover:text-kor-fg;
   }
   .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700;
+    @apply btn bg-red-600 text-white hover:bg-red-700 shadow-kor-xs;
   }
   .btn-ai {
-    @apply btn bg-ai-600 text-white hover:bg-ai-500 shadow-sm;
+    @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
+  }
+  .btn-brand {
+    @apply btn text-kor-primary-fg bg-kor-gradient hover:opacity-90 shadow-kor-xs;
   }
 
   /* Form inputs */
   .input {
-    @apply w-full px-3 py-2 rounded-xl text-sm
-           bg-white dark:bg-[#273548]
-           border border-[#e2e8f0] dark:border-[#334155]
-           text-[#0f172a] dark:text-[#f1f5f9]
-           placeholder:text-[#94a3b8]
-           focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+    @apply w-full h-9 px-3 rounded-lg text-sm bg-kor-bg border border-kor-border text-kor-fg shadow-kor-xs
+           placeholder:text-kor-muted-fg/70
+           focus:outline-none focus:ring-2 focus:ring-kor-ring/25 focus:border-kor-ring
            transition-colors;
   }
+  textarea.input { @apply h-auto py-2; }
+  select.input { @apply pr-8; }
   .input-label {
-    @apply block text-sm font-medium text-[#475569] dark:text-[#94a3b8] mb-1.5;
+    @apply block text-[13px] font-medium text-kor-fg mb-1.5;
   }
 
   /* Nav link */
   .nav-link {
-    @apply flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
-           transition-all duration-150 text-[#475569] dark:text-[#94a3b8]
-           hover:bg-[#f8fafc] dark:hover:bg-[rgba(255,255,255,0.04)]
-           hover:text-[#0f172a] dark:hover:text-[#f1f5f9];
+    @apply flex items-center gap-3 px-2.5 h-9 rounded-lg text-[13.5px] font-medium
+           transition-colors duration-150 text-kor-muted-fg hover:bg-kor-muted/70 hover:text-kor-fg;
   }
   .nav-link-active {
-    @apply bg-[#eff6ff] dark:bg-[rgba(59,130,246,0.15)]
-           text-brand-700 dark:text-brand-400 font-semibold;
+    @apply bg-kor-muted text-kor-fg;
   }
 
   /* Page shell */
   .page-header {
-    @apply flex items-center justify-between h-14 px-5
-           bg-white dark:bg-[#1e293b]
-           border-b border-[#e2e8f0] dark:border-[#334155]
-           shrink-0;
+    @apply flex items-center justify-between h-14 px-6 bg-kor-bg/80 backdrop-blur border-b border-kor-border shrink-0;
   }
   .page-content {
     @apply flex-1 overflow-y-auto p-6;
@@ -142,14 +121,12 @@ body {
 
   /* Empty state */
   .empty-state {
-    @apply flex flex-col items-center justify-center h-48
-           text-[#94a3b8] dark:text-[#64748b] gap-3;
+    @apply flex flex-col items-center justify-center h-48 text-kor-muted-fg gap-3;
   }
 
   /* Section divider label */
   .section-label {
-    @apply px-3 py-1 text-xs font-semibold uppercase tracking-widest
-           text-[#94a3b8] dark:text-[#64748b];
+    @apply px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-kor-muted-fg/80;
   }
 }
 

@@ -528,10 +528,10 @@ export function SettingsPage() {
                     <div className="h-8 rounded-lg bg-[var(--surface-raised)] animate-pulse" />
                   ) : (
                     <div className="flex items-center gap-3">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-gradient-to-br ${
-                        orgPlan ? 'from-brand-500 to-violet-600' : 'from-slate-400 to-slate-600'
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                        orgPlan ? 'bg-kor-gradient text-kor-primary-fg' : 'border border-kor-border bg-kor-muted text-kor-muted-fg'
                       }`}>
-                        <CreditCard className="w-4 h-4 text-white" />
+                        <CreditCard className="w-4 h-4" />
                       </div>
                       <div>
                         <div className="text-sm font-semibold text-[var(--text-primary)]">

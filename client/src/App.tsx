@@ -26,8 +26,10 @@ import { PlatformSettingsPage } from './pages/PlatformSettingsPage';
 import SDKExportPage from './pages/SDKExportPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { AdminPlansPage } from './pages/AdminPlansPage';
+import { useKorGlobal } from './kor/useKorGlobal';
 
 export default function App() {
+  useKorGlobal();
   return (
     <BrowserRouter>
       <Routes>

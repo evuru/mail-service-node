@@ -155,7 +155,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=noreply@example.com
 SMTP_PASS=yourpassword
-SMTP_FROM_NAME=Mail Service
+SMTP_FROM_NAME=Kor Send
 SMTP_FROM_EMAIL=noreply@example.com`}</pre>
               </div>
 
@@ -376,7 +376,7 @@ function MailerFormModal({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="input-label">From name</label>
-              <input className="input" value={form.from_name} onChange={(e) => set('from_name', e.target.value)} placeholder="Mail Service" />
+              <input className="input" value={form.from_name} onChange={(e) => set('from_name', e.target.value)} placeholder="Kor Send" />
             </div>
             <div>
               <label className="input-label">From email</label>
